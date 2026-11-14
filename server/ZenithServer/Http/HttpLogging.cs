@@ -65,7 +65,8 @@ public sealed class HttpLogging
                 responseBody = _bodies ? Truncate(Encoding.UTF8.GetString(respBytes)) : null,
             };
             lock (FileLock) _file.WriteLine(JsonSerializer.Serialize(entry));
-            var tag = handled ? "" : "  <-- NOT IMPLEMENTED (stub)";
+            var tag = ctx.Items.ContainsKey("zenith.replayed") ? "  (recorded response)"
+                : handled ? "" : "  <-- NOT IMPLEMENTED (stub)";
             _log.LogInformation("HTTP {Method} {Host}{Path} -> {Status}{Tag}", req.Method, req.Host.Value, req.Path.Value, ctx.Response.StatusCode, tag);
         }
     }

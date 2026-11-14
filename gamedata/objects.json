@@ -1,0 +1,4908 @@
+[
+  {
+    "Id": 12,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -396.83099365234375,
+    "Y": 2.2024762630462646,
+    "Z": -956.9910278320312,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 13,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1291.81494140625,
+    "Y": 360.9389953613281,
+    "Z": 1765.0050048828125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 16,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -420.5008239746094,
+    "Y": -12.242040634155273,
+    "Z": 166.89012145996094,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 18,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -185.71299743652344,
+    "Y": -9.894495010375977,
+    "Z": -230.49400329589844,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 19,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1285.2060546875,
+    "Y": 361.3210144042969,
+    "Z": 1780.0360107421875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 21,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": 2274.636474609375,
+    "Y": 9.743916511535645,
+    "Z": 153.82357788085938,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 23,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -2.1070001125335693,
+    "Y": -8.995348930358887,
+    "Z": 459.30499267578125,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 30,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -452.3389892578125,
+    "Y": -8.871000289916992,
+    "Z": 191.71600341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 34,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -456.11627197265625,
+    "Y": -8.842062950134277,
+    "Z": 191.6678009033203,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 35,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1296.625,
+    "Y": 361.34100341796875,
+    "Z": 1771.9580078125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 36,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -446.7400207519531,
+    "Y": -12.24205207824707,
+    "Z": 176.66000366210938,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 38,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -448.8500061035156,
+    "Y": -12.212052345275879,
+    "Z": 176.70001220703125,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 39,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": 362.3816223144531,
+    "Y": -5.129000186920166,
+    "Z": -306.83270263671875,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 40,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -185.79635620117188,
+    "Y": -8.155044555664062,
+    "Z": 163.22970581054688,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 42,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -401.031005859375,
+    "Y": 2.2024762630462646,
+    "Z": -954.677001953125,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 45,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -6.336002349853516,
+    "Y": -8.995348930358887,
+    "Z": 459.2799987792969,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 47,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1283.5679931640625,
+    "Y": 361.2900085449219,
+    "Z": 1777.7099609375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 48,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1281.9749755859375,
+    "Y": 361.3009948730469,
+    "Z": 1775.4530029296875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 50,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -184.02139282226562,
+    "Y": -8.155044555664062,
+    "Z": 171.18954467773438,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 57,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1294.9949951171875,
+    "Y": 361.33099365234375,
+    "Z": 1769.698974609375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 59,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -456.8572082519531,
+    "Y": -12.242045402526855,
+    "Z": 165.8498077392578,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 63,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": 2252.931884765625,
+    "Y": 9.699010848999023,
+    "Z": 153.7449951171875,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 64,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -444.510009765625,
+    "Y": -12.212052345275879,
+    "Z": 176.70001220703125,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 66,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -184.84347534179688,
+    "Y": -8.155044555664062,
+    "Z": 167.49285888671875,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 68,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": 601.1561889648438,
+    "Y": 50.29041290283203,
+    "Z": 144.17701721191406,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 69,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": 601.35302734375,
+    "Y": 50.29041290283203,
+    "Z": 152.9600067138672,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 71,
+    "Type": "AbstractCraftingStation",
+    "Name": null,
+    "X": -1293.364013671875,
+    "Y": 361.322998046875,
+    "Z": 1767.362060546875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 24,
+    "Type": "AbstractCraftingStation-Interactive",
+    "Name": null,
+    "X": -1295.43896484375,
+    "Y": 361.5299987792969,
+    "Z": 1774.4930419921875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 41,
+    "Type": "AbstractCraftingStation-Interactive",
+    "Name": null,
+    "X": -1288.0889892578125,
+    "Y": 361.5177001953125,
+    "Z": 1779.676025390625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 72,
+    "Type": "AbstractCraftingStation-Interactive",
+    "Name": null,
+    "X": -1291.7139892578125,
+    "Y": 361.5177001953125,
+    "Z": 1777.1319580078125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 4,
+    "Type": "CharacterSpawner",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 6187,
+    "Type": "CookingStation",
+    "Name": null,
+    "X": -436.4742126464844,
+    "Y": -11.304189682006836,
+    "Z": 193.24317932128906,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 3,
+    "Type": "DayNightWeather",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 2,
+    "Type": "EditorCommands",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 4446,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": -122.34172821044922,
+    "Y": -10.8541259765625,
+    "Z": -315.8585510253906,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 17903,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 0.49213171005249023,
+    "Y": -7.103532791137695,
+    "Z": -68.04009246826172,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17909,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 25.392698287963867,
+    "Y": -1.187499761581421,
+    "Z": -40.059364318847656,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17920,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 65.82940673828125,
+    "Y": 5.993901252746582,
+    "Z": -39.82264709472656,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17924,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 62.63050079345703,
+    "Y": 4.5625,
+    "Z": -62.73497009277344,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17928,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 60.56130599975586,
+    "Y": 4.586732864379883,
+    "Z": -78.91783905029297,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17936,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 39.9041748046875,
+    "Y": -11.073405265808105,
+    "Z": -103.62376403808594,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18028,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 22.91851806640625,
+    "Y": -11.104168891906738,
+    "Z": -115.57917785644531,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18281,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 65.80509185791016,
+    "Y": 5.941882133483887,
+    "Z": -39.87626647949219,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 30940,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 25.447973251342773,
+    "Y": -1.187499761581421,
+    "Z": -40.11463928222656,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 30999,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 1.0534127950668335,
+    "Y": -7.475342273712158,
+    "Z": -68.86686706542969,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 72071,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": -122.31841278076172,
+    "Y": -10.8541259765625,
+    "Z": -315.78857421875,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 72073,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": -85.21671295166016,
+    "Y": -5.4375,
+    "Z": -267.1083679199219,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 72170,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 9.165849685668945,
+    "Y": -0.9738991260528564,
+    "Z": -318.3555603027344,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 72268,
+    "Type": "EssenceCrystal",
+    "Name": "Tainted Essence Crystal",
+    "X": 40.69771957397461,
+    "Y": 1.278045654296875,
+    "Z": -378.94671630859375,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 18052,
+    "Type": "EssenceCrystal_Event",
+    "Name": "Tainted Prism",
+    "X": 37.20037841796875,
+    "Y": -1.8541259765625,
+    "Z": 114.177978515625,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18053,
+    "Type": "EssenceCrystal_Event",
+    "Name": "Tainted Prism",
+    "X": 42.611083984375,
+    "Y": -1.8900666236877441,
+    "Z": 119.13433837890625,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18054,
+    "Type": "EssenceCrystal_Event",
+    "Name": "Tainted Prism",
+    "X": 45.417388916015625,
+    "Y": -1.8078041076660156,
+    "Z": 128.01565551757812,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18055,
+    "Type": "EssenceCrystal_Event",
+    "Name": "Tainted Prism",
+    "X": 47.032379150390625,
+    "Y": -1.8862154483795166,
+    "Z": 120.12078857421875,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18056,
+    "Type": "EssenceCrystal_Event",
+    "Name": "Tainted Prism",
+    "X": 43.81829833984375,
+    "Y": -1.9179458618164062,
+    "Z": 123.74755859375,
+    "LootBundle": "bundle_simple",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 26101,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1250.6517333984375,
+    "Y": 344.9926452636719,
+    "Z": 1646.52783203125,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26111,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1238.7764892578125,
+    "Y": 346.355712890625,
+    "Z": 1670.734619140625,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26112,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1244.3343505859375,
+    "Y": 344.92681884765625,
+    "Z": 1645.8348388671875,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26116,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1314.42529296875,
+    "Y": 341.03619384765625,
+    "Z": 1663.8775634765625,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26145,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1295.261474609375,
+    "Y": 345.6275329589844,
+    "Z": 1699.350341796875,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26146,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1323.7911376953125,
+    "Y": 341.2508239746094,
+    "Z": 1668.3369140625,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26387,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1295.261474609375,
+    "Y": 345.6275329589844,
+    "Z": 1699.350341796875,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26393,
+    "Type": "FriendlyBase-NPCGuard-Skyland",
+    "Name": "Zenithean Guard",
+    "X": -1238.7764892578125,
+    "Y": 346.355712890625,
+    "Z": 1670.734619140625,
+    "LootBundle": "plains_leveling_lowchance_enemy_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 7,
+    "Type": "GameSystems",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export",
+      "20261113-183006-proxy-export"
+    ]
+  },
+  {
+    "Id": 8306,
+    "Type": "Harvest-Node-Ore-Rock",
+    "Name": null,
+    "X": -1285.3287353515625,
+    "Y": 345.25079345703125,
+    "Z": 1711.5714111328125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 8336,
+    "Type": "Harvest-Node-Ore-Rock",
+    "Name": null,
+    "X": -1299.427001953125,
+    "Y": 333.6575622558594,
+    "Z": 1643.6715087890625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 8447,
+    "Type": "Harvest-Node-Ore-Rock",
+    "Name": null,
+    "X": -1212.4560546875,
+    "Y": 330.31695556640625,
+    "Z": 1598.8052978515625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 10912,
+    "Type": "Harvest-Node-Ore-Rock",
+    "Name": null,
+    "X": -1363.86767578125,
+    "Y": 331.0716247558594,
+    "Z": 1650.9049072265625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25776,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1317.673583984375,
+    "Y": 328.39898681640625,
+    "Z": 1578.390380859375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25782,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1330.80419921875,
+    "Y": 323.5004577636719,
+    "Z": 1509.727783203125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25783,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1345.8682861328125,
+    "Y": 336.4849853515625,
+    "Z": 1634.9344482421875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25786,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1250.3707275390625,
+    "Y": 327.78900146484375,
+    "Z": 1548.1702880859375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25792,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1305.7142333984375,
+    "Y": 324.5789794921875,
+    "Z": 1545.5003662109375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25793,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1318.519287109375,
+    "Y": 326.29876708984375,
+    "Z": 1449.85595703125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25800,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1288.030029296875,
+    "Y": 323.6400146484375,
+    "Z": 1506.4599609375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25809,
+    "Type": "Harvest-Node-Tree",
+    "Name": null,
+    "X": -1295.0765380859375,
+    "Y": 323.69000244140625,
+    "Z": 1509.2666015625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 25777,
+    "Type": "Harvest-Node-Tree-Uncommon-Skyland",
+    "Name": null,
+    "X": -1366.55322265625,
+    "Y": 323.7677917480469,
+    "Z": 1488.608642578125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 163,
+    "Type": "InstancedAreaTrigger",
+    "Name": null,
+    "X": -492.20001220703125,
+    "Y": 17.540000915527344,
+    "Z": 293.8500061035156,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 5,
+    "Type": "ItemManager",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export",
+      "20261113-183006-proxy-export"
+    ]
+  },
+  {
+    "Id": 9,
+    "Type": "LiveOpsManager",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export",
+      "20261113-183006-proxy-export"
+    ]
+  },
+  {
+    "Id": 1001,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1300.800048828125,
+    "Y": 349.95001220703125,
+    "Z": 1552.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1002,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1300.800048828125,
+    "Y": 349.95001220703125,
+    "Z": 1552.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1003,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1300.800048828125,
+    "Y": 349.95001220703125,
+    "Z": 1552.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261104-210818-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1004,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1300.800048828125,
+    "Y": 349.95001220703125,
+    "Z": 1552.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1005,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1300.800048828125,
+    "Y": 349.95001220703125,
+    "Z": 1552.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1006,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1007,
+    "Type": "NOScript",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1008,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1289.419677734375,
+    "Y": 362.0970153808594,
+    "Z": 1745.197509765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1009,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1289.419677734375,
+    "Y": 362.0970153808594,
+    "Z": 1745.197509765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1010,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1289.419677734375,
+    "Y": 362.0970153808594,
+    "Z": 1745.197509765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1011,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1289.419677734375,
+    "Y": 362.0970153808594,
+    "Z": 1745.197509765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1012,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1289.419677734375,
+    "Y": 362.0970153808594,
+    "Z": 1745.197509765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1013,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1014,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1015,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1016,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1017,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1018,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1990.993408203125,
+    "Y": 508.97467041015625,
+    "Z": 1216.1435546875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1019,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2058.32763671875,
+    "Y": 513.207763671875,
+    "Z": 1230.6151123046875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1020,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2083.280029296875,
+    "Y": 509.41650390625,
+    "Z": 1370.9599609375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1021,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2069.18310546875,
+    "Y": 502.05767822265625,
+    "Z": 1424.1763916015625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1022,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2089.08740234375,
+    "Y": 477.39990234375,
+    "Z": 1497.64404296875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1023,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2137.18798828125,
+    "Y": 477.5691223144531,
+    "Z": 1426.591552734375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1024,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1025,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1026,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1027,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1028,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -1235.2318115234375,
+    "Y": 347.40875244140625,
+    "Z": 1679.5975341796875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1029,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2027.8399658203125,
+    "Y": -64.55338287353516,
+    "Z": 1193.1800537109375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1030,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2032.5955810546875,
+    "Y": -68.9793701171875,
+    "Z": 1170.71240234375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1031,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2048.64990234375,
+    "Y": -69.0494384765625,
+    "Z": 1204.3900146484375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1032,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2003.3699951171875,
+    "Y": -68.9293212890625,
+    "Z": 1194.06005859375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1033,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2048.830078125,
+    "Y": -68.91943359375,
+    "Z": 1183.719970703125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1034,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2012.3900146484375,
+    "Y": -69.0494384765625,
+    "Z": 1175.3599853515625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1035,
+    "Type": "NOScript",
+    "Name": null,
+    "X": -2013.0999755859375,
+    "Y": -68.9893798828125,
+    "Z": 1206,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 1036,
+    "Type": "NOScript",
+    "Name": null,
+    "X": 0,
+    "Y": 0,
+    "Z": 0,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export",
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 17794,
+    "Type": "PVPArena",
+    "Name": null,
+    "X": -40.58141326904297,
+    "Y": -3.373101234436035,
+    "Z": -948.8287353515625,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-183006-proxy-export"
+    ]
+  },
+  {
+    "Id": 577,
+    "Type": "PbcMarker",
+    "Name": null,
+    "X": -171.47555541992188,
+    "Y": -13.196918487548828,
+    "Z": 529.1597900390625,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 22326,
+    "Type": "Pet-Butterfly1",
+    "Name": null,
+    "X": -184.83334350585938,
+    "Y": -9.52081298828125,
+    "Z": -229.6666717529297,
+    "LootBundle": null,
+    "Sources": [
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 51,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -1223.81201171875,
+    "Y": 347.1741943359375,
+    "Z": 1678.439453125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 53,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -1286.469970703125,
+    "Y": 360.944580078125,
+    "Z": 1747.81005859375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 62,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -1351.719970703125,
+    "Y": 328.8890075683594,
+    "Z": 1681.3408203125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 576,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -170.71556091308594,
+    "Y": -15.531574249267578,
+    "Z": 529.1997680664062,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 11304,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -1395.9000244140625,
+    "Y": 322.47698974609375,
+    "Z": 1636.4200439453125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 18682,
+    "Type": "PlannedBuildingComponentStation",
+    "Name": null,
+    "X": -170.71556091308594,
+    "Y": -15.531574249267578,
+    "Z": 529.1997680664062,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 4262,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -226.89999389648438,
+    "Y": -5.699999809265137,
+    "Z": -553.5,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4557,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -189.86000061035156,
+    "Y": -8.920000076293945,
+    "Z": -862.510009765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4639,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 253.27146911621094,
+    "Y": -1.2669849395751953,
+    "Z": -1029.92529296875,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 6248,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 7633,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 7746,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 7835,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -165.16761779785156,
+    "Y": -10.458860397338867,
+    "Z": 210.7837371826172,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 7838,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -150.72000122070312,
+    "Y": -9.84000015258789,
+    "Z": 286.16998291015625,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 7862,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 8187,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 8333,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -1108.804931640625,
+    "Y": 12.1458740234375,
+    "Z": 4.881324768066406,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 15508,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -165.16761779785156,
+    "Y": -10.458860397338867,
+    "Z": 210.7837371826172,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 15587,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 22.88892936706543,
+    "Y": -10.830869674682617,
+    "Z": -110.16000366210938,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 15749,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 15921,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 2292.610107421875,
+    "Y": 2.200000047683716,
+    "Z": 322.0400085449219,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16352,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 1831.81005859375,
+    "Y": -6.8575439453125,
+    "Z": -364.8999938964844,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 17219,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -1108.720947265625,
+    "Y": 12.1458740234375,
+    "Z": 4.511138916015625,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17345,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -1109.724853515625,
+    "Y": 12.1458740234375,
+    "Z": 4.230541229248047,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17568,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -165.16761779785156,
+    "Y": -10.458860397338867,
+    "Z": 210.7837371826172,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17822,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -216.51046752929688,
+    "Y": -12.094420433044434,
+    "Z": 55.95098114013672,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17899,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 22.88892936706543,
+    "Y": -10.830869674682617,
+    "Z": -110.16000366210938,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 25460,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 2371.882568359375,
+    "Y": 8.379441261291504,
+    "Z": -38.71647644042969,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 26108,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -1257.715087890625,
+    "Y": 330.22137451171875,
+    "Z": 1586.99072265625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26337,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -1324.400146484375,
+    "Y": 331.0158386230469,
+    "Z": 1377.469482421875,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26907,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 435.0299987792969,
+    "Y": -5.539999961853027,
+    "Z": -369.6199951171875,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 27240,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 432.67999267578125,
+    "Y": -0.07999999821186066,
+    "Z": -458.4700012207031,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 30867,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": -54.650001525878906,
+    "Y": -6.739999771118164,
+    "Z": 36.8800048828125,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 30968,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 22.88892936706543,
+    "Y": -10.830869674682617,
+    "Z": -110.16000366210938,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 71803,
+    "Type": "PublicEvent",
+    "Name": null,
+    "X": 6.438777923583984,
+    "Y": -1.100000023841858,
+    "Z": -285.23388671875,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 15948,
+    "Type": "PublicEvent-Collect",
+    "Name": null,
+    "X": 2446.29248046875,
+    "Y": 1.2024776935577393,
+    "Z": 116.75827026367188,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16656,
+    "Type": "PublicEvent-Collect",
+    "Name": null,
+    "X": 2439.3193359375,
+    "Y": 3.484330415725708,
+    "Z": 113.59956359863281,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 25435,
+    "Type": "PublicEvent-Collect",
+    "Name": null,
+    "X": 2446.519287109375,
+    "Y": 1.202895164489746,
+    "Z": 117.17344665527344,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25728,
+    "Type": "PublicEvent-Collect",
+    "Name": null,
+    "X": 2429.134033203125,
+    "Y": 0.45355987548828125,
+    "Z": 276.9909362792969,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 4095,
+    "Type": "PublicEvent-Defend",
+    "Name": null,
+    "X": -302.6499938964844,
+    "Y": -6.079999923706055,
+    "Z": -703.3300170898438,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 6651,
+    "Type": "PublicEvent-Defend",
+    "Name": null,
+    "X": 6.038808345794678,
+    "Y": -12.420777320861816,
+    "Z": 622.4000244140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 17889,
+    "Type": "PublicEvent-Defend",
+    "Name": null,
+    "X": 58.32611083984375,
+    "Y": -1.5705174207687378,
+    "Z": 129.69467163085938,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 26018,
+    "Type": "PublicEvent-Defend",
+    "Name": null,
+    "X": -1282.513916015625,
+    "Y": 334.377685546875,
+    "Z": 1395.2950439453125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 72398,
+    "Type": "PublicEvent-Defend",
+    "Name": null,
+    "X": -87.94564819335938,
+    "Y": -1.5300006866455078,
+    "Z": -379.7765808105469,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 17539,
+    "Type": "PublicEvent-Skirmish",
+    "Name": null,
+    "X": -182.5,
+    "Y": -15.319999694824219,
+    "Z": 528.7520751953125,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 24896,
+    "Type": "PublicEvent-Skirmish",
+    "Name": null,
+    "X": -182.5,
+    "Y": -15.319999694824219,
+    "Z": 528.7520751953125,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 26238,
+    "Type": "PublicEvent-Skirmish",
+    "Name": null,
+    "X": -1402.842041015625,
+    "Y": 322.4603271484375,
+    "Z": 1636.5972900390625,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 26297,
+    "Type": "PublicEvent-WorldBoss-Citadel",
+    "Name": null,
+    "X": -1384.968017578125,
+    "Y": 325.6520080566406,
+    "Z": 1534.2236328125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 75,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -167.9975128173828,
+    "Y": -13.512537002563477,
+    "Z": -144.3031768798828,
+    "LootBundle": null,
+    "Sources": [
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 79,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -149.830078125,
+    "Y": -8.464213371276855,
+    "Z": 7.178596496582031,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 85,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -170.65518188476562,
+    "Y": -10.640316009521484,
+    "Z": 199.47720336914062,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 89,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": 2427.767333984375,
+    "Y": 1.5534262657165527,
+    "Z": 152.07884216308594,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 102,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": 201.52423095703125,
+    "Y": -2.520508050918579,
+    "Z": -927.20947265625,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 104,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -40.63848876953125,
+    "Y": -2.696932315826416,
+    "Z": 436.552001953125,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 109,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -92.00517272949219,
+    "Y": -14.733261108398438,
+    "Z": 540.533935546875,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 110,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -94.06863403320312,
+    "Y": -8.37082576751709,
+    "Z": -286.8233642578125,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 112,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": 245.5045928955078,
+    "Y": 1.5036462545394897,
+    "Z": -797.5738525390625,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 117,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -334.5365295410156,
+    "Y": -5.902383804321289,
+    "Z": -876.3638305664062,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 121,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": 605.23291015625,
+    "Y": 37.469974517822266,
+    "Z": 149.25006103515625,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 135,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": 44.07874298095703,
+    "Y": 0.9899388551712036,
+    "Z": -45.94609069824219,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 157,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -23.6712646484375,
+    "Y": -8.00875186920166,
+    "Z": 560.8369140625,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 159,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -1298.8546142578125,
+    "Y": 326.8423156738281,
+    "Z": 1551.5167236328125,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 161,
+    "Type": "SpatialRoute",
+    "Name": null,
+    "X": -211.58407592773438,
+    "Y": -6.299023151397705,
+    "Z": -251.61019897460938,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 43,
+    "Type": "Teleporter",
+    "Name": null,
+    "X": -461.82000732421875,
+    "Y": -16.239999771118164,
+    "Z": 122.56999969482422,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 52,
+    "Type": "Teleporter",
+    "Name": null,
+    "X": -1015.719970703125,
+    "Y": 2.7300000190734863,
+    "Z": -125.0999984741211,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 28,
+    "Type": "TeleporterPlane",
+    "Name": null,
+    "X": -1065.0999755859375,
+    "Y": 408.20001220703125,
+    "Z": 905.0999755859375,
+    "LootBundle": null,
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 37,
+    "Type": "Vendor",
+    "Name": "Vendor",
+    "X": 10.59000015258789,
+    "Y": -9.29699993133545,
+    "Z": 489.7919921875,
+    "LootBundle": null,
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 55,
+    "Type": "Vendor",
+    "Name": "Vendor",
+    "X": -420.3999938964844,
+    "Y": 2.200000047683716,
+    "Z": -936.8400268554688,
+    "LootBundle": null,
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 58,
+    "Type": "Vendor",
+    "Name": "Vendor",
+    "X": -440,
+    "Y": -11.300000190734863,
+    "Z": 196.5,
+    "LootBundle": null,
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 70,
+    "Type": "Vendor",
+    "Name": "Vendor",
+    "X": 623.2150268554688,
+    "Y": 50.268001556396484,
+    "Z": 158.5399932861328,
+    "LootBundle": null,
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 16036,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2469.276123046875,
+    "Y": 16.5625,
+    "Z": 115.6949462890625,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16037,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2477.24560546875,
+    "Y": 18.39166259765625,
+    "Z": 105.36798095703125,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16040,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2438.092529296875,
+    "Y": 23.02339744567871,
+    "Z": 81.16455841064453,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16041,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2439.518310546875,
+    "Y": 23.506132125854492,
+    "Z": 76.10113525390625,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16044,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2438.611083984375,
+    "Y": 9.125635147094727,
+    "Z": 97.4843521118164,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16045,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2455.867919921875,
+    "Y": 2.014833688735962,
+    "Z": 81.73612976074219,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16047,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2441.915771484375,
+    "Y": 21.80170440673828,
+    "Z": 81.92359161376953,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16049,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2477.129150390625,
+    "Y": 16.34657859802246,
+    "Z": 117.97306823730469,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16051,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2451.555419921875,
+    "Y": 11.402944564819336,
+    "Z": 80.94282531738281,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16053,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2473.12158203125,
+    "Y": 3.5064632892608643,
+    "Z": 93.4310302734375,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16056,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2430.03125,
+    "Y": 25.838485717773438,
+    "Z": 72.57434844970703,
+    "LootBundle": null,
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16727,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2471.232177734375,
+    "Y": 15.236543655395508,
+    "Z": 124.76399230957031,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16728,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2469.760986328125,
+    "Y": 16.5625,
+    "Z": 115.5924072265625,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16729,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2477.1435546875,
+    "Y": 18.421438217163086,
+    "Z": 105.50371551513672,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16730,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2472.24462890625,
+    "Y": 19.136188507080078,
+    "Z": 138.47866821289062,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16731,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2473.167236328125,
+    "Y": 17.840312957763672,
+    "Z": 142.38157653808594,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16732,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2430.346923828125,
+    "Y": 19.826557159423828,
+    "Z": 120.01372528076172,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16733,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2476.0205078125,
+    "Y": 18.770816802978516,
+    "Z": 141.73825073242188,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16734,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2477.363525390625,
+    "Y": 16.585206985473633,
+    "Z": 117.34849548339844,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16735,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2470.92236328125,
+    "Y": 9.772224426269531,
+    "Z": 133.43226623535156,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16736,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2423.57373046875,
+    "Y": 24.668428421020508,
+    "Z": 98.71082305908203,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16737,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2444.83740234375,
+    "Y": 2.614621162414551,
+    "Z": 147.93753051757812,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16738,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2438.91943359375,
+    "Y": 4.684248447418213,
+    "Z": 98.56793212890625,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16739,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2439.770751953125,
+    "Y": 3.659043788909912,
+    "Z": 104.29576110839844,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16740,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2436.02685546875,
+    "Y": 17.998973846435547,
+    "Z": 132.32850646972656,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16741,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2415.10302734375,
+    "Y": 17.468029022216797,
+    "Z": 107.80093383789062,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16804,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2441.76171875,
+    "Y": 22.17792320251465,
+    "Z": 80.93910217285156,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16805,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2438.30126953125,
+    "Y": 22.983091354370117,
+    "Z": 81.03221893310547,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16806,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2472.881103515625,
+    "Y": 3.540057897567749,
+    "Z": 93.68215942382812,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16809,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2440.4111328125,
+    "Y": 23.534523010253906,
+    "Z": 76.19688415527344,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16810,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2423.449951171875,
+    "Y": 30.520706176757812,
+    "Z": 72.275634765625,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16811,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2451.21044921875,
+    "Y": 11.679222106933594,
+    "Z": 81.15218353271484,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16812,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2456.331787109375,
+    "Y": 1.9746395349502563,
+    "Z": 81.38493347167969,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16813,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2430.025146484375,
+    "Y": 25.83887481689453,
+    "Z": 72.64644622802734,
+    "LootBundle": null,
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 25538,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2476.8759765625,
+    "Y": 18.360671997070312,
+    "Z": 105.84546661376953,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25541,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2437.859130859375,
+    "Y": 23.460384368896484,
+    "Z": 80.16300964355469,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25542,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2439.55615234375,
+    "Y": 23.518346786499023,
+    "Z": 76.44631958007812,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25543,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2423.7685546875,
+    "Y": 30.51017951965332,
+    "Z": 72.23118591308594,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25545,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2438.19775390625,
+    "Y": 9.139579772949219,
+    "Z": 97.81747436523438,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25546,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2456.46923828125,
+    "Y": 1.8835258483886719,
+    "Z": 82.29209899902344,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25548,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2441.458740234375,
+    "Y": 21.829736709594727,
+    "Z": 81.80491638183594,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25552,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2451.531494140625,
+    "Y": 11.42025089263916,
+    "Z": 81.22672271728516,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25553,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2423.576904296875,
+    "Y": 24.974769592285156,
+    "Z": 97.96100616455078,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25554,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2473.125732421875,
+    "Y": 3.6608119010925293,
+    "Z": 93.89964294433594,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25557,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2430.90771484375,
+    "Y": 25.652036666870117,
+    "Z": 72.74951934814453,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25686,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2451.25244140625,
+    "Y": 11.813111305236816,
+    "Z": 81.74622344970703,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25687,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2455.851318359375,
+    "Y": 2.028219223022461,
+    "Z": 81.57225036621094,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25688,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2469.39013671875,
+    "Y": 16.5625,
+    "Z": 115.37054443359375,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25690,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2441.695068359375,
+    "Y": 21.970640182495117,
+    "Z": 81.431640625,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25691,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2477.016845703125,
+    "Y": 16.387649536132812,
+    "Z": 117.73600006103516,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25693,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2470.802978515625,
+    "Y": 15.11386489868164,
+    "Z": 125.07784271240234,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25696,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2471.111328125,
+    "Y": 9.88924503326416,
+    "Z": 134.11619567871094,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25699,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2472.565673828125,
+    "Y": 19.190906524658203,
+    "Z": 138.7443389892578,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25703,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2475.91943359375,
+    "Y": 18.929105758666992,
+    "Z": 141.1320037841797,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25778,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2452.919921875,
+    "Y": 16.283245086669922,
+    "Z": 240.7650604248047,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25779,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2452.306640625,
+    "Y": 19.848588943481445,
+    "Z": 214.6544189453125,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25780,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2439.204345703125,
+    "Y": 30.262659072875977,
+    "Z": 231.06065368652344,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25781,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2428.35498046875,
+    "Y": 27.722362518310547,
+    "Z": 225.5249481201172,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25784,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2416.12646484375,
+    "Y": 0.6162089705467224,
+    "Z": 205.7621612548828,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25840,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2448.4931640625,
+    "Y": 6.3621110916137695,
+    "Z": 273.53955078125,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25843,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2408.6708984375,
+    "Y": 20.944393157958984,
+    "Z": 234.1343536376953,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25846,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2370.869140625,
+    "Y": 6.215956211090088,
+    "Z": 235.28929138183594,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25849,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2406.673828125,
+    "Y": 23.723501205444336,
+    "Z": 228.30455017089844,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25850,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2442.8291015625,
+    "Y": 3.228991985321045,
+    "Z": 253.61265563964844,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25851,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2386.451904296875,
+    "Y": 7.820534706115723,
+    "Z": 266.23028564453125,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25852,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2390.546142578125,
+    "Y": 13.895788192749023,
+    "Z": 227.3883514404297,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25855,
+    "Type": "collectevent_orb",
+    "Name": null,
+    "X": 2395.85791015625,
+    "Y": 6.527100563049316,
+    "Z": 290.5478515625,
+    "LootBundle": null,
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 4020,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -982.8634643554688,
+    "Y": 3.0173099040985107,
+    "Z": -82.08592224121094,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4202,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -297.45001220703125,
+    "Y": 2.927999973297119,
+    "Z": -688.3629760742188,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4237,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -280.9316711425781,
+    "Y": -7.25793981552124,
+    "Z": -586.7733764648438,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4296,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -234.73822021484375,
+    "Y": -12.119999885559082,
+    "Z": 63.17131042480469,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4341,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -150.51206970214844,
+    "Y": -7.771999835968018,
+    "Z": 65.302001953125,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4348,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -142.3828887939453,
+    "Y": 9.629090309143066,
+    "Z": 186.347900390625,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4357,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -105.95387268066406,
+    "Y": 6.159999847412109,
+    "Z": 149.62289428710938,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4362,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -225.6221923828125,
+    "Y": 4.3277997970581055,
+    "Z": -495.0964050292969,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4373,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -242.5647735595703,
+    "Y": 1.16867995262146,
+    "Z": -447.1422119140625,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4376,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -277.1780090332031,
+    "Y": 9.112000465393066,
+    "Z": -443.7980041503906,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4383,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -149.11900329589844,
+    "Y": 2.6579999923706055,
+    "Z": -444.4570007324219,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4385,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -163.11399841308594,
+    "Y": 5.939000129699707,
+    "Z": -427.4259948730469,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4437,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -177.8699951171875,
+    "Y": -13.567000389099121,
+    "Z": -312.7869873046875,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4441,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -92.35748291015625,
+    "Y": -4.325069904327393,
+    "Z": -360.2739562988281,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4443,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -148.07699584960938,
+    "Y": -15.614999771118164,
+    "Z": 3.502000093460083,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-090105-proxy-export"
+    ]
+  },
+  {
+    "Id": 4457,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -103.57599639892578,
+    "Y": 0.7826600074768066,
+    "Z": 1.4780000448226929,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 4672,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 154.58999633789062,
+    "Y": -1.687000036239624,
+    "Z": -1101.9730224609375,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4709,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 279.8009948730469,
+    "Y": 15.562000274658203,
+    "Z": -969.2080078125,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4733,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 313.31500244140625,
+    "Y": 0.32499998807907104,
+    "Z": -938.6749877929688,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 4827,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 359.72601318359375,
+    "Y": 17.718000411987305,
+    "Z": -825.0310668945312,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Id": 5069,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -142.3828887939453,
+    "Y": 9.629090309143066,
+    "Z": 186.347900390625,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5071,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -205.5538330078125,
+    "Y": -9.56134033203125,
+    "Z": 229.21380615234375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5079,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -150.51206970214844,
+    "Y": -7.771999835968018,
+    "Z": 65.302001953125,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5095,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -105.95387268066406,
+    "Y": 6.159999847412109,
+    "Z": 149.62289428710938,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5105,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -148.07699584960938,
+    "Y": -15.614999771118164,
+    "Z": 3.502000093460083,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5109,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -103.57599639892578,
+    "Y": 0.7826600074768066,
+    "Z": 1.4780000448226929,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5147,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -25.71200942993164,
+    "Y": -5.191999912261963,
+    "Z": -42.801239013671875,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5248,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 5.878960132598877,
+    "Y": -9.72599983215332,
+    "Z": -87.59638977050781,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5323,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 43.04100036621094,
+    "Y": -10.66100025177002,
+    "Z": -123.60299682617188,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 5652,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -100.802001953125,
+    "Y": -11.03600025177002,
+    "Z": -150.75099182128906,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 6212,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -142.3828887939453,
+    "Y": 9.629090309143066,
+    "Z": 186.347900390625,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 6216,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -205.5538330078125,
+    "Y": -9.56134033203125,
+    "Z": 229.21380615234375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 6256,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -142.3828887939453,
+    "Y": 9.629090309143066,
+    "Z": 186.347900390625,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 6260,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -205.5538330078125,
+    "Y": -9.56134033203125,
+    "Z": 229.21380615234375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 6371,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -44.80406188964844,
+    "Y": 29.64113998413086,
+    "Z": 584.6353149414062,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 6404,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -76.76319122314453,
+    "Y": -15.562100410461426,
+    "Z": 510.86474609375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 6405,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -0.9736700057983398,
+    "Y": -1.6166499853134155,
+    "Z": 549.8953857421875,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Id": 7519,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -982.8634643554688,
+    "Y": 3.0173099040985107,
+    "Z": -82.08592224121094,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 8300,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1218.5870361328125,
+    "Y": 360.9446105957031,
+    "Z": 1764.8990478515625,
+    "LootBundle": "skyland1_POI1_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 8363,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1347.58251953125,
+    "Y": 324.8746337890625,
+    "Z": 1691.64404296875,
+    "LootBundle": "skyland1_POI1_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 8407,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 133.75999450683594,
+    "Y": -14.305720329284668,
+    "Z": 95.88999938964844,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 8463,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1331.78857421875,
+    "Y": 331.3376159667969,
+    "Z": 1600.315185546875,
+    "LootBundle": "skyland1_POI1_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 8538,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1237.820068359375,
+    "Y": 359.56451416015625,
+    "Z": 1573.8499755859375,
+    "LootBundle": "skyland1_POI1_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9159,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1059.6280517578125,
+    "Y": 474.1400146484375,
+    "Z": 820.8579711914062,
+    "LootBundle": "skyland1_FTUE_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9160,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1015.64599609375,
+    "Y": 451.8529968261719,
+    "Z": 888.552978515625,
+    "LootBundle": "skyland1_FTUE_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9165,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1071.822021484375,
+    "Y": 464.1340026855469,
+    "Z": 906.2529296875,
+    "LootBundle": "skyland1_FTUE_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9223,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1100.0379638671875,
+    "Y": 456.3940124511719,
+    "Z": 957.6959838867188,
+    "LootBundle": "skyland1_FTUE_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9258,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1127.928955078125,
+    "Y": 458.0799865722656,
+    "Z": 1088.6219482421875,
+    "LootBundle": "skyland1_FTUE_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 9480,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -1282.199951171875,
+    "Y": 323.7700500488281,
+    "Z": 1509.8800048828125,
+    "LootBundle": "skyland1_POI1_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Id": 11555,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2019.196044921875,
+    "Y": 16.073999404907227,
+    "Z": -376.4649963378906,
+    "LootBundle": "desert_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 13615,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -100.802001953125,
+    "Y": -11.03600025177002,
+    "Z": -150.75099182128906,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 13616,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -25.71200942993164,
+    "Y": -5.191999912261963,
+    "Z": -42.801239013671875,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Id": 13926,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 368.81805419921875,
+    "Y": 3.6954500675201416,
+    "Z": -393.9172668457031,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 13927,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 392.385986328125,
+    "Y": -6.3623199462890625,
+    "Z": -398.4679870605469,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 14051,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 478.2146301269531,
+    "Y": 0.5654600262641907,
+    "Z": -405.7008056640625,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 14058,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 428.6822814941406,
+    "Y": 10.89369010925293,
+    "Z": -305.6136169433594,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 14064,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 496.1680908203125,
+    "Y": 24.256000518798828,
+    "Z": -416.0046691894531,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 14071,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 478.1558837890625,
+    "Y": 19.367990493774414,
+    "Z": -476.2691345214844,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 15856,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2304.039306640625,
+    "Y": 13.404419898986816,
+    "Z": 165.2119598388672,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 15973,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2277.966552734375,
+    "Y": 12.519949913024902,
+    "Z": 107.7757797241211,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16275,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 1988.135009765625,
+    "Y": -0.12443999946117401,
+    "Z": -265.107666015625,
+    "LootBundle": "desert_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16436,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2291.8505859375,
+    "Y": 12.123419761657715,
+    "Z": 246.24490356445312,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16447,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2304.039306640625,
+    "Y": 13.404419898986816,
+    "Z": 165.2119598388672,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16481,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2277.966552734375,
+    "Y": 12.519949913024902,
+    "Z": 107.7757797241211,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16496,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2285.317138671875,
+    "Y": 23.610919952392578,
+    "Z": 260.5961608886719,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 16541,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 1988.135009765625,
+    "Y": -0.12443999946117401,
+    "Z": -265.107666015625,
+    "LootBundle": "desert_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16545,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2019.196044921875,
+    "Y": 16.073999404907227,
+    "Z": -376.4649963378906,
+    "LootBundle": "desert_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 16613,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 1976.388916015625,
+    "Y": 1.1483700275421143,
+    "Z": -481.192626953125,
+    "LootBundle": "desert_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Id": 17401,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -76.76319122314453,
+    "Y": -15.562100410461426,
+    "Z": 510.86474609375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17402,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -0.9736700057983398,
+    "Y": -1.6166499853134155,
+    "Z": 549.8953857421875,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17403,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -149.74600219726562,
+    "Y": -15.767000198364258,
+    "Z": 534.47900390625,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17481,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -44.80406188964844,
+    "Y": 29.64113998413086,
+    "Z": 584.6353149414062,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Id": 17546,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 178.9600067138672,
+    "Y": -12.279999732971191,
+    "Z": -27.950000762939453,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 17550,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 169.74000549316406,
+    "Y": -12.329999923706055,
+    "Z": -44.90999984741211,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Id": 17901,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 60.810089111328125,
+    "Y": 4.380000114440918,
+    "Z": -80.67005920410156,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17902,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 76.31958770751953,
+    "Y": 5.732920169830322,
+    "Z": -56.17877960205078,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17919,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 110.19999694824219,
+    "Y": -12.279999732971191,
+    "Z": -13.850000381469727,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 17945,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -124.77999877929688,
+    "Y": -5.068999767303467,
+    "Z": -248.2899932861328,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 17949,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -121.83499908447266,
+    "Y": -16.26358985900879,
+    "Z": -263.8840026855469,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 17987,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 169.74000549316406,
+    "Y": -12.329999923706055,
+    "Z": -44.90999984741211,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 18019,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 178.9600067138672,
+    "Y": -12.279999732971191,
+    "Z": -27.950000762939453,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Id": 24730,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -76.76319122314453,
+    "Y": -15.562100410461426,
+    "Z": 510.86474609375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24731,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -0.9736700057983398,
+    "Y": -1.6166499853134155,
+    "Z": 549.8953857421875,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24732,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 93.20014953613281,
+    "Y": 6.340439796447754,
+    "Z": 602.7936401367188,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24733,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -149.74600219726562,
+    "Y": -15.767000198364258,
+    "Z": 534.47900390625,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24805,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -44.80406188964844,
+    "Y": 29.64113998413086,
+    "Z": 584.6353149414062,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24851,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -113.51148986816406,
+    "Y": 6.271999835968018,
+    "Z": 608.368896484375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24891,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -137.48165893554688,
+    "Y": -11.802499771118164,
+    "Z": 653.97802734375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 24967,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 133.63999938964844,
+    "Y": -17.517669677734375,
+    "Z": 536.1820068359375,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25006,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2277.966552734375,
+    "Y": 12.519949913024902,
+    "Z": 107.7757797241211,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25021,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2285.317138671875,
+    "Y": 23.610919952392578,
+    "Z": 260.5961608886719,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25104,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2291.8505859375,
+    "Y": 12.123419761657715,
+    "Z": 246.24490356445312,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 25115,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 2304.039306640625,
+    "Y": 13.404419898986816,
+    "Z": 165.2119598388672,
+    "LootBundle": "beach_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261107-212749-proxy-export"
+    ]
+  },
+  {
+    "Id": 27288,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 639.6143188476562,
+    "Y": 75.19999694824219,
+    "Z": 164.33717346191406,
+    "LootBundle": "mountain_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Id": 29351,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -177.8699951171875,
+    "Y": -13.567000389099121,
+    "Z": -312.7869873046875,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 29386,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -92.35748291015625,
+    "Y": -4.325069904327393,
+    "Z": -360.2739562988281,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 32722,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -6.530290126800537,
+    "Y": 6.210899829864502,
+    "Z": -301.3277893066406,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 32768,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -75.29386138916016,
+    "Y": -9.67201042175293,
+    "Z": -458.0624694824219,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 32779,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -30.3799991607666,
+    "Y": -11.359999656677246,
+    "Z": -428.739990234375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 32916,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -26.675039291381836,
+    "Y": -9.405159950256348,
+    "Z": -442.0511474609375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 33061,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 17.042999267578125,
+    "Y": -4.697999954223633,
+    "Z": -382.4230041503906,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 33075,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": 45.40999984741211,
+    "Y": 1,
+    "Z": -443.989990234375,
+    "LootBundle": "plains_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 35569,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -358.20001220703125,
+    "Y": -3,
+    "Z": -863.4199829101562,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 36473,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -297.45001220703125,
+    "Y": 2.927999973297119,
+    "Z": -688.3629760742188,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 46490,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -300.8800048828125,
+    "Y": 9.267000198364258,
+    "Z": -787.8170166015625,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  },
+  {
+    "Id": 46590,
+    "Type": "loot_chest",
+    "Name": null,
+    "X": -387.7760009765625,
+    "Y": -11.902999877929688,
+    "Z": -706.0239868164062,
+    "LootBundle": "forest_normalTreasure_leveling_bundle",
+    "Sources": [
+      "20261113-082258-proxy-export"
+    ]
+  }
+]

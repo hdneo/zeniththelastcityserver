@@ -1,0 +1,362 @@
+entity_id	type	name	x	y	z	loot_bundle	captures
+12	AbstractCraftingStation		-396.83	2.20	-956.99		1
+13	AbstractCraftingStation		-1291.81	360.94	1765.01		1
+16	AbstractCraftingStation		-420.50	-12.24	166.89		3
+18	AbstractCraftingStation		-185.71	-9.89	-230.49		2
+19	AbstractCraftingStation		-1285.21	361.32	1780.04		1
+21	AbstractCraftingStation		2274.64	9.74	153.82		3
+23	AbstractCraftingStation		-2.11	-9.00	459.30		2
+30	AbstractCraftingStation		-452.34	-8.87	191.72		3
+34	AbstractCraftingStation		-456.12	-8.84	191.67		3
+35	AbstractCraftingStation		-1296.62	361.34	1771.96		1
+36	AbstractCraftingStation		-446.74	-12.24	176.66		3
+38	AbstractCraftingStation		-448.85	-12.21	176.70		3
+39	AbstractCraftingStation		362.38	-5.13	-306.83		1
+40	AbstractCraftingStation		-185.80	-8.16	163.23		4
+42	AbstractCraftingStation		-401.03	2.20	-954.68		1
+45	AbstractCraftingStation		-6.34	-9.00	459.28		2
+47	AbstractCraftingStation		-1283.57	361.29	1777.71		1
+48	AbstractCraftingStation		-1281.97	361.30	1775.45		1
+50	AbstractCraftingStation		-184.02	-8.16	171.19		4
+57	AbstractCraftingStation		-1294.99	361.33	1769.70		1
+59	AbstractCraftingStation		-456.86	-12.24	165.85		3
+63	AbstractCraftingStation		2252.93	9.70	153.74		3
+64	AbstractCraftingStation		-444.51	-12.21	176.70		3
+66	AbstractCraftingStation		-184.84	-8.16	167.49		4
+68	AbstractCraftingStation		601.16	50.29	144.18		1
+69	AbstractCraftingStation		601.35	50.29	152.96		1
+71	AbstractCraftingStation		-1293.36	361.32	1767.36		1
+24	AbstractCraftingStation-Interactive		-1295.44	361.53	1774.49		1
+41	AbstractCraftingStation-Interactive		-1288.09	361.52	1779.68		1
+72	AbstractCraftingStation-Interactive		-1291.71	361.52	1777.13		1
+4	CharacterSpawner		0.00	0.00	0.00		13
+6187	CookingStation		-436.47	-11.30	193.24		1
+3	DayNightWeather		0.00	0.00	0.00		13
+2	EditorCommands		0.00	0.00	0.00		13
+4446	EssenceCrystal	Tainted Essence Crystal	-122.34	-10.85	-315.86	bundle_simple	1
+17903	EssenceCrystal	Tainted Essence Crystal	0.49	-7.10	-68.04	bundle_simple	1
+17909	EssenceCrystal	Tainted Essence Crystal	25.39	-1.19	-40.06	bundle_simple	1
+17920	EssenceCrystal	Tainted Essence Crystal	65.83	5.99	-39.82	bundle_simple	1
+17924	EssenceCrystal	Tainted Essence Crystal	62.63	4.56	-62.73	bundle_simple	1
+17928	EssenceCrystal	Tainted Essence Crystal	60.56	4.59	-78.92	bundle_simple	1
+17936	EssenceCrystal	Tainted Essence Crystal	39.90	-11.07	-103.62	bundle_simple	1
+18028	EssenceCrystal	Tainted Essence Crystal	22.92	-11.10	-115.58	bundle_simple	1
+18281	EssenceCrystal	Tainted Essence Crystal	65.81	5.94	-39.88	bundle_simple	1
+30940	EssenceCrystal	Tainted Essence Crystal	25.45	-1.19	-40.11	bundle_simple	1
+30999	EssenceCrystal	Tainted Essence Crystal	1.05	-7.48	-68.87	bundle_simple	1
+72071	EssenceCrystal	Tainted Essence Crystal	-122.32	-10.85	-315.79	bundle_simple	1
+72073	EssenceCrystal	Tainted Essence Crystal	-85.22	-5.44	-267.11	bundle_simple	1
+72170	EssenceCrystal	Tainted Essence Crystal	9.17	-0.97	-318.36	bundle_simple	1
+72268	EssenceCrystal	Tainted Essence Crystal	40.70	1.28	-378.95	bundle_simple	1
+18052	EssenceCrystal_Event	Tainted Prism	37.20	-1.85	114.18	bundle_simple	1
+18053	EssenceCrystal_Event	Tainted Prism	42.61	-1.89	119.13	bundle_simple	1
+18054	EssenceCrystal_Event	Tainted Prism	45.42	-1.81	128.02	bundle_simple	1
+18055	EssenceCrystal_Event	Tainted Prism	47.03	-1.89	120.12	bundle_simple	1
+18056	EssenceCrystal_Event	Tainted Prism	43.82	-1.92	123.75	bundle_simple	1
+26101	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1250.65	344.99	1646.53	plains_leveling_lowchance_enemy_bundle	1
+26111	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1238.78	346.36	1670.73	plains_leveling_lowchance_enemy_bundle	1
+26112	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1244.33	344.93	1645.83	plains_leveling_lowchance_enemy_bundle	1
+26116	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1314.43	341.04	1663.88	plains_leveling_lowchance_enemy_bundle	1
+26145	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1295.26	345.63	1699.35	plains_leveling_lowchance_enemy_bundle	1
+26146	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1323.79	341.25	1668.34	plains_leveling_lowchance_enemy_bundle	1
+26387	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1295.26	345.63	1699.35	plains_leveling_lowchance_enemy_bundle	1
+26393	FriendlyBase-NPCGuard-Skyland	Zenithean Guard	-1238.78	346.36	1670.73	plains_leveling_lowchance_enemy_bundle	1
+7	GameSystems		0.00	0.00	0.00		13
+8306	Harvest-Node-Ore-Rock		-1285.33	345.25	1711.57		1
+8336	Harvest-Node-Ore-Rock		-1299.43	333.66	1643.67		1
+8447	Harvest-Node-Ore-Rock		-1212.46	330.32	1598.81		1
+10912	Harvest-Node-Ore-Rock		-1363.87	331.07	1650.90		1
+25776	Harvest-Node-Tree		-1317.67	328.40	1578.39		1
+25782	Harvest-Node-Tree		-1330.80	323.50	1509.73		2
+25783	Harvest-Node-Tree		-1345.87	336.48	1634.93		2
+25786	Harvest-Node-Tree		-1250.37	327.79	1548.17		1
+25792	Harvest-Node-Tree		-1305.71	324.58	1545.50		1
+25793	Harvest-Node-Tree		-1318.52	326.30	1449.86		1
+25800	Harvest-Node-Tree		-1288.03	323.64	1506.46		1
+25809	Harvest-Node-Tree		-1295.08	323.69	1509.27		1
+25777	Harvest-Node-Tree-Uncommon-Skyland		-1366.55	323.77	1488.61		1
+163	InstancedAreaTrigger		-492.20	17.54	293.85		13
+5	ItemManager		0.00	0.00	0.00		13
+9	LiveOpsManager		0.00	0.00	0.00		13
+1001	NOScript		-1300.80	349.95	1552.40		13
+1002	NOScript		-1300.80	349.95	1552.40		13
+1003	NOScript		-1300.80	349.95	1552.40		13
+1004	NOScript		-1300.80	349.95	1552.40		13
+1005	NOScript		-1300.80	349.95	1552.40		13
+1006	NOScript		-1235.23	347.41	1679.60		13
+1007	NOScript		0.00	0.00	0.00		13
+1008	NOScript		-1289.42	362.10	1745.20		13
+1009	NOScript		-1289.42	362.10	1745.20		13
+1010	NOScript		-1289.42	362.10	1745.20		13
+1011	NOScript		-1289.42	362.10	1745.20		13
+1012	NOScript		-1289.42	362.10	1745.20		13
+1013	NOScript		-1235.23	347.41	1679.60		13
+1014	NOScript		-1235.23	347.41	1679.60		13
+1015	NOScript		-1235.23	347.41	1679.60		13
+1016	NOScript		-1235.23	347.41	1679.60		13
+1017	NOScript		-1235.23	347.41	1679.60		13
+1018	NOScript		-1990.99	508.97	1216.14		13
+1019	NOScript		-2058.33	513.21	1230.62		13
+1020	NOScript		-2083.28	509.42	1370.96		13
+1021	NOScript		-2069.18	502.06	1424.18		13
+1022	NOScript		-2089.09	477.40	1497.64		13
+1023	NOScript		-2137.19	477.57	1426.59		13
+1024	NOScript		-1235.23	347.41	1679.60		13
+1025	NOScript		-1235.23	347.41	1679.60		13
+1026	NOScript		-1235.23	347.41	1679.60		13
+1027	NOScript		-1235.23	347.41	1679.60		13
+1028	NOScript		-1235.23	347.41	1679.60		13
+1029	NOScript		-2027.84	-64.55	1193.18		13
+1030	NOScript		-2032.60	-68.98	1170.71		13
+1031	NOScript		-2048.65	-69.05	1204.39		13
+1032	NOScript		-2003.37	-68.93	1194.06		13
+1033	NOScript		-2048.83	-68.92	1183.72		13
+1034	NOScript		-2012.39	-69.05	1175.36		13
+1035	NOScript		-2013.10	-68.99	1206.00		13
+1036	NOScript		0.00	0.00	0.00		13
+17794	PVPArena		-40.58	-3.37	-948.83		1
+577	PbcMarker		-171.48	-13.20	529.16		2
+22326	Pet-Butterfly1		-184.83	-9.52	-229.67		1
+51	PlannedBuildingComponentStation		-1223.81	347.17	1678.44		1
+53	PlannedBuildingComponentStation		-1286.47	360.94	1747.81		1
+62	PlannedBuildingComponentStation		-1351.72	328.89	1681.34		1
+576	PlannedBuildingComponentStation		-170.72	-15.53	529.20		2
+11304	PlannedBuildingComponentStation		-1395.90	322.48	1636.42		1
+18682	PlannedBuildingComponentStation		-170.72	-15.53	529.20		1
+4262	PublicEvent		-226.90	-5.70	-553.50		1
+4557	PublicEvent		-189.86	-8.92	-862.51		1
+4639	PublicEvent		253.27	-1.27	-1029.93		1
+6248	PublicEvent		-216.51	-12.09	55.95		1
+7633	PublicEvent		-216.51	-12.09	55.95		1
+7746	PublicEvent		-216.51	-12.09	55.95		1
+7835	PublicEvent		-165.17	-10.46	210.78		1
+7838	PublicEvent		-150.72	-9.84	286.17		1
+7862	PublicEvent		-216.51	-12.09	55.95		1
+8187	PublicEvent		-216.51	-12.09	55.95		1
+8333	PublicEvent		-1108.80	12.15	4.88		1
+15508	PublicEvent		-165.17	-10.46	210.78		1
+15587	PublicEvent		22.89	-10.83	-110.16		1
+15749	PublicEvent		-216.51	-12.09	55.95		1
+15921	PublicEvent		2292.61	2.20	322.04		1
+16352	PublicEvent		1831.81	-6.86	-364.90		1
+17219	PublicEvent		-1108.72	12.15	4.51		1
+17345	PublicEvent		-1109.72	12.15	4.23		1
+17568	PublicEvent		-165.17	-10.46	210.78		1
+17822	PublicEvent		-216.51	-12.09	55.95		1
+17899	PublicEvent		22.89	-10.83	-110.16		1
+25460	PublicEvent		2371.88	8.38	-38.72		1
+26108	PublicEvent		-1257.72	330.22	1586.99		1
+26337	PublicEvent		-1324.40	331.02	1377.47		1
+26907	PublicEvent		435.03	-5.54	-369.62		1
+27240	PublicEvent		432.68	-0.08	-458.47		1
+30867	PublicEvent		-54.65	-6.74	36.88		1
+30968	PublicEvent		22.89	-10.83	-110.16		1
+71803	PublicEvent		6.44	-1.10	-285.23		1
+15948	PublicEvent-Collect		2446.29	1.20	116.76		1
+16656	PublicEvent-Collect		2439.32	3.48	113.60		1
+25435	PublicEvent-Collect		2446.52	1.20	117.17		1
+25728	PublicEvent-Collect		2429.13	0.45	276.99		1
+4095	PublicEvent-Defend		-302.65	-6.08	-703.33		1
+6651	PublicEvent-Defend		6.04	-12.42	622.40		1
+17889	PublicEvent-Defend		58.33	-1.57	129.69		1
+26018	PublicEvent-Defend		-1282.51	334.38	1395.30		1
+72398	PublicEvent-Defend		-87.95	-1.53	-379.78		1
+17539	PublicEvent-Skirmish		-182.50	-15.32	528.75		2
+24896	PublicEvent-Skirmish		-182.50	-15.32	528.75		1
+26238	PublicEvent-Skirmish		-1402.84	322.46	1636.60		1
+26297	PublicEvent-WorldBoss-Citadel		-1384.97	325.65	1534.22		1
+75	SpatialRoute		-168.00	-13.51	-144.30		1
+79	SpatialRoute		-149.83	-8.46	7.18		2
+85	SpatialRoute		-170.66	-10.64	199.48		4
+89	SpatialRoute		2427.77	1.55	152.08		3
+102	SpatialRoute		201.52	-2.52	-927.21		1
+104	SpatialRoute		-40.64	-2.70	436.55		2
+109	SpatialRoute		-92.01	-14.73	540.53		4
+110	SpatialRoute		-94.07	-8.37	-286.82		1
+112	SpatialRoute		245.50	1.50	-797.57		1
+117	SpatialRoute		-334.54	-5.90	-876.36		1
+121	SpatialRoute		605.23	37.47	149.25		1
+135	SpatialRoute		44.08	0.99	-45.95		1
+157	SpatialRoute		-23.67	-8.01	560.84		3
+159	SpatialRoute		-1298.85	326.84	1551.52		1
+161	SpatialRoute		-211.58	-6.30	-251.61		2
+43	Teleporter		-461.82	-16.24	122.57		3
+52	Teleporter		-1015.72	2.73	-125.10		2
+28	TeleporterPlane		-1065.10	408.20	905.10		1
+37	Vendor	Vendor	10.59	-9.30	489.79		3
+55	Vendor	Vendor	-420.40	2.20	-936.84		1
+58	Vendor	Vendor	-440.00	-11.30	196.50		3
+70	Vendor	Vendor	623.22	50.27	158.54		1
+16036	collectevent_orb		2469.28	16.56	115.69		1
+16037	collectevent_orb		2477.25	18.39	105.37		1
+16040	collectevent_orb		2438.09	23.02	81.16		1
+16041	collectevent_orb		2439.52	23.51	76.10		1
+16044	collectevent_orb		2438.61	9.13	97.48		1
+16045	collectevent_orb		2455.87	2.01	81.74		1
+16047	collectevent_orb		2441.92	21.80	81.92		1
+16049	collectevent_orb		2477.13	16.35	117.97		1
+16051	collectevent_orb		2451.56	11.40	80.94		1
+16053	collectevent_orb		2473.12	3.51	93.43		1
+16056	collectevent_orb		2430.03	25.84	72.57		1
+16727	collectevent_orb		2471.23	15.24	124.76		1
+16728	collectevent_orb		2469.76	16.56	115.59		1
+16729	collectevent_orb		2477.14	18.42	105.50		1
+16730	collectevent_orb		2472.24	19.14	138.48		1
+16731	collectevent_orb		2473.17	17.84	142.38		1
+16732	collectevent_orb		2430.35	19.83	120.01		1
+16733	collectevent_orb		2476.02	18.77	141.74		1
+16734	collectevent_orb		2477.36	16.59	117.35		1
+16735	collectevent_orb		2470.92	9.77	133.43		1
+16736	collectevent_orb		2423.57	24.67	98.71		1
+16737	collectevent_orb		2444.84	2.61	147.94		1
+16738	collectevent_orb		2438.92	4.68	98.57		1
+16739	collectevent_orb		2439.77	3.66	104.30		1
+16740	collectevent_orb		2436.03	18.00	132.33		1
+16741	collectevent_orb		2415.10	17.47	107.80		1
+16804	collectevent_orb		2441.76	22.18	80.94		1
+16805	collectevent_orb		2438.30	22.98	81.03		1
+16806	collectevent_orb		2472.88	3.54	93.68		1
+16809	collectevent_orb		2440.41	23.53	76.20		1
+16810	collectevent_orb		2423.45	30.52	72.28		1
+16811	collectevent_orb		2451.21	11.68	81.15		1
+16812	collectevent_orb		2456.33	1.97	81.38		1
+16813	collectevent_orb		2430.03	25.84	72.65		1
+25538	collectevent_orb		2476.88	18.36	105.85		1
+25541	collectevent_orb		2437.86	23.46	80.16		1
+25542	collectevent_orb		2439.56	23.52	76.45		1
+25543	collectevent_orb		2423.77	30.51	72.23		1
+25545	collectevent_orb		2438.20	9.14	97.82		1
+25546	collectevent_orb		2456.47	1.88	82.29		1
+25548	collectevent_orb		2441.46	21.83	81.80		1
+25552	collectevent_orb		2451.53	11.42	81.23		1
+25553	collectevent_orb		2423.58	24.97	97.96		1
+25554	collectevent_orb		2473.13	3.66	93.90		1
+25557	collectevent_orb		2430.91	25.65	72.75		1
+25686	collectevent_orb		2451.25	11.81	81.75		1
+25687	collectevent_orb		2455.85	2.03	81.57		1
+25688	collectevent_orb		2469.39	16.56	115.37		1
+25690	collectevent_orb		2441.70	21.97	81.43		1
+25691	collectevent_orb		2477.02	16.39	117.74		1
+25693	collectevent_orb		2470.80	15.11	125.08		1
+25696	collectevent_orb		2471.11	9.89	134.12		1
+25699	collectevent_orb		2472.57	19.19	138.74		1
+25703	collectevent_orb		2475.92	18.93	141.13		1
+25778	collectevent_orb		2452.92	16.28	240.77		1
+25779	collectevent_orb		2452.31	19.85	214.65		1
+25780	collectevent_orb		2439.20	30.26	231.06		1
+25781	collectevent_orb		2428.35	27.72	225.52		1
+25784	collectevent_orb		2416.13	0.62	205.76		1
+25840	collectevent_orb		2448.49	6.36	273.54		1
+25843	collectevent_orb		2408.67	20.94	234.13		1
+25846	collectevent_orb		2370.87	6.22	235.29		1
+25849	collectevent_orb		2406.67	23.72	228.30		1
+25850	collectevent_orb		2442.83	3.23	253.61		1
+25851	collectevent_orb		2386.45	7.82	266.23		1
+25852	collectevent_orb		2390.55	13.90	227.39		1
+25855	collectevent_orb		2395.86	6.53	290.55		1
+4020	loot_chest		-982.86	3.02	-82.09	plains_normalTreasure_leveling_bundle	1
+4202	loot_chest		-297.45	2.93	-688.36	forest_normalTreasure_leveling_bundle	1
+4237	loot_chest		-280.93	-7.26	-586.77	plains_normalTreasure_leveling_bundle	1
+4296	loot_chest		-234.74	-12.12	63.17	plains_normalTreasure_leveling_bundle	1
+4341	loot_chest		-150.51	-7.77	65.30	plains_normalTreasure_leveling_bundle	1
+4348	loot_chest		-142.38	9.63	186.35	plains_normalTreasure_leveling_bundle	1
+4357	loot_chest		-105.95	6.16	149.62	plains_normalTreasure_leveling_bundle	1
+4362	loot_chest		-225.62	4.33	-495.10	plains_normalTreasure_leveling_bundle	1
+4373	loot_chest		-242.56	1.17	-447.14	plains_normalTreasure_leveling_bundle	1
+4376	loot_chest		-277.18	9.11	-443.80	plains_normalTreasure_leveling_bundle	1
+4383	loot_chest		-149.12	2.66	-444.46	plains_normalTreasure_leveling_bundle	1
+4385	loot_chest		-163.11	5.94	-427.43	plains_normalTreasure_leveling_bundle	1
+4437	loot_chest		-177.87	-13.57	-312.79	plains_normalTreasure_leveling_bundle	1
+4441	loot_chest		-92.36	-4.33	-360.27	plains_normalTreasure_leveling_bundle	1
+4443	loot_chest		-148.08	-15.61	3.50	plains_normalTreasure_leveling_bundle	1
+4457	loot_chest		-103.58	0.78	1.48	plains_normalTreasure_leveling_bundle	1
+4672	loot_chest		154.59	-1.69	-1101.97	forest_normalTreasure_leveling_bundle	1
+4709	loot_chest		279.80	15.56	-969.21	forest_normalTreasure_leveling_bundle	1
+4733	loot_chest		313.32	0.32	-938.67	forest_normalTreasure_leveling_bundle	1
+4827	loot_chest		359.73	17.72	-825.03	forest_normalTreasure_leveling_bundle	1
+5069	loot_chest		-142.38	9.63	186.35	plains_normalTreasure_leveling_bundle	1
+5071	loot_chest		-205.55	-9.56	229.21	plains_normalTreasure_leveling_bundle	1
+5079	loot_chest		-150.51	-7.77	65.30	plains_normalTreasure_leveling_bundle	1
+5095	loot_chest		-105.95	6.16	149.62	plains_normalTreasure_leveling_bundle	1
+5105	loot_chest		-148.08	-15.61	3.50	plains_normalTreasure_leveling_bundle	1
+5109	loot_chest		-103.58	0.78	1.48	plains_normalTreasure_leveling_bundle	1
+5147	loot_chest		-25.71	-5.19	-42.80	plains_normalTreasure_leveling_bundle	1
+5248	loot_chest		5.88	-9.73	-87.60	plains_normalTreasure_leveling_bundle	1
+5323	loot_chest		43.04	-10.66	-123.60	plains_normalTreasure_leveling_bundle	1
+5652	loot_chest		-100.80	-11.04	-150.75	plains_normalTreasure_leveling_bundle	1
+6212	loot_chest		-142.38	9.63	186.35	plains_normalTreasure_leveling_bundle	1
+6216	loot_chest		-205.55	-9.56	229.21	plains_normalTreasure_leveling_bundle	1
+6256	loot_chest		-142.38	9.63	186.35	plains_normalTreasure_leveling_bundle	1
+6260	loot_chest		-205.55	-9.56	229.21	plains_normalTreasure_leveling_bundle	1
+6371	loot_chest		-44.80	29.64	584.64	beach_normalTreasure_leveling_bundle	1
+6404	loot_chest		-76.76	-15.56	510.86	beach_normalTreasure_leveling_bundle	1
+6405	loot_chest		-0.97	-1.62	549.90	beach_normalTreasure_leveling_bundle	1
+7519	loot_chest		-982.86	3.02	-82.09	plains_normalTreasure_leveling_bundle	1
+8300	loot_chest		-1218.59	360.94	1764.90	skyland1_POI1_normalTreasure_leveling_bundle	1
+8363	loot_chest		-1347.58	324.87	1691.64	skyland1_POI1_normalTreasure_leveling_bundle	1
+8407	loot_chest		133.76	-14.31	95.89	plains_normalTreasure_leveling_bundle	1
+8463	loot_chest		-1331.79	331.34	1600.32	skyland1_POI1_normalTreasure_leveling_bundle	1
+8538	loot_chest		-1237.82	359.56	1573.85	skyland1_POI1_normalTreasure_leveling_bundle	1
+9159	loot_chest		-1059.63	474.14	820.86	skyland1_FTUE_normalTreasure_leveling_bundle	1
+9160	loot_chest		-1015.65	451.85	888.55	skyland1_FTUE_normalTreasure_leveling_bundle	1
+9165	loot_chest		-1071.82	464.13	906.25	skyland1_FTUE_normalTreasure_leveling_bundle	1
+9223	loot_chest		-1100.04	456.39	957.70	skyland1_FTUE_normalTreasure_leveling_bundle	1
+9258	loot_chest		-1127.93	458.08	1088.62	skyland1_FTUE_normalTreasure_leveling_bundle	1
+9480	loot_chest		-1282.20	323.77	1509.88	skyland1_POI1_normalTreasure_leveling_bundle	1
+11555	loot_chest		2019.20	16.07	-376.46	desert_normalTreasure_leveling_bundle	1
+13615	loot_chest		-100.80	-11.04	-150.75	plains_normalTreasure_leveling_bundle	1
+13616	loot_chest		-25.71	-5.19	-42.80	plains_normalTreasure_leveling_bundle	1
+13926	loot_chest		368.82	3.70	-393.92	forest_normalTreasure_leveling_bundle	1
+13927	loot_chest		392.39	-6.36	-398.47	forest_normalTreasure_leveling_bundle	1
+14051	loot_chest		478.21	0.57	-405.70	forest_normalTreasure_leveling_bundle	1
+14058	loot_chest		428.68	10.89	-305.61	forest_normalTreasure_leveling_bundle	1
+14064	loot_chest		496.17	24.26	-416.00	forest_normalTreasure_leveling_bundle	1
+14071	loot_chest		478.16	19.37	-476.27	forest_normalTreasure_leveling_bundle	1
+15856	loot_chest		2304.04	13.40	165.21	beach_normalTreasure_leveling_bundle	1
+15973	loot_chest		2277.97	12.52	107.78	beach_normalTreasure_leveling_bundle	1
+16275	loot_chest		1988.14	-0.12	-265.11	desert_normalTreasure_leveling_bundle	1
+16436	loot_chest		2291.85	12.12	246.24	beach_normalTreasure_leveling_bundle	1
+16447	loot_chest		2304.04	13.40	165.21	beach_normalTreasure_leveling_bundle	1
+16481	loot_chest		2277.97	12.52	107.78	beach_normalTreasure_leveling_bundle	1
+16496	loot_chest		2285.32	23.61	260.60	beach_normalTreasure_leveling_bundle	1
+16541	loot_chest		1988.14	-0.12	-265.11	desert_normalTreasure_leveling_bundle	1
+16545	loot_chest		2019.20	16.07	-376.46	desert_normalTreasure_leveling_bundle	1
+16613	loot_chest		1976.39	1.15	-481.19	desert_normalTreasure_leveling_bundle	1
+17401	loot_chest		-76.76	-15.56	510.86	beach_normalTreasure_leveling_bundle	2
+17402	loot_chest		-0.97	-1.62	549.90	beach_normalTreasure_leveling_bundle	1
+17403	loot_chest		-149.75	-15.77	534.48	beach_normalTreasure_leveling_bundle	2
+17481	loot_chest		-44.80	29.64	584.64	beach_normalTreasure_leveling_bundle	1
+17546	loot_chest		178.96	-12.28	-27.95	plains_normalTreasure_leveling_bundle	1
+17550	loot_chest		169.74	-12.33	-44.91	plains_normalTreasure_leveling_bundle	1
+17901	loot_chest		60.81	4.38	-80.67	plains_normalTreasure_leveling_bundle	1
+17902	loot_chest		76.32	5.73	-56.18	plains_normalTreasure_leveling_bundle	1
+17919	loot_chest		110.20	-12.28	-13.85	plains_normalTreasure_leveling_bundle	1
+17945	loot_chest		-124.78	-5.07	-248.29	plains_normalTreasure_leveling_bundle	2
+17949	loot_chest		-121.83	-16.26	-263.88	plains_normalTreasure_leveling_bundle	1
+17987	loot_chest		169.74	-12.33	-44.91	plains_normalTreasure_leveling_bundle	1
+18019	loot_chest		178.96	-12.28	-27.95	plains_normalTreasure_leveling_bundle	1
+24730	loot_chest		-76.76	-15.56	510.86	beach_normalTreasure_leveling_bundle	1
+24731	loot_chest		-0.97	-1.62	549.90	beach_normalTreasure_leveling_bundle	1
+24732	loot_chest		93.20	6.34	602.79	beach_normalTreasure_leveling_bundle	1
+24733	loot_chest		-149.75	-15.77	534.48	beach_normalTreasure_leveling_bundle	1
+24805	loot_chest		-44.80	29.64	584.64	beach_normalTreasure_leveling_bundle	1
+24851	loot_chest		-113.51	6.27	608.37	beach_normalTreasure_leveling_bundle	1
+24891	loot_chest		-137.48	-11.80	653.98	beach_normalTreasure_leveling_bundle	1
+24967	loot_chest		133.64	-17.52	536.18	beach_normalTreasure_leveling_bundle	1
+25006	loot_chest		2277.97	12.52	107.78	beach_normalTreasure_leveling_bundle	1
+25021	loot_chest		2285.32	23.61	260.60	beach_normalTreasure_leveling_bundle	1
+25104	loot_chest		2291.85	12.12	246.24	beach_normalTreasure_leveling_bundle	1
+25115	loot_chest		2304.04	13.40	165.21	beach_normalTreasure_leveling_bundle	1
+27288	loot_chest		639.61	75.20	164.34	mountain_normalTreasure_leveling_bundle	1
+29351	loot_chest		-177.87	-13.57	-312.79	plains_normalTreasure_leveling_bundle	1
+29386	loot_chest		-92.36	-4.33	-360.27	plains_normalTreasure_leveling_bundle	1
+32722	loot_chest		-6.53	6.21	-301.33	plains_normalTreasure_leveling_bundle	1
+32768	loot_chest		-75.29	-9.67	-458.06	plains_normalTreasure_leveling_bundle	1
+32779	loot_chest		-30.38	-11.36	-428.74	plains_normalTreasure_leveling_bundle	1
+32916	loot_chest		-26.68	-9.41	-442.05	plains_normalTreasure_leveling_bundle	1
+33061	loot_chest		17.04	-4.70	-382.42	plains_normalTreasure_leveling_bundle	1
+33075	loot_chest		45.41	1.00	-443.99	plains_normalTreasure_leveling_bundle	1
+35569	loot_chest		-358.20	-3.00	-863.42	forest_normalTreasure_leveling_bundle	1
+36473	loot_chest		-297.45	2.93	-688.36	forest_normalTreasure_leveling_bundle	1
+46490	loot_chest		-300.88	9.27	-787.82	forest_normalTreasure_leveling_bundle	1
+46590	loot_chest		-387.78	-11.90	-706.02	forest_normalTreasure_leveling_bundle	1

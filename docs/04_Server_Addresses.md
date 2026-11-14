@@ -69,11 +69,22 @@ Principle: the original domains point to your own server via the **hosts file**,
 
 To undo: remove the lines from the hosts file and run `certutil -user -delstore Root <thumbprint>`.
 
+### Already set up the sniffer on this PC?
+
+Then nothing new has to be imported: the sniffer and the server use the same kind of local CA (`zenith-local-ca.pfx`), and the sniffer's hosts entries (`127.0.0.1 …`) are exactly what a server on the same PC needs. Let the server use the sniffer's CA, in `server/ZenithServer/appsettings.Local.json`:
+
+```json
+{ "Zenith": { "CertificateDirectory": "C:/path/to/ZenithSniffer/certs" } }
+```
+
+(or copy the files from the sniffer's `certs` folder into the server's `data/certs`). The sniffer and the server both use port 443 – run only one of them at a time.
+
 If server and client run on the same PC: use `127.0.0.1` everywhere.
 
 ### Notes
 
 - The hosts entries only affect these three domains. Other services (Oculus, Steam, Vivox voice chat, Sentry) keep going to the originals or disappear after the shutdown.
+- Optional, once Ramen VR's file storage is gone: `ramenvr.sfo3.digitaloceanspaces.com` (the client loads `builds/ptr_meta_data.json` and `builds/client_versions.json` from it). ZenithServer answers both (recorded response / `data/client_versions.json`). As long as the original storage is online, leave this entry out.
 - The platform login (`loginrift`/`loginsteam`) sends the server an Oculus or Steam proof. ZenithServer does not verify it and creates an account per platform user ID automatically (`Auth.AutoRegister`).
 - Confirmed by the sniffer: the game trusts a CA imported into the Windows **user** certificate store.
 - After December 18 the original servers are gone – make captures (see `05_Sniffer.md`) **now**.

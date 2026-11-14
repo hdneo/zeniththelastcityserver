@@ -1,0 +1,67 @@
+capture	time_utc	entity	name	prefab	level	x	y	z	drops
+20261104-210818-proxy-export#1	2026-11-04 20:37:24	25681	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	1	-1151.91	461.83	1058.22	Fertilizer (item_resource_dirt), Ore (item_resource_ore)
+20261104-210818-proxy-export#1	2026-11-04 20:37:33	25683	Outcast Ranger	EnemyBase-RangedExiled-Skyland	1	-1145.02	460.98	1047.84	
+20261104-210818-proxy-export#1	2026-11-04 20:43:17	26212	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	3	-1321.24	324.25	1505.04	Essodust (item_craftingMaterial_Skyland1_EssotechDust1), Constructor Nugget (item_currency_Skyland1_SocialPBC), Expedition Suit Gloves (armor_hands_cn_oni_skyland)
+20261105-090105-proxy-export#1	2026-11-05 08:04:54	7553	Sylphid	Baby Sylphid 1	2	-209.35	-11.49	137.01	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-090105-proxy-export#1	2026-11-05 08:05:36	7487	Sylphid	Baby Sylphid 1	2	-208.33	-11.01	125.86	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-090105-proxy-export#1	2026-11-05 08:06:04	7539	Trickster	Ranged Sylphid 1	2	-202.93	-10.60	123.42	
+20261105-090105-proxy-export#1	2026-11-05 08:06:50	7488	Sylphid	Baby Sylphid 1	3	-203.46	-11.12	109.89	
+20261105-090105-proxy-export#1	2026-11-05 08:10:28	7555	Sylphid	Baby Sylphid 1	2	-221.73	-12.26	105.15	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-090105-proxy-export#1	2026-11-05 08:13:14	7718	Sylphid	Baby Sylphid 1	3	-224.02	-12.45	111.63	
+20261105-090105-proxy-export#1	2026-11-05 08:13:48	7698	Sylphid	Baby Sylphid 1	2	-216.39	-11.27	128.20	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-212727-proxy-export#1	2026-11-05 20:31:15	30956	Sylphid	Baby Sylphid 1	4	-50.33	-6.53	6.54	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-212727-proxy-export#1	2026-11-05 20:31:31	30957	Sylphid	Baby Sylphid 1	4	-38.33	-5.39	11.22	
+20261105-212727-proxy-export#2	2026-11-05 20:36:38	15706	Sylphid	Baby Sylphid 1	2	-205.43	-11.28	139.11	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-212727-proxy-export#2	2026-11-05 20:36:58	15686	Trickster	Ranged Sylphid 1	2	-190.39	-10.29	130.96	Broken Sylphid Horn (p1_sylphid_horn)
+20261105-212727-proxy-export#2	2026-11-05 20:37:14	15752	Sylphid	Baby Sylphid 1	2	-189.57	-10.27	131.60	
+20261106-073440-proxy-export#1	2026-11-06 06:49:44	6417	Pirate Bandit	EnemyBase-PirateBandit	24	-17.98	-9.19	552.09	
+20261106-073440-proxy-export#1	2026-11-06 06:51:04	6407	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-14.06	-9.19	546.11	Rosemary Noodles (food_NoodlesRosemary), Shark Tooth (b1_shark_tooth)
+20261107-212749-proxy-export#1	2026-11-07 20:33:35	24740	Pirate Bandit	EnemyBase-PirateBandit	24	-16.80	-9.19	552.80	
+20261107-212749-proxy-export#1	2026-11-07 20:36:54	25100	Golden Guardian	EnemyBase-MausoleumGuard	36	2304.15	17.20	220.45	
+20261107-212749-proxy-export#1	2026-11-07 20:37:11	25098	Golden Guardian	EnemyBase-MausoleumGuard	36	2303.20	17.27	222.01	
+20261107-212749-proxy-export#1	2026-11-07 20:37:37	25094	Golden Guardian	EnemyBase-MausoleumGuard	36	2330.15	17.20	185.79	
+20261107-212749-proxy-export#1	2026-11-07 20:37:57	25102	Golden Guardian	EnemyBase-MausoleumGuard	36	2315.84	17.17	189.03	
+20261107-212749-proxy-export#1	2026-11-07 20:37:59	25095	Golden Guardian	EnemyBase-MausoleumGuard	36	2316.37	17.18	191.00	Fire Seed (d1_fire_seed)
+20261107-212749-proxy-export#1	2026-11-07 20:38:07	25040	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2313.75	17.15	195.66	Demon Leggings (armor_legs_em_desert_uncommon), Fire Seed (d1_fire_seed)
+20261107-212749-proxy-export#1	2026-11-07 20:38:44	25262	Golden Guardian	EnemyBase-MausoleumGuard	36	2338.74	17.17	185.97	
+20261108-214246-proxy-export#1	2026-11-08 20:45:25	15851	Blazing Spirit	EnemyBase-FireElemental	36	2417.73	2.56	218.77	Demon Leggings (armor_legs_em_desert), Fire Seed (d1_fire_seed)
+20261111-211713-proxy-export#1	2026-11-11 20:26:07	16759	Blazing Spirit	EnemyBase-FireElemental	36	2414.24	2.99	217.33	Demon Wraps (armor_hands_em_desert)
+20261111-211713-proxy-export#1	2026-11-11 20:26:25	16760	Blazing Spirit	EnemyBase-FireElemental	36	2430.91	4.54	194.77	
+20261111-211713-proxy-export#1	2026-11-11 20:26:45	16744	Golden Guardian	EnemyBase-MausoleumGuard	36	2425.03	1.60	182.78	
+20261111-211713-proxy-export#1	2026-11-11 20:27:21	16607	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2454.13	1.06	173.75	
+20261111-211713-proxy-export#1	2026-11-11 20:32:57	17156	Chimerat	EnemyBase-Chimera-Horde	1	-1093.96	4.96	-158.69	
+20261111-211713-proxy-export#1	2026-11-11 20:33:07	17161	Chimerat	EnemyBase-Chimera-Horde	1	-1088.97	4.90	-144.58	
+20261111-211713-proxy-export#1	2026-11-11 20:33:25	17163	Chimerat	EnemyBase-Chimera-Horde	1	-1066.30	4.96	-98.20	
+20261111-211713-proxy-export#1	2026-11-11 20:33:32	17162	Chimerat	EnemyBase-Chimera-Horde	1	-1064.67	4.95	-97.11	
+20261111-211713-proxy-export#1	2026-11-11 20:33:39	17167	Chimerat	EnemyBase-Chimera-Horde	1	-1049.17	4.90	-78.22	
+20261111-211713-proxy-export#1	2026-11-11 20:34:21	17159	Chimerat	EnemyBase-Chimera-Horde	1	-1118.94	12.15	-100.88	
+20261111-211713-proxy-export#1	2026-11-11 20:35:10	17172	Chimerat	EnemyBase-Chimera-Horde	1	-1115.24	12.15	-0.05	
+20261111-211713-proxy-export#1	2026-11-11 20:35:10	17170	Chimerat	EnemyBase-Chimera-Horde	1	-1107.05	12.15	2.88	
+20261111-211713-proxy-export#1	2026-11-11 20:35:10	17265	Chimerat	EnemyBase-Chimera-Horde	2	-1114.17	12.15	7.00	
+20261111-211713-proxy-export#1	2026-11-11 20:35:10	17171	Chimerat	EnemyBase-Chimera-Horde	1	-1118.21	12.34	7.91	
+20261111-211713-proxy-export#1	2026-11-11 20:35:10	17173	Chimerat	EnemyBase-Chimera-Horde	1	-1109.34	12.15	6.06	
+20261111-211713-proxy-export#1	2026-11-11 20:35:30	17261	Chimerat	EnemyBase-Chimera-Horde	2	-1106.26	12.23	-6.52	
+20261111-211713-proxy-export#1	2026-11-11 20:35:38	17174	Chimerat	EnemyBase-Chimera-Horde	1	-1098.38	12.15	14.82	
+20261111-211713-proxy-export#1	2026-11-11 20:35:43	17285	Chimerat	EnemyBase-Chimera-Horde	1	-1105.14	12.17	3.39	
+20261111-211713-proxy-export#1	2026-11-11 20:35:49	17288	Chimerat	EnemyBase-Chimera-Horde	1	-1103.80	12.33	1.89	
+20261111-211713-proxy-export#1	2026-11-11 20:35:56	17286	Chimerat	EnemyBase-Chimera-Horde	1	-1116.06	12.18	-3.08	
+20261111-211713-proxy-export#1	2026-11-11 20:35:58	17287	Chimerat	EnemyBase-Chimera-Horde	1	-1118.26	12.21	5.33	
+20261111-211713-proxy-export#1	2026-11-11 20:36:28	17311	Chimerat	EnemyBase-Chimera-Horde	1	-1106.27	12.17	2.30	
+20261111-211713-proxy-export#1	2026-11-11 20:36:28	17312	Chimerat	EnemyBase-Chimera-Horde	1	-1103.80	12.33	1.89	
+20261111-211713-proxy-export#1	2026-11-11 20:36:35	17310	Chimerat	EnemyBase-Chimera-Horde	1	-1115.29	12.18	-2.59	
+20261111-211713-proxy-export#1	2026-11-11 20:36:37	17309	Chimerat	EnemyBase-Chimera-Horde	1	-1117.80	12.18	4.97	
+20261111-211713-proxy-export#1	2026-11-11 20:36:48	17168	Chimerat	EnemyBase-Chimera-Horde	1	-1108.63	12.15	-21.16	
+20261111-214038-proxy-export#1	2026-11-11 20:44:22	17841	Sylphid	Baby Sylphid 1	4	-77.22	-6.15	6.55	Basic Noodles (ingredient_noodles_basic)
+20261111-214038-proxy-export#1	2026-11-11 20:46:55	18141	Enforcer	Exiled 5	5	187.04	-14.23	156.60	Broken Sylphid Horn (p1_sylphid_horn)
+20261112-214808-proxy-export#1	2026-11-12 20:53:31	31950	Enforcer	Exiled 5	6	-198.42	-10.68	-208.26	Exiled's Broken Mask (p2_exiled_mask)
+20261112-214808-proxy-export#1	2026-11-12 20:53:57	31952	Enforcer	Exiled 5	6	-198.64	-10.52	-210.43	Exiled's Broken Mask (p2_exiled_mask), Exiled's Broken Mask (p2_exiled_mask)
+20261112-214808-proxy-export#1	2026-11-12 20:55:41	32072	Enforcer	Exiled 5	6	-194.95	-10.39	-217.18	
+20261113-110534-proxy-export#1	2026-11-13 10:15:28	4579	Rivu Ranger	Amarite Hybrid	15	-33.16	-10.73	-905.73	
+20261113-110534-proxy-export#1	2026-11-13 10:16:56	4668	Essence Wolf	EnemyBase-EssenceWolf	14	163.82	-8.26	-1039.85	Essence Wolf's Fang (f2_wolf_fang)
+20261113-110534-proxy-export#1	2026-11-13 10:17:12	4663	Rivu Ranger	Amarite Hybrid	14	161.12	-9.03	-1043.10	Essence Wolf's Fang (f2_wolf_fang)
+20261114-201156-proxy-export#1	2026-11-14 19:15:59	26645	Essence Wolf	EnemyBase-EssenceWolf	14	1.22	-4.07	-914.76	Essence Wolf's Fang (f2_wolf_fang)
+20261114-201156-proxy-export#1	2026-11-14 19:18:06	26735	Rivu Ranger	Amarite Hybrid	14	-3.00	-6.45	-919.74	
+20261114-201156-proxy-export#1	2026-11-14 19:18:18	26736	Rivu Ranger	Amarite Hybrid	14	-0.95	-4.10	-909.05	
+20261114-201156-proxy-export#1	2026-11-14 19:20:15	27008	Rivu Ranger	Amarite Hybrid	17	424.59	-6.47	-398.41	Enchanted Shoes (armor_feet_em_enchanted), Ent Leaf (f3_ent_leaf)
+20261114-201156-proxy-export#1	2026-11-14 19:21:42	27018	Nightshade	Amarite Ranged	17	452.45	-0.84	-418.63	Basil Noodles (ingredient_noodles_basil), Ent Leaf (f3_ent_leaf)
+20261114-201156-proxy-export#1	2026-11-14 19:22:20	27004	Rivu Ranger	Amarite Hybrid	17	461.80	0.65	-416.86	

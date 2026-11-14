@@ -1,0 +1,849 @@
+[
+  {
+    "Source": "20261104-210818-proxy-export#1",
+    "Time": "2026-11-04T20:37:24.968+00:00",
+    "EntityId": 25681,
+    "Name": "Exiled Dueler",
+    "Prefab": "EnemyBase-MeleeExiled-Skyland",
+    "Level": 1,
+    "X": -1151.9083251953125,
+    "Y": 461.8271484375,
+    "Z": 1058.220947265625,
+    "Drops": [
+      "item_resource_dirt",
+      "item_resource_ore"
+    ]
+  },
+  {
+    "Source": "20261104-210818-proxy-export#1",
+    "Time": "2026-11-04T20:37:33.841+00:00",
+    "EntityId": 25683,
+    "Name": "Outcast Ranger",
+    "Prefab": "EnemyBase-RangedExiled-Skyland",
+    "Level": 1,
+    "X": -1145.015380859375,
+    "Y": 460.979248046875,
+    "Z": 1047.8388671875,
+    "Drops": []
+  },
+  {
+    "Source": "20261104-210818-proxy-export#1",
+    "Time": "2026-11-04T20:43:17.534+00:00",
+    "EntityId": 26212,
+    "Name": "Exiled Dueler",
+    "Prefab": "EnemyBase-MeleeExiled-Skyland",
+    "Level": 3,
+    "X": -1321.2374267578125,
+    "Y": 324.2510070800781,
+    "Z": 1505.0423583984375,
+    "Drops": [
+      "item_craftingMaterial_Skyland1_EssotechDust1",
+      "item_currency_Skyland1_SocialPBC",
+      "armor_hands_cn_oni_skyland"
+    ]
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:04:54.342+00:00",
+    "EntityId": 7553,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -209.3462677001953,
+    "Y": -11.494263648986816,
+    "Z": 137.00607299804688,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:05:36.47+00:00",
+    "EntityId": 7487,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -208.32733154296875,
+    "Y": -11.011362075805664,
+    "Z": 125.86286926269531,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:06:04.565+00:00",
+    "EntityId": 7539,
+    "Name": "Trickster",
+    "Prefab": "Ranged Sylphid 1",
+    "Level": 2,
+    "X": -202.9336395263672,
+    "Y": -10.599806785583496,
+    "Z": 123.42150115966797,
+    "Drops": []
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:06:50.617+00:00",
+    "EntityId": 7488,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 3,
+    "X": -203.4552459716797,
+    "Y": -11.118307113647461,
+    "Z": 109.89198303222656,
+    "Drops": []
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:10:28.378+00:00",
+    "EntityId": 7555,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -221.72604370117188,
+    "Y": -12.256072998046875,
+    "Z": 105.15129852294922,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:13:14.594+00:00",
+    "EntityId": 7718,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 3,
+    "X": -224.01641845703125,
+    "Y": -12.452630996704102,
+    "Z": 111.6334457397461,
+    "Drops": []
+  },
+  {
+    "Source": "20261105-090105-proxy-export#1",
+    "Time": "2026-11-05T08:13:48.52+00:00",
+    "EntityId": 7698,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -216.39031982421875,
+    "Y": -11.27081298828125,
+    "Z": 128.1974334716797,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-212727-proxy-export#1",
+    "Time": "2026-11-05T20:31:15.776+00:00",
+    "EntityId": 30956,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 4,
+    "X": -50.33415603637695,
+    "Y": -6.53117036819458,
+    "Z": 6.53755521774292,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-212727-proxy-export#1",
+    "Time": "2026-11-05T20:31:31.193+00:00",
+    "EntityId": 30957,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 4,
+    "X": -38.33110427856445,
+    "Y": -5.3933939933776855,
+    "Z": 11.218783378601074,
+    "Drops": []
+  },
+  {
+    "Source": "20261105-212727-proxy-export#2",
+    "Time": "2026-11-05T20:36:38.401+00:00",
+    "EntityId": 15706,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -205.4280242919922,
+    "Y": -11.275908470153809,
+    "Z": 139.10671997070312,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-212727-proxy-export#2",
+    "Time": "2026-11-05T20:36:58.787+00:00",
+    "EntityId": 15686,
+    "Name": "Trickster",
+    "Prefab": "Ranged Sylphid 1",
+    "Level": 2,
+    "X": -190.38743591308594,
+    "Y": -10.285162925720215,
+    "Z": 130.95567321777344,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261105-212727-proxy-export#2",
+    "Time": "2026-11-05T20:37:14.118+00:00",
+    "EntityId": 15752,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 2,
+    "X": -189.56724548339844,
+    "Y": -10.27486801147461,
+    "Z": 131.5962371826172,
+    "Drops": []
+  },
+  {
+    "Source": "20261106-073440-proxy-export#1",
+    "Time": "2026-11-06T06:49:44.477+00:00",
+    "EntityId": 6417,
+    "Name": "Pirate Bandit",
+    "Prefab": "EnemyBase-PirateBandit",
+    "Level": 24,
+    "X": -17.978788375854492,
+    "Y": -9.1875,
+    "Z": 552.0929565429688,
+    "Drops": []
+  },
+  {
+    "Source": "20261106-073440-proxy-export#1",
+    "Time": "2026-11-06T06:51:04.093+00:00",
+    "EntityId": 6407,
+    "Name": "Pirate Cutthroat",
+    "Prefab": "EnemyBase-PirateBandit-Veteran",
+    "Level": 24,
+    "X": -14.055975914001465,
+    "Y": -9.1875,
+    "Z": 546.109375,
+    "Drops": [
+      "food_NoodlesRosemary",
+      "b1_shark_tooth"
+    ]
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:33:35.814+00:00",
+    "EntityId": 24740,
+    "Name": "Pirate Bandit",
+    "Prefab": "EnemyBase-PirateBandit",
+    "Level": 24,
+    "X": -16.79725456237793,
+    "Y": -9.1875,
+    "Z": 552.7999877929688,
+    "Drops": []
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:36:54.821+00:00",
+    "EntityId": 25100,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2304.151123046875,
+    "Y": 17.201080322265625,
+    "Z": 220.44747924804688,
+    "Drops": []
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:37:11.502+00:00",
+    "EntityId": 25098,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2303.19677734375,
+    "Y": 17.26772689819336,
+    "Z": 222.0140838623047,
+    "Drops": []
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:37:37.995+00:00",
+    "EntityId": 25094,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2330.1484375,
+    "Y": 17.204586029052734,
+    "Z": 185.79098510742188,
+    "Drops": []
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:37:57.259+00:00",
+    "EntityId": 25102,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2315.835693359375,
+    "Y": 17.173662185668945,
+    "Z": 189.0273895263672,
+    "Drops": []
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:37:59.735+00:00",
+    "EntityId": 25095,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2316.37255859375,
+    "Y": 17.181991577148438,
+    "Z": 191.00479125976562,
+    "Drops": [
+      "d1_fire_seed"
+    ]
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:38:07.409+00:00",
+    "EntityId": 25040,
+    "Name": "Automaton Commander",
+    "Prefab": "EnemyBase-MausoleumGuard-Veteran",
+    "Level": 36,
+    "X": 2313.75146484375,
+    "Y": 17.153945922851562,
+    "Z": 195.65773010253906,
+    "Drops": [
+      "armor_legs_em_desert_uncommon",
+      "d1_fire_seed"
+    ]
+  },
+  {
+    "Source": "20261107-212749-proxy-export#1",
+    "Time": "2026-11-07T20:38:44.098+00:00",
+    "EntityId": 25262,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2338.735107421875,
+    "Y": 17.165241241455078,
+    "Z": 185.96563720703125,
+    "Drops": []
+  },
+  {
+    "Source": "20261108-214246-proxy-export#1",
+    "Time": "2026-11-08T20:45:25.133+00:00",
+    "EntityId": 15851,
+    "Name": "Blazing Spirit",
+    "Prefab": "EnemyBase-FireElemental",
+    "Level": 36,
+    "X": 2417.726318359375,
+    "Y": 2.5572283267974854,
+    "Z": 218.77407836914062,
+    "Drops": [
+      "armor_legs_em_desert",
+      "d1_fire_seed"
+    ]
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:26:07.751+00:00",
+    "EntityId": 16759,
+    "Name": "Blazing Spirit",
+    "Prefab": "EnemyBase-FireElemental",
+    "Level": 36,
+    "X": 2414.23876953125,
+    "Y": 2.9882330894470215,
+    "Z": 217.3328094482422,
+    "Drops": [
+      "armor_hands_em_desert"
+    ]
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:26:25.319+00:00",
+    "EntityId": 16760,
+    "Name": "Blazing Spirit",
+    "Prefab": "EnemyBase-FireElemental",
+    "Level": 36,
+    "X": 2430.908447265625,
+    "Y": 4.539870262145996,
+    "Z": 194.7693634033203,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:26:45.689+00:00",
+    "EntityId": 16744,
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "Level": 36,
+    "X": 2425.025634765625,
+    "Y": 1.595909833908081,
+    "Z": 182.77517700195312,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:27:21.306+00:00",
+    "EntityId": 16607,
+    "Name": "Unleashed Pyromancer",
+    "Prefab": "EnemyBase-FireElemental-Veteran",
+    "Level": 36,
+    "X": 2454.12744140625,
+    "Y": 1.0625,
+    "Z": 173.75494384765625,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:32:57.372+00:00",
+    "EntityId": 17156,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1093.9569091796875,
+    "Y": 4.964667797088623,
+    "Z": -158.6936798095703,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:33:07.003+00:00",
+    "EntityId": 17161,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1088.9742431640625,
+    "Y": 4.8958740234375,
+    "Z": -144.5841064453125,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:33:25.381+00:00",
+    "EntityId": 17163,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1066.2962646484375,
+    "Y": 4.956370830535889,
+    "Z": -98.20023345947266,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:33:32.481+00:00",
+    "EntityId": 17162,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1064.6708984375,
+    "Y": 4.947649002075195,
+    "Z": -97.11371612548828,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:33:39.73+00:00",
+    "EntityId": 17167,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1049.1673583984375,
+    "Y": 4.8958740234375,
+    "Z": -78.22281646728516,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:34:21.598+00:00",
+    "EntityId": 17159,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1118.9368896484375,
+    "Y": 12.154765129089355,
+    "Z": -100.88172149658203,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:10.049+00:00",
+    "EntityId": 17172,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1115.23583984375,
+    "Y": 12.146443367004395,
+    "Z": -0.04555924981832504,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:10.05+00:00",
+    "EntityId": 17170,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1107.04833984375,
+    "Y": 12.1458740234375,
+    "Z": 2.8798270225524902,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:10.05+00:00",
+    "EntityId": 17265,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 2,
+    "X": -1114.172607421875,
+    "Y": 12.1458740234375,
+    "Z": 6.999805927276611,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:10.051+00:00",
+    "EntityId": 17171,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1118.21337890625,
+    "Y": 12.342007637023926,
+    "Z": 7.914546012878418,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:10.051+00:00",
+    "EntityId": 17173,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1109.33984375,
+    "Y": 12.1458740234375,
+    "Z": 6.061537742614746,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:30.123+00:00",
+    "EntityId": 17261,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 2,
+    "X": -1106.2635498046875,
+    "Y": 12.22918701171875,
+    "Z": -6.521881580352783,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:38.426+00:00",
+    "EntityId": 17174,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1098.3763427734375,
+    "Y": 12.1458740234375,
+    "Z": 14.815832138061523,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:43.705+00:00",
+    "EntityId": 17285,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1105.1436767578125,
+    "Y": 12.172268867492676,
+    "Z": 3.3855600357055664,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:49.209+00:00",
+    "EntityId": 17288,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1103.8004150390625,
+    "Y": 12.329931259155273,
+    "Z": 1.8855600357055664,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:56.385+00:00",
+    "EntityId": 17286,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1116.058349609375,
+    "Y": 12.184423446655273,
+    "Z": -3.084726095199585,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:35:58.4+00:00",
+    "EntityId": 17287,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1118.262451171875,
+    "Y": 12.208714485168457,
+    "Z": 5.3255486488342285,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:36:28.345+00:00",
+    "EntityId": 17311,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1106.26806640625,
+    "Y": 12.16773509979248,
+    "Z": 2.3029422760009766,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:36:28.42+00:00",
+    "EntityId": 17312,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1103.8004150390625,
+    "Y": 12.329931259155273,
+    "Z": 1.8855600357055664,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:36:35.135+00:00",
+    "EntityId": 17310,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1115.2894287109375,
+    "Y": 12.178203582763672,
+    "Z": -2.587019920349121,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:36:37.143+00:00",
+    "EntityId": 17309,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1117.802978515625,
+    "Y": 12.175361633300781,
+    "Z": 4.968231678009033,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-211713-proxy-export#1",
+    "Time": "2026-11-11T20:36:48.946+00:00",
+    "EntityId": 17168,
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "Level": 1,
+    "X": -1108.6256103515625,
+    "Y": 12.1458740234375,
+    "Z": -21.16116714477539,
+    "Drops": []
+  },
+  {
+    "Source": "20261111-214038-proxy-export#1",
+    "Time": "2026-11-11T20:44:22.442+00:00",
+    "EntityId": 17841,
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "Level": 4,
+    "X": -77.21781921386719,
+    "Y": -6.149975776672363,
+    "Z": 6.553231239318848,
+    "Drops": [
+      "ingredient_noodles_basic"
+    ]
+  },
+  {
+    "Source": "20261111-214038-proxy-export#1",
+    "Time": "2026-11-11T20:46:55.663+00:00",
+    "EntityId": 18141,
+    "Name": "Enforcer",
+    "Prefab": "Exiled 5",
+    "Level": 5,
+    "X": 187.0406494140625,
+    "Y": -14.233695030212402,
+    "Z": 156.5960693359375,
+    "Drops": [
+      "p1_sylphid_horn"
+    ]
+  },
+  {
+    "Source": "20261112-214808-proxy-export#1",
+    "Time": "2026-11-12T20:53:31.263+00:00",
+    "EntityId": 31950,
+    "Name": "Enforcer",
+    "Prefab": "Exiled 5",
+    "Level": 6,
+    "X": -198.41781616210938,
+    "Y": -10.682848930358887,
+    "Z": -208.25991821289062,
+    "Drops": [
+      "p2_exiled_mask"
+    ]
+  },
+  {
+    "Source": "20261112-214808-proxy-export#1",
+    "Time": "2026-11-12T20:53:57.717+00:00",
+    "EntityId": 31952,
+    "Name": "Enforcer",
+    "Prefab": "Exiled 5",
+    "Level": 6,
+    "X": -198.63954162597656,
+    "Y": -10.517788887023926,
+    "Z": -210.43252563476562,
+    "Drops": [
+      "p2_exiled_mask",
+      "p2_exiled_mask"
+    ]
+  },
+  {
+    "Source": "20261112-214808-proxy-export#1",
+    "Time": "2026-11-12T20:55:41.996+00:00",
+    "EntityId": 32072,
+    "Name": "Enforcer",
+    "Prefab": "Exiled 5",
+    "Level": 6,
+    "X": -194.95263671875,
+    "Y": -10.388986587524414,
+    "Z": -217.1839141845703,
+    "Drops": []
+  },
+  {
+    "Source": "20261113-110534-proxy-export#1",
+    "Time": "2026-11-13T10:15:28.006+00:00",
+    "EntityId": 4579,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 15,
+    "X": -33.15576171875,
+    "Y": -10.72520923614502,
+    "Z": -905.728759765625,
+    "Drops": []
+  },
+  {
+    "Source": "20261113-110534-proxy-export#1",
+    "Time": "2026-11-13T10:16:56.098+00:00",
+    "EntityId": 4668,
+    "Name": "Essence Wolf",
+    "Prefab": "EnemyBase-EssenceWolf",
+    "Level": 14,
+    "X": 163.8194580078125,
+    "Y": -8.256143569946289,
+    "Z": -1039.8505859375,
+    "Drops": [
+      "f2_wolf_fang"
+    ]
+  },
+  {
+    "Source": "20261113-110534-proxy-export#1",
+    "Time": "2026-11-13T10:17:12.301+00:00",
+    "EntityId": 4663,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 14,
+    "X": 161.1169891357422,
+    "Y": -9.030439376831055,
+    "Z": -1043.10498046875,
+    "Drops": [
+      "f2_wolf_fang"
+    ]
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:15:59.292+00:00",
+    "EntityId": 26645,
+    "Name": "Essence Wolf",
+    "Prefab": "EnemyBase-EssenceWolf",
+    "Level": 14,
+    "X": 1.2218345403671265,
+    "Y": -4.0695414543151855,
+    "Z": -914.7561645507812,
+    "Drops": [
+      "f2_wolf_fang"
+    ]
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:18:06.872+00:00",
+    "EntityId": 26735,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 14,
+    "X": -2.9984889030456543,
+    "Y": -6.454623699188232,
+    "Z": -919.7374877929688,
+    "Drops": []
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:18:18.626+00:00",
+    "EntityId": 26736,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 14,
+    "X": -0.9480212330818176,
+    "Y": -4.098589897155762,
+    "Z": -909.048095703125,
+    "Drops": []
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:20:15.584+00:00",
+    "EntityId": 27008,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 17,
+    "X": 424.58636474609375,
+    "Y": -6.467672348022461,
+    "Z": -398.4115905761719,
+    "Drops": [
+      "armor_feet_em_enchanted",
+      "f3_ent_leaf"
+    ]
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:21:42.35+00:00",
+    "EntityId": 27018,
+    "Name": "Nightshade",
+    "Prefab": "Amarite Ranged",
+    "Level": 17,
+    "X": 452.4460754394531,
+    "Y": -0.8406333923339844,
+    "Z": -418.6302490234375,
+    "Drops": [
+      "ingredient_noodles_basil",
+      "f3_ent_leaf"
+    ]
+  },
+  {
+    "Source": "20261114-201156-proxy-export#1",
+    "Time": "2026-11-14T19:22:20.1+00:00",
+    "EntityId": 27004,
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "Level": 17,
+    "X": 461.7964782714844,
+    "Y": 0.6535626649856567,
+    "Z": -416.855224609375,
+    "Drops": []
+  }
+]

@@ -1,12 +1,14 @@
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using ZenithServer.Database;
 
 namespace ZenithServer.Accounts;
 
 public sealed class Account
 {
+    /// <summary>15 hex characters, like the real PlayFab IDs of this title.</summary>
     public string PlayFabId { get; set; } = "";
     public string Username { get; set; } = "";
     public string? Email { get; set; }
@@ -19,6 +21,8 @@ public sealed class Account
     public Dictionary<string, string> UserData { get; set; } = new();
     public Dictionary<string, string> ReadOnlyData { get; set; } = new();
     public Dictionary<string, int> Statistics { get; set; } = new();
+    /// <summary>Raw JSON of the Nexus account preferences (/api/account/{env}/preferences).</summary>
+    public string? PreferencesJson { get; set; }
 }
 
 public sealed class Session
@@ -33,42 +37,15 @@ public sealed class Session
     public DateTime Created { get; } = DateTime.UtcNow;
 }
 
-/// <summary>Thread-safe, JSON-persisted account database (data/accounts.json).</summary>
-public sealed class AccountStore
+/// <summary>Accounts in the database (EF Core), sessions in memory.</summary>
+public sealed class AccountStore(IDbContextFactory<ZenithDb> db, ILogger<AccountStore> log)
 {
-    private readonly string _path;
-    private readonly object _lock = new();
-    private readonly Dictionary<string, Account> _byId = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, Session> _sessionsByTicket = new();
     private readonly ConcurrentDictionary<string, Session> _sessionsByToken = new();
     private readonly ConcurrentDictionary<string, Session> _sessionsByIdentity = new();
-    private readonly ILogger<AccountStore> _log;
-    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
-    public AccountStore(ServerOptions opts, ILogger<AccountStore> log)
-    {
-        _log = log;
-        _path = Path.Combine(opts.DataDirectory, "accounts.json");
-        if (File.Exists(_path))
-        {
-            var list = JsonSerializer.Deserialize<List<Account>>(File.ReadAllText(_path)) ?? [];
-            foreach (var a in list) _byId[a.PlayFabId] = a;
-            _log.LogInformation("{Count} accounts loaded", _byId.Count);
-        }
-    }
-
-    public void Save()
-    {
-        lock (_lock)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
-            var tmp = _path + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(_byId.Values.ToList(), Json));
-            File.Move(tmp, _path, true);
-        }
-    }
-
-    public static string NewPlayFabId() => Convert.ToHexString(RandomNumberGenerator.GetBytes(8));
+    /// <summary>15 hex characters (same length as the original PlayFab IDs, so they fit into recorded game data).</summary>
+    public static string NewPlayFabId() => Convert.ToHexString(RandomNumberGenerator.GetBytes(8))[..15];
     public static string NewToken(int bytes = 24) => Convert.ToBase64String(RandomNumberGenerator.GetBytes(bytes)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
     public static string HashPassword(string password)
@@ -89,17 +66,21 @@ public sealed class AccountStore
 
     public Account? FindById(string playFabId)
     {
-        lock (_lock) return _byId.GetValueOrDefault(playFabId);
+        using var ctx = db.CreateDbContext();
+        return ctx.Accounts.AsNoTracking().FirstOrDefault(a => a.PlayFabId == playFabId);
     }
 
     public Account? FindByPlatformUser(string platformUserId)
     {
-        lock (_lock) return _byId.Values.FirstOrDefault(a => a.PlatformUserId == platformUserId);
+        using var ctx = db.CreateDbContext();
+        return ctx.Accounts.AsNoTracking().FirstOrDefault(a => a.PlatformUserId == platformUserId);
     }
 
     public Account? FindByUsername(string username)
     {
-        lock (_lock) return _byId.Values.FirstOrDefault(a => string.Equals(a.Username, username, StringComparison.OrdinalIgnoreCase));
+        using var ctx = db.CreateDbContext();
+        var lower = username.ToLower();
+        return ctx.Accounts.AsNoTracking().FirstOrDefault(a => a.Username.ToLower() == lower);
     }
 
     public Account Create(string username, string? platformUserId, string? email = null, string? password = null)
@@ -112,17 +93,45 @@ public sealed class AccountStore
             Email = email,
             PasswordHash = string.IsNullOrEmpty(password) ? null : HashPassword(password),
         };
-        lock (_lock) _byId[a.PlayFabId] = a;
-        Save();
-        _log.LogInformation("Account created: {Name} ({Id})", a.Username, a.PlayFabId);
+        using (var ctx = db.CreateDbContext())
+        {
+            ctx.Accounts.Add(a);
+            ctx.SaveChanges();
+        }
+        log.LogInformation("Account created: {Name} ({Id})", a.Username, a.PlayFabId);
         return a;
     }
 
+    /// <summary>Changes an account and saves it.</summary>
     public void Update(Account a, Action<Account> change)
     {
-        lock (_lock) change(a);
-        Save();
+        using var ctx = db.CreateDbContext();
+        var tracked = ctx.Accounts.Find(a.PlayFabId);
+        if (tracked is null) return;
+        change(tracked);
+        change(a); // keep the caller's copy in sync
+        ctx.SaveChanges();
     }
+
+    // ---- character state (test server) ----
+
+    public CharacterState? GetCharacterState(string playFabId)
+    {
+        using var ctx = db.CreateDbContext();
+        return ctx.Characters.AsNoTracking().FirstOrDefault(c => c.PlayFabId == playFabId);
+    }
+
+    public void SaveCharacterState(string playFabId, Action<CharacterState> change)
+    {
+        using var ctx = db.CreateDbContext();
+        var c = ctx.Characters.FirstOrDefault(x => x.PlayFabId == playFabId);
+        if (c is null) ctx.Characters.Add(c = new CharacterState { PlayFabId = playFabId });
+        change(c);
+        c.LastSeen = DateTime.UtcNow;
+        ctx.SaveChanges();
+    }
+
+    // ---- sessions (memory only) ----
 
     public Session CreateSession(Account a)
     {

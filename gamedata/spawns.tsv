@@ -1,0 +1,858 @@
+capture	first_seen_utc	entity	name	prefab	level	x	y	z	spawner_id	spawner_distance	not_a_new_spawn	killed	kill_time_utc
+20261104-210818-proxy-export#1	2026-11-04 20:34:18	25680	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	1	-1146.61	455.71	1035.75	1805	4.3	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:34:19	25682	Outcast Ranger	EnemyBase-RangedExiled-Skyland	1	-1146.35	455.81	1036.95	1803	4.8	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:34:25	25681	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	1	-1157.56	461.75	1053.41	1804	2.2	True	True	2026-11-04 20:37:24
+20261104-210818-proxy-export#1	2026-11-04 20:34:26	25683	Outcast Ranger	EnemyBase-RangedExiled-Skyland	1	-1149.86	462.02	1059.79	1806	1.8	True	True	2026-11-04 20:37:33
+20261104-210818-proxy-export#1	2026-11-04 20:41:47	26196	Exiled Grenadier	EnemyBase-GrenadierExiled-Skyland	2	-1302.12	332.67	1608.14	1436	0.4	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:41:55	26195	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	2	-1287.76	330.18	1587.57	1436	25.1	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:03	26221	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	2	-1320.58	323.50	1553.79	1556	0.8	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:15	26225	Exiled Grenadier	EnemyBase-GrenadierExiled-Skyland	2	-1337.55	322.54	1552.55	2123	0.6	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:17	26216	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	2	-1331.21	322.40	1543.83	1058	0.3	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:18	26212	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	3	-1279.59	323.94	1537.68	2806	1.8	True	True	2026-11-04 20:43:17
+20261104-210818-proxy-export#1	2026-11-04 20:42:19	26224	Exiled Grenadier	EnemyBase-GrenadierExiled-Skyland	2	-1281.84	323.78	1531.23	2015	2.7	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:21	26296	Outcast Ranger	EnemyBase-RangedExiled-Skyland	5	-1281.27	325.39	1553.77	2377	10.3	False	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:36	26311	Outcast Ranger	EnemyBase-RangedExiled-Skyland	2	-1318.96	324.52	1479.72	1748	1.4	False	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:36	26310	Outcast Ranger	EnemyBase-RangedExiled-Skyland	2	-1302.75	324.18	1488.88	2171	1.9	False	False	
+20261104-210818-proxy-export#1	2026-11-04 20:42:37	26245	Exiled Grenadier	EnemyBase-GrenadierExiled-Skyland	6	-1309.58	330.48	1454.42	1838	0.4	True	False	
+20261104-210818-proxy-export#1	2026-11-04 20:43:55	26390	Exiled Dueler	EnemyBase-MeleeExiled-Skyland	3	-1281.49	323.93	1538.22	2806	1.6	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:03:57	7487	Sylphid	Baby Sylphid 1	2	-208.03	-10.83	122.25	2071	8.1	False	True	2026-11-05 08:05:36
+20261105-090105-proxy-export#1	2026-11-05 08:03:57	7488	Sylphid	Baby Sylphid 1	3	-200.57	-10.57	113.89	2689	6.8	False	True	2026-11-05 08:06:50
+20261105-090105-proxy-export#1	2026-11-05 08:03:57	7489	Sylphid	Baby Sylphid 1	2	-192.82	-11.39	103.42	2145	3	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:03:57	7486	Trickster	Ranged Sylphid 1	2	-185.27	-10.59	130.20	1959	4.8	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:03:58	7554	Sylphid	Baby Sylphid 1	2	-232.60	-12.32	93.03	2923	11.9	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:03:58	7555	Sylphid	Baby Sylphid 1	2	-218.65	-12.43	83.14	2923	5.9	False	True	2026-11-05 08:10:28
+20261105-090105-proxy-export#1	2026-11-05 08:03:58	7539	Trickster	Ranged Sylphid 1	2	-193.68	-10.02	121.33	2689	4.5	False	True	2026-11-05 08:06:04
+20261105-090105-proxy-export#1	2026-11-05 08:03:58	7553	Sylphid	Baby Sylphid 1	2	-208.57	-11.48	138.60	2913	5.3	False	True	2026-11-05 08:04:54
+20261105-090105-proxy-export#1	2026-11-05 08:04:32	7551	Sylphid	Baby Sylphid 1	2	-155.30	-11.74	136.62	2873	3.6	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:04:33	7485	Sylphid	Baby Sylphid 1	2	-170.20	-11.98	96.63	1867	5.3	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:04:57	7629	Trickster	Ranged Sylphid 1	2	-174.67	-12.05	83.12	1867	18.6	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:08	7665	Sylphid	Baby Sylphid 1	2	-228.51	-12.03	66.35	2923	18.4	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:08	7663	Sylphid	Baby Sylphid 1	2	-215.78	-12.06	67.13	7658	11.2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:44	7505	Trickster	Ranged Sylphid 1	2	-188.65	-11.87	189.48	2318	14.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:45	7556	Trickster	Ranged Sylphid 1	2	-177.65	-27.61	67.25	2940	15.5	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:45	7490	Sylphid	Baby Sylphid 1	2	-140.71	-11.83	152.88	2219	3.7	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:05:47	7676	Sylphid	Baby Sylphid 1	2	-207.03	-11.41	135.32	2913	2.1	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:06:24	7662	Sylphid	Baby Sylphid 1	2	-212.32	-12.07	56.04	7658	4.2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:06:24	7557	Trickster	Ranged Sylphid 1	2	-178.71	-28.05	65.06	2940	16.3	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:06:29	7698	Sylphid	Baby Sylphid 1	2	-216.50	-11.13	126.50	2071	2.7	False	True	2026-11-05 08:13:48
+20261105-090105-proxy-export#1	2026-11-05 08:06:41	7664	Sylphid	Baby Sylphid 1	2	-213.91	-12.02	47.24	1397	9.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:06:57	7710	Trickster	Ranged Sylphid 1	2	-197.59	-10.09	122.26	2689	2.2	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:07:02	7661	Sylphid	Baby Sylphid 1	2	-200.24	-12.50	44.12	1413	5.6	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:07:02	7634	Sylphid	Baby Sylphid 1	2	-190.05	-12.55	43.49	1413	4.7	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:07:43	7718	Sylphid	Baby Sylphid 1	3	-212.35	-12.50	106.84	2117	7	False	True	2026-11-05 08:13:14
+20261105-090105-proxy-export#1	2026-11-05 08:08:01	7636	Sylphid	Baby Sylphid 1	2	-176.35	-11.46	129.48	1493	2.7	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:08:16	7630	Sylphid	Baby Sylphid 1	2	-201.72	-7.94	18.78	1154	0.2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:08:17	7660	Berserk Sylphid	Baby Sylphid 2	2	-213.18	-7.23	17.29	3385	6.8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:08:20	7719	Trickster	Ranged Sylphid 1	2	-167.53	-7.92	22.05	2943	9.8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:08:35	7731	Sylphid	Baby Sylphid 1	3	-159.52	-8.27	20.40	2943	17.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:10:08	7791	Sylphid	Baby Sylphid 1	2	-209.26	-12.32	52.15	1397	8.2	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:10:09	7792	Sylphid	Baby Sylphid 1	2	-222.36	-12.02	54.26	1397	6.1	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:10:09	7795	Sylphid	Baby Sylphid 1	2	-222.82	-6.08	38.48	1397	19.5	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:10:09	7793	Sylphid	Baby Sylphid 1	2	-204.75	-12.13	68.82	3315	8.4	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:10:09	7794	Sylphid	Baby Sylphid 1	2	-222.62	-11.97	65.95	7658	11.7	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:11:22	7813	Sylphid	Baby Sylphid 1	2	-222.49	-12.22	76.97	2923	7.6	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:14:08	7852	Sylphid	Baby Sylphid 1	3	-211.80	-12.49	106.47	2117	6.7	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:14:41	7877	Sylphid	Baby Sylphid 1	2	-211.19	-10.99	122.05	2071	5.1	False	False	
+20261105-090105-proxy-export#1	2026-11-05 08:14:59	7782	Sylphid	Baby Sylphid 1	3	-208.74	-9.62	212.63	3066	4.3	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:00	7873	Fallen Foe	EnemyBase-FallenFoe	9	-172.31	-10.18	207.08	7861	8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:01	7783	Sylphid	Baby Sylphid 1	3	-211.87	-9.28	218.16	3066	5.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:01	7872	Fallen Foe	EnemyBase-FallenFoe	9	-170.67	-9.99	207.82	7861	6.3	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:01	7867	Fallen Foe	EnemyBase-FallenFoe	9	-170.58	-9.91	209.67	7861	5.6	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:01	7871	Fallen Foe	EnemyBase-FallenFoe	9	-175.10	-10.06	210.58	7861	9.9	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:01	7868	Fallen Foe	EnemyBase-FallenFoe	9	-171.78	-9.82	211.64	7861	6.7	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:02	7870	Fallen Foe	EnemyBase-FallenFoe	9	-175.14	-10.04	213.20	7861	10.3	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:02	7865	Fallen Foe	EnemyBase-FallenFoe	9	-161.41	-9.86	203.71	7861	8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:02	7866	Fallen Foe	EnemyBase-FallenFoe	9	-157.13	-9.55	203.13	7861	11.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:02	7869	Fallen Foe	EnemyBase-FallenFoe	9	-157.41	-9.45	205.95	7861	9.2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:04	7885	Sylphid	Baby Sylphid 1	2	-127.75	-1.52	152.56	2807	5.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:04	7874	Fallen Foe	EnemyBase-FallenFoe	9	-163.33	-9.55	213.02	2672	1.8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:05	7884	Sylphid	Baby Sylphid 1	2	-125.29	-3.01	151.16	2807	3.8	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:05	7879	Trickster	Ranged Sylphid 1	2	-126.25	-0.69	138.29	1835	2.2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:15:44	7888	Trickster	Ranged Sylphid 1	2	-111.02	0.16	166.81	3079	2	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:16:03	7887	Berserk Sylphid	Baby Sylphid 2	2	-108.56	6.15	145.72	3064	0.7	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:16:09	7892	Trickster	Ranged Sylphid 1	3	-114.44	-9.42	227.15	2099	2.1	True	False	
+20261105-090105-proxy-export#1	2026-11-05 08:16:20	7891	Trickster	Ranged Sylphid 1	3	-145.50	-8.65	246.44	2840	8.2	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:10	7979	Trickster	Ranged Sylphid 1	2	-183.92	-10.63	131.54	1959	6.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:11	7983	Sylphid	Baby Sylphid 1	2	-192.58	-11.33	103.90	2145	2.6	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:11	7982	Sylphid	Baby Sylphid 1	3	-209.80	-12.36	106.85	2117	4.8	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:11	7980	Sylphid	Baby Sylphid 1	2	-209.99	-10.99	121.09	2071	6.6	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:11	7986	Sylphid	Baby Sylphid 1	2	-140.71	-11.83	152.88	2219	3.7	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:12	8052	Sylphid	Baby Sylphid 1	2	-207.03	-11.41	135.32	2913	2.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:12	8070	Sylphid	Baby Sylphid 1	3	-208.74	-9.62	212.63	3066	4.3	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:12	8051	Sylphid	Baby Sylphid 1	2	-155.30	-11.74	136.62	2873	3.6	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8141	Fallen Foe	EnemyBase-FallenFoe	9	-171.42	-10.72	200.67	7861	11.9	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8160	Sylphid	Baby Sylphid 1	2	-176.35	-11.46	129.48	1493	2.7	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8139	Fallen Foe	EnemyBase-FallenFoe	9	-176.31	-10.38	207.71	7861	11.6	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8145	Fallen Foe	EnemyBase-FallenFoe	9	-171.06	-10.01	207.94	7861	6.6	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8137	Fallen Foe	EnemyBase-FallenFoe	9	-168.44	-9.77	210.67	7861	3.3	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8143	Fallen Foe	EnemyBase-FallenFoe	9	-164.37	-10.43	199.74	7861	11.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8140	Fallen Foe	EnemyBase-FallenFoe	9	-159.97	-9.67	205.02	7861	7.8	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8138	Fallen Foe	EnemyBase-FallenFoe	9	-165.53	-9.67	212.66	7861	2.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8144	Fallen Foe	EnemyBase-FallenFoe	9	-156.98	-9.30	208.62	7861	8.5	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8136	Fallen Foe	EnemyBase-FallenFoe	9	-160.16	-9.20	218.45	2672	5	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8157	Sylphid	Baby Sylphid 1	2	-125.29	-3.01	151.16	2807	3.8	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:13	8158	Sylphid	Baby Sylphid 1	2	-127.75	-1.52	152.56	2807	5.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:14	8174	Sylphid	Baby Sylphid 1	2	-170.20	-11.98	96.63	1867	5.3	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:14	8173	Trickster	Ranged Sylphid 1	2	-126.25	-0.69	138.29	1835	2.2	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:18	8005	Trickster	Ranged Sylphid 1	2	-202.47	-10.27	218.97	3066	12.1	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:26	8142	Fallen Foe	EnemyBase-FallenFoe	9	-160.19	-9.24	221.02	2672	7.1	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:18:41	8071	Sylphid	Baby Sylphid 1	3	-211.87	-9.28	218.16	3066	5.1	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:21:05	8072	Trickster	Ranged Sylphid 1	2	-111.02	0.16	166.81	3079	2	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:06	8302	Chimerat	EnemyBase-Chimera-Horde	1	-1050.58	4.90	-81.02	1144	34.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:06	8278	Chimerat	EnemyBase-Chimera-Horde	1	-1074.85	4.90	-105.61	1523	38.2	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:06	8293	Chimerat	EnemyBase-Chimera-Horde	1	-1064.87	4.96	-98.89			False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:16	8292	Chimerat	EnemyBase-Chimera-Horde	1	-1085.23	4.90	-143.19			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:16	8295	Chimerat	EnemyBase-Chimera-Horde	1	-1072.97	20.36	-80.57			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:17	8287	Chimerat	EnemyBase-Chimera-Horde	1	-1090.02	4.90	-95.28	1523	34.6	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:19	8283	Chimerat	EnemyBase-Chimera-Horde	1	-1077.20	20.44	-70.04			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:23	8281	Chimerat	EnemyBase-Chimera-Horde	1	-1100.48	12.19	-98.45	1523	26	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:25	8279	Chimerat	EnemyBase-Chimera-Horde	1	-1112.48	4.90	-121.19	1523	35.4	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:25	8284	Chimerat	EnemyBase-Chimera-Horde	1	-1097.37	4.90	-154.78			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:25	8301	Chimerat	EnemyBase-Chimera-Horde	1	-1110.30	4.90	-114.71	1523	33.1	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:26	8291	Chimerat	EnemyBase-Chimera-Horde	1	-1092.61	12.15	-64.21			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:32	8297	Chimerat	EnemyBase-Chimera-Horde	1	-1082.05	9.73	-43.51			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:33	8290	Chimerat	EnemyBase-Chimera-Horde	1	-1075.83	9.73	-34.17			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:49	8306	Underside Exile	Exiled 5-Underside	3	-992.02	43.89	-18.27	1889	35.9	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:59	8288	Chimerat	EnemyBase-Chimera-Horde	1	-1108.11	12.15	-24.10	2009	28.8	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:59	8280	Chimerat	EnemyBase-Chimera-Horde	1	-1104.33	12.18	3.77	8352	4.6	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:59	8286	Chimerat	EnemyBase-Chimera-Horde	1	-1102.65	12.33	1.08	8352	7.2	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:22:59	8312	Underside Exile	Exiled 5-Underside	3	-1059.51	56.50	0.19			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:00	8285	Chimerat	EnemyBase-Chimera-Horde	1	-1107.02	12.15	-58.97			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:00	8282	Chimerat	EnemyBase-Chimera-Horde	1	-1098.19	12.15	14.07	8352	14	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:01	8299	Chimerat	EnemyBase-Chimera-Horde	1	-1116.53	12.16	-5.29	2009	12.3	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:02	8304	Underside Exile	Exiled 5-Underside	3	-1078.77	56.53	-0.19			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:02	8289	Chimerat	EnemyBase-Chimera-Horde	1	-1118.26	12.15	3.96	2009	9	True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:07	8298	Chimerat	EnemyBase-Chimera-Horde	1	-1128.33	24.40	-58.09			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8369	Chimerat	EnemyBase-Chimera-Horde	2	-1101.60	12.23	-1.18	8352	9.4	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8373	Chimerat	EnemyBase-Chimera-Horde	2	-1097.83	24.40	6.45	8352	16.5	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8374	Chimerat	EnemyBase-Chimera-Horde	2	-1112.18	24.52	0.80	2009	13.3	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8375	Chimerat	EnemyBase-Chimera-Horde	2	-1107.53	24.44	-5.43	2009	16	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8371	Chimerat	EnemyBase-Chimera-Horde	2	-1101.78	24.40	-4.84	8352	17.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8372	Chimerat	EnemyBase-Chimera-Horde	2	-1100.12	24.40	4.66	8352	15	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:10	8370	Chimerat	EnemyBase-Chimera-Horde	2	-1099.99	24.40	12.82	8352	17.1	False	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:11	8296	Chimerat	EnemyBase-Chimera-Horde	1	-1130.62	24.40	-70.98			True	False	
+20261105-090105-proxy-export#2	2026-11-05 08:23:15	8294	Chimerat	EnemyBase-Chimera-Horde	1	-1119.23	12.15	-105.45	1523	31.8	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:30:16	30956	Sylphid	Baby Sylphid 1	4	-51.22	-6.70	11.71	3150	10.6	False	True	2026-11-05 20:31:15
+20261105-212727-proxy-export#1	2026-11-05 20:30:16	30957	Sylphid	Baby Sylphid 1	4	-39.48	-5.58	11.14	3150	1.3	False	True	2026-11-05 20:31:31
+20261105-212727-proxy-export#1	2026-11-05 20:30:17	30947	Enforcer	Exiled 5	5	-55.55	-8.60	-66.36	3078	8.3	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:30:17	30948	Enforcer	Exiled 5	5	-47.12	-8.13	-63.66	3078	2.9	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:30:17	30976	Tyrant	NagaMelee-Boss	6	-54.79	-6.69	36.75	1398	0.2	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:30:20	31061	Sylphid	Baby Sylphid 1	4	-78.97	-6.36	16.71	2863	4.8	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:30:20	31060	Sylphid	Baby Sylphid 1	4	-65.51	-6.61	16.97	2863	8.7	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:06	30979	Sylphid	Baby Sylphid 1	4	-38.58	-1.31	64.63	1474	14	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:25	30981	Exiled Brute	Brute	2	-94.96	-10.99	55.17	1580	4	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:25	30978	Sylphid	Baby Sylphid 1	4	-22.25	0.09	70.66	1474	10.2	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:26	30932	Sylphid	Baby Sylphid 1	5	4.18	-4.12	-23.26	2912	8.8	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:26	30977	Sylphid	Baby Sylphid 1	4	-28.16	-0.15	73.28	1474	12.7	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:27	30933	Sylphid	Baby Sylphid 1	5	11.46	-3.10	-14.66	2912	9.5	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:39	30949	Berserk Sylphid	Baby Sylphid 2	4	30.99	-0.11	-35.16	3016	7.4	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:39	30934	Sylphid	Baby Sylphid 1	4	42.16	1.96	-6.54	2947	13.2	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:31:40	30950	Sylphid	Baby Sylphid 1	4	24.72	-2.26	-45.21	3141	2.2	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:21	31122	Sylphid	Baby Sylphid 1	4	-41.92	-6.01	3.67	3150	8	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:22	31121	Sylphid	Baby Sylphid 1	4	-33.23	-3.90	20.58	3150	11.9	False	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:38	30998	Enforcer	Exiled 5	5	-49.45	-6.94	-89.00	1960	2.1	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:41	31109	Enforcer	Exiled 5	5	-63.17	-8.92	-98.32	2708	1.8	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:43	31111	Enforcer	Exiled 5	5	-81.87	-10.71	-96.00	2645	6	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:46	31110	Enforcer	Exiled 5	5	-86.84	-10.96	-105.42	2645	6.2	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:46	31131	Enforcer	Exiled 5	5	-108.37	-13.07	-87.97	2618	1.4	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:53	31135	Enforcer	Exiled 5	5	-132.21	-12.81	-85.20	1461	4.5	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:56	31136	Enforcer	Exiled 5	5	-152.47	-11.80	-44.32	2475	1.4	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:57	31141	Enforcer	Exiled 5	5	-161.41	-11.73	-59.00	2125	3.5	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:57	31137	Enforcer	Exiled 5	5	-160.00	-12.89	-76.50	2797	4.5	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:57	31140	Enforcer	Exiled 5	5	-156.74	-11.67	-46.72	2475	6.1	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:59	31142	Enforcer	Exiled 5	5	-154.84	-13.04	-103.00	2974	4.9	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:32:59	31143	Enforcer	Exiled 5	5	-162.92	-11.39	-51.51	2125	4.2	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:33:00	31138	Enforcer	Exiled 5	5	-108.70	-10.87	-132.32	1448	9.3	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:33:01	31144	Enforcer	Exiled 5	5	-168.78	-12.94	-93.93	2974	18.4	True	False	
+20261105-212727-proxy-export#1	2026-11-05 20:33:25	31139	Enforcer	Exiled 5	5	-108.18	-11.50	-146.54	1448	6.7	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:18	15560	Enforcer	Exiled 5	5	-156.39	-13.12	-103.81	2974	3.8	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:18	15574	Enforcer	Exiled 5	5	-48.44	-8.31	-70.26	3078	3.9	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:18	15573	Enforcer	Exiled 5	5	-49.87	-8.17	-62.11	3078	5.1	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:19	15596	Enforcer	Exiled 5	5	-109.45	-11.47	-150.06	2180	8.7	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:19	15597	Enforcer	Exiled 5	5	-96.67	-10.27	-144.83	2180	7.3	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:19	15598	Enforcer	Exiled 5	5	-131.07	-12.91	-82.58	1461	3.8	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:20	15612	Enforcer	Exiled 5	5	-46.94	-6.40	-89.45	1960	1	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:20	15654	Enforcer	Exiled 5	5	-110.23	-13.10	-92.27	2618	4.6	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:20	15656	Enforcer	Exiled 5	5	-79.62	-10.44	-95.52	2645	8.2	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:21	15661	Enforcer	Exiled 5	5	-155.80	-13.01	-69.96	2797	5.1	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:34:21	15660	Enforcer	Exiled 5	5	-60.62	-8.33	-96.81	2708	1.4	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:22	15707	Sylphid	Baby Sylphid 1	2	-234.35	-12.60	83.26	2923	9.9	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:22	15708	Sylphid	Baby Sylphid 1	2	-220.92	-12.44	95.38	2923	11.6	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:22	15688	Sylphid	Baby Sylphid 1	3	-209.75	-11.54	113.02	2117	4.6	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:22	15687	Sylphid	Baby Sylphid 1	2	-214.66	-10.99	125.54	2071	2.1	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:22	15706	Sylphid	Baby Sylphid 1	2	-204.44	-11.12	138.73	2913	4	False	True	2026-11-05 20:36:38
+20261105-212727-proxy-export#2	2026-11-05 20:35:23	15699	Trickster	Ranged Sylphid 1	2	-202.68	-10.46	121.78	2689	4.9	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:35:44	15686	Trickster	Ranged Sylphid 1	2	-191.19	-10.28	131.18	1959	1.2	True	True	2026-11-05 20:36:58
+20261105-212727-proxy-export#2	2026-11-05 20:35:45	15689	Sylphid	Baby Sylphid 1	2	-191.77	-10.92	109.74	2145	5.3	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:18	15752	Sylphid	Baby Sylphid 1	2	-178.88	-11.00	135.20	1493	4.2	True	True	2026-11-05 20:37:14
+20261105-212727-proxy-export#2	2026-11-05 20:36:27	15700	Sylphid	Baby Sylphid 1	2	-154.43	-11.82	129.34	2873	3.8	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:27	15712	Sylphid	Baby Sylphid 1	3	-220.07	-9.45	208.83	3066	8.3	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:33	15685	Sylphid	Baby Sylphid 1	2	-168.06	-11.91	97.62	1867	5.8	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:51	15709	Trickster	Ranged Sylphid 1	2	-184.81	-12.35	75.95	2940	13.7	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:51	15756	Trickster	Ranged Sylphid 1	2	-164.56	-11.28	85.82	3432	3.6	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:36:57	15690	Sylphid	Baby Sylphid 1	2	-137.77	-11.22	152.35	2219	5.8	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:18	15763	Trickster	Ranged Sylphid 1	2	-123.06	-0.69	136.64	1835	2.1	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:28	15711	Sylphid	Baby Sylphid 1	3	-219.71	-9.24	216.70	3066	7.6	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:31	15812	Sylphid	Baby Sylphid 1	2	-204.77	-11.22	132.55	2913	2.3	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:50	15766	Sylphid	Baby Sylphid 1	2	-112.16	0.02	156.53	1376	5.2	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:51	15772	Trickster	Ranged Sylphid 1	2	-107.55	1.02	164.93	3079	3.1	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:52	15820	Trickster	Ranged Sylphid 1	2	-189.61	-10.32	134.80	1959	3.7	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:37:53	15771	Berserk Sylphid	Baby Sylphid 2	2	-109.67	6.15	145.97	3064	1	True	False	
+20261105-212727-proxy-export#2	2026-11-05 20:38:07	15825	Sylphid	Baby Sylphid 1	2	-179.05	-11.10	131.39	1493	3.2	False	False	
+20261105-212727-proxy-export#2	2026-11-05 20:38:10	15697	Trickster	Ranged Sylphid 1	2	-201.34	-9.92	224.78	2067	6.1	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6261	Sylphid	Baby Sylphid 1	2	-219.82	-11.61	128.83	2071	6.3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6264	Sylphid	Baby Sylphid 1	3	-203.98	-10.96	112.30	2117	3.3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6257	Trickster	Ranged Sylphid 1	2	-191.52	-10.23	129.41	1959	2.3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6250	Sylphid	Baby Sylphid 1	2	-176.87	-11.61	127.62	1493	4.7	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6273	Trickster	Ranged Sylphid 1	2	-189.27	-12.45	173.02	2318	3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6268	Sylphid	Baby Sylphid 1	2	-140.91	-11.89	151.58	2219	2.7	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6254	Trickster	Ranged Sylphid 1	2	-127.10	-0.75	137.14	1835	3.3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6245	Sylphid	Baby Sylphid 1	2	-122.95	-3.42	158.00	2807	4.1	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:51	6246	Sylphid	Baby Sylphid 1	2	-119.98	-2.38	153.49	2807	3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:52	6307	Sylphid	Baby Sylphid 1	2	-205.63	-11.24	131.56	2913	3.3	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:52	6320	Sylphid	Baby Sylphid 1	3	-209.16	-9.46	217.31	3066	5.6	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:52	6301	Trickster	Ranged Sylphid 1	2	-197.14	-10.14	119.49	2689	1.1	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:52	6321	Sylphid	Baby Sylphid 1	3	-205.51	-9.89	218.47	3066	9.2	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:47:52	6305	Sylphid	Baby Sylphid 1	2	-156.18	-11.63	130.90	2873	2.5	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:02	6265	Sylphid	Baby Sylphid 1	2	-193.78	-11.52	100.90	2145	5.3	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:41	6383	Pirate Bandit	EnemyBase-PirateBandit	24	-48.37	-3.45	452.66			False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:43	6421	Pirate Bandit	EnemyBase-PirateBandit	24	-42.58	-3.38	467.11	2634	34.4	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:43	6407	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-23.93	-9.19	543.88	2987	1.7	False	True	2026-11-06 06:51:04
+20261106-073440-proxy-export#1	2026-11-06 06:48:43	6419	Pirate Bandit	EnemyBase-PirateBandit	24	4.27	-1.60	546.58	3049	0.7	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:48	6402	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-43.05	-9.14	540.86	2987	18.6	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:48:59	6380	Pirate Bandit	EnemyBase-PirateBandit	24	-59.28	-4.60	443.19			True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:15	6417	Pirate Bandit	EnemyBase-PirateBandit	24	-16.35	-9.19	554.19	2987	12.5	True	True	2026-11-06 06:49:44
+20261106-073440-proxy-export#1	2026-11-06 06:49:16	6418	Pirate Bandit	EnemyBase-PirateBandit	24	15.23	-5.44	560.13	3049	17.7	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:19	6420	Pirate Bandit	EnemyBase-PirateBandit	24	-60.58	-9.19	533.54	2752	17.2	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:19	6423	Pirate Bandit	EnemyBase-PirateBandit	24	21.05	-5.44	565.68	3049	25.5	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:20	6414	Pirate Bandit	EnemyBase-PirateBandit	24	-63.56	-13.23	539.33	1899	14.1	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:20	6416	Pirate Bandit	EnemyBase-PirateBandit	24	-25.77	-6.00	573.21	3094	19.4	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:21	6422	Pirate Bandit	EnemyBase-PirateBandit	24	-59.02	-9.19	549.63	2752	14.9	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:21	6415	Pirate Bandit	EnemyBase-PirateBandit	24	5.92	-9.17	577.19	2949	29.1	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:22	6424	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-44.93	-5.94	572.52	3094	1.3	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:25	6401	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-19.18	-5.52	594.80	2724	6.5	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:30	6390	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-71.06	-13.27	550.98	1899	3.4	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:49:30	6395	Shark Pirate	EnemyBase-SharkPirate-Boss	24	-62.04	-6.01	579.40	2619	4	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:50:42	6391	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-80.67	-13.21	550.46	1899	7	True	False	
+20261106-073440-proxy-export#1	2026-11-06 06:52:12	6509	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-24.83	-9.19	544.47	2987	0.7	False	False	
+20261106-073440-proxy-export#1	2026-11-06 06:52:34	6510	Pirate Bandit	EnemyBase-PirateBandit	24	-16.35	-9.19	554.19	2987	12.5	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:41	6530	Pirate Bandit	EnemyBase-PirateBandit	24	-60.58	-9.19	533.54	2752	17.2	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:41	6532	Pirate Bandit	EnemyBase-PirateBandit	24	-59.02	-9.19	549.63	2752	14.9	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6525	Pirate Bandit	EnemyBase-PirateBandit	24	-63.56	-13.23	539.33	1899	14.1	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6534	Pirate Bandit	EnemyBase-PirateBandit	24	-16.35	-9.19	554.19	2987	12.5	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6535	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-45.07	-5.93	570.60	3094	0.7	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6527	Pirate Bandit	EnemyBase-PirateBandit	24	-25.77	-6.00	573.21	3094	19.4	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6526	Pirate Bandit	EnemyBase-PirateBandit	24	5.92	-9.17	577.19	2949	29.1	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6528	Pirate Bandit	EnemyBase-PirateBandit	24	15.23	-5.44	560.13	3049	17.7	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:42	6529	Pirate Bandit	EnemyBase-PirateBandit	24	4.27	-1.60	546.58	3049	0.7	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:43	6617	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-71.06	-13.27	550.98	1899	3.4	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:44	6618	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-97.46	-15.10	545.13	2227	21.8	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:44	6640	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-45.30	-9.18	544.60	2752	2.2	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:54:45	6639	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-20.35	-5.52	597.60	2724	6	False	False	
+20261106-073440-proxy-export#2	2026-11-06 06:55:19	6533	Pirate Bandit	EnemyBase-PirateBandit	24	21.05	-5.44	565.68	3049	25.5	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:40	24740	Pirate Bandit	EnemyBase-PirateBandit	24	-16.35	-9.19	554.19	2987	12.5	False	True	2026-11-07 20:33:35
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24746	Pirate Bandit	EnemyBase-PirateBandit	24	-63.56	-13.23	539.33	1899	14.1	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24743	Pirate Bandit	EnemyBase-PirateBandit	24	-60.58	-9.19	533.54	2752	17.2	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24748	Pirate Bandit	EnemyBase-PirateBandit	24	-59.02	-9.19	549.63	2752	14.9	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24750	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-46.01	-5.94	572.36	3094	1.4	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24742	Pirate Bandit	EnemyBase-PirateBandit	24	5.92	-9.17	577.19	2949	29.1	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24744	Pirate Bandit	EnemyBase-PirateBandit	24	15.23	-5.44	560.13	3049	17.7	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24747	Pirate Bandit	EnemyBase-PirateBandit	24	-25.77	-6.00	573.21	3094	19.4	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24741	Pirate Bandit	EnemyBase-PirateBandit	24	21.05	-5.44	565.68	3049	25.5	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:41	24745	Pirate Bandit	EnemyBase-PirateBandit	24	4.27	-1.60	546.58	3049	0.7	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:43	24829	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-74.48	-13.27	552.25	1899	3.3	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:44	24845	Shark Pirate	EnemyBase-SharkPirate-Boss	24	-59.23	-5.98	578.46	2619	1.6	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:32:44	24852	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-25.19	-5.52	595.17	2724	0.6	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:33:12	24830	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-93.08	-15.10	549.30	1899	19.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:33:49	24808	Soul Siphoner	EnemyBase-Banshee-Veteran	25	-70.49	0.19	611.16	2619	36.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:33:58	24807	Soul Siphoner	EnemyBase-Banshee-Veteran	25	-104.00	-16.26	618.41	1497	17	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:33:58	24810	Soul Siphoner	EnemyBase-Banshee-Veteran	25	-114.43	6.89	612.28	2670	4.1	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:34:56	24966	Shark Pirate	EnemyBase-SharkPirate-Boss	26	103.57	-17.16	551.00	2317	4.1	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:34:56	24946	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	26	122.81	-17.37	553.29	1841	6.9	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:34:56	24947	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	26	127.54	3.57	557.85	1841	21.1	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:34:57	24984	Pirate Bandit	EnemyBase-PirateBandit	26	111.37	-17.43	566.49	1119	8.6	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:34:57	24982	Pirate Bandit	EnemyBase-PirateBandit	26	124.78	-16.45	585.64	3312	10.5	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:35:04	24983	Pirate Bandit	EnemyBase-PirateBandit	26	138.13	-17.13	574.70	3312	17.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:35:54	25102	Golden Guardian	EnemyBase-MausoleumGuard	36	2315.45	17.23	176.03	2191	16.2	True	True	2026-11-07 20:37:57
+20261107-212749-proxy-export#1	2026-11-07 20:35:54	25098	Golden Guardian	EnemyBase-MausoleumGuard	36	2309.74	17.22	223.60	1769	33.8	True	True	2026-11-07 20:37:11
+20261107-212749-proxy-export#1	2026-11-07 20:35:59	25095	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.86	17.25	177.67	2191	22.1	True	True	2026-11-07 20:37:59
+20261107-212749-proxy-export#1	2026-11-07 20:36:18	25043	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2329.17	12.23	162.02	2191	25.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:19	25041	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2330.80	12.19	155.79	2191	28.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:20	25100	Golden Guardian	EnemyBase-MausoleumGuard	36	2303.17	17.23	221.83	1881	12.7	True	True	2026-11-07 20:36:54
+20261107-212749-proxy-export#1	2026-11-07 20:36:21	25094	Golden Guardian	EnemyBase-MausoleumGuard	36	2339.96	17.15	186.65	1879	16.5	True	True	2026-11-07 20:37:37
+20261107-212749-proxy-export#1	2026-11-07 20:36:22	25099	Golden Guardian	EnemyBase-MausoleumGuard	36	2346.55	7.10	165.80	1879	28.6	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:22	25047	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2340.19	17.15	198.59	1879	15.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:22	25040	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2343.56	17.15	184.26	1879	14.9	True	True	2026-11-07 20:38:07
+20261107-212749-proxy-export#1	2026-11-07 20:36:23	25101	Golden Guardian	EnemyBase-MausoleumGuard	36	2347.51	7.09	162.33			True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:36	25046	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2336.18	17.15	214.22	1984	17.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:37	25103	Golden Guardian	EnemyBase-MausoleumGuard	36	2329.81	17.15	224.46	1881	16.1	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:38	25044	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2307.58	12.15	241.17	1820	16.5	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:38	25042	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2331.91	17.15	228.40	1881	18.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:39	25045	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2306.08	12.19	247.16	1820	14.3	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:41	25096	Golden Guardian	EnemyBase-MausoleumGuard	36	2322.52	7.91	246.31	1881	25.3	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:42	25097	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.67	7.85	249.88	1881	28.5	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:36:54	25223	Blazing Spirit	EnemyBase-FireElemental	36	2343.76	6.49	267.82			True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:37:57	25262	Golden Guardian	EnemyBase-MausoleumGuard	36	2339.96	17.15	186.65	1879	16.5	False	True	2026-11-07 20:38:44
+20261107-212749-proxy-export#1	2026-11-07 20:37:57	25261	Golden Guardian	EnemyBase-MausoleumGuard	36	2309.74	17.22	223.60	1881	7.3	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:37:57	25263	Golden Guardian	EnemyBase-MausoleumGuard	36	2303.17	17.23	221.83	1881	12.7	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:38:59	25311	Golden Guardian	EnemyBase-MausoleumGuard	36	2315.45	17.23	176.03	2191	16.2	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:38:59	25310	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.86	17.25	177.67	2191	22.1	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:38:59	25312	Golden Guardian	EnemyBase-MausoleumGuard	36	2339.96	17.15	186.65	1879	16.5	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:39:16	25315	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2343.56	17.15	184.26	1879	14.9	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:16	25214	Blazing Spirit	EnemyBase-FireElemental	36	2418.19	2.53	219.03	1560	31.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25218	Blazing Spirit	EnemyBase-FireElemental	36	2438.78	1.63	281.11	2740	10.6	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25219	Blazing Spirit	EnemyBase-FireElemental	36	2437.36	5.39	191.89			True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25222	Blazing Spirit	EnemyBase-FireElemental	36	2396.49	11.02	273.17	1560	28.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25205	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2371.80	7.59	274.78			True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25215	Blazing Spirit	EnemyBase-FireElemental	36	2391.66	11.10	284.50	1909	26.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25217	Blazing Spirit	EnemyBase-FireElemental	36	2461.70	15.88	232.53	1796	18.8	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:40:17	25220	Blazing Spirit	EnemyBase-FireElemental	36	2448.54	20.81	220.14	2958	35	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:41:19	25216	Blazing Spirit	EnemyBase-FireElemental	36	2428.94	1.30	312.45	1909	26.6	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:41:25	25221	Blazing Spirit	EnemyBase-FireElemental	36	2450.81	3.79	305.38	2740	35.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:41:48	25212	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2441.10	2.25	315.83	1909	35.8	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:41:53	25355	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2331.91	17.15	228.40	1881	18.9	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:41:54	25359	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2336.18	17.15	214.22	1984	17.9	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:08	25357	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2307.58	12.15	241.17	1820	16.5	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:08	25358	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2306.08	12.19	247.16	1820	14.3	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:08	25361	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2343.56	17.15	184.26	1879	14.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:14	25360	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2334.04	11.51	162.18	2191	30.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:15	25356	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2329.64	12.23	162.28	2191	25.8	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:21	25354	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2330.80	12.19	155.79	2191	28.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:48	25449	Golden Guardian	EnemyBase-MausoleumGuard	36	2412.76	1.74	19.52	2771	26.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:50	25472	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2449.51	1.10	106.36	2209	10	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:42:50	25471	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2400.24	2.14	12.89	2771	19.6	False	False	
+20261107-212749-proxy-export#1	2026-11-07 20:43:02	25474	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2409.36	6.67	-1.19	2771	6.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:43:16	25470	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2468.19	3.50	98.14	2209	29.4	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:49:32	25473	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2454.21	2.33	130.07	2209	18.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25880	Blazing Spirit	EnemyBase-FireElemental	36	2438.00	1.47	280.76	2740	9.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25876	Blazing Spirit	EnemyBase-FireElemental	36	2416.78	2.21	215.91	25765	11.1	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25797	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2373.74	7.15	272.31	25762	14.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25881	Blazing Spirit	EnemyBase-FireElemental	36	2435.18	5.28	193.51	25765	22.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25877	Blazing Spirit	EnemyBase-FireElemental	36	2389.02	11.04	285.57	25775	9.7	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25884	Blazing Spirit	EnemyBase-FireElemental	36	2397.33	11.10	274.62	25762	13.9	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25879	Blazing Spirit	EnemyBase-FireElemental	36	2463.19	15.42	232.19	25753	13.2	True	False	
+20261107-212749-proxy-export#1	2026-11-07 20:52:52	25882	Blazing Spirit	EnemyBase-FireElemental	36	2445.86	20.77	223.39	25754	10.3	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15851	Blazing Spirit	EnemyBase-FireElemental	36	2417.08	2.58	218.10	25765	13.2	False	True	2026-11-08 20:45:25
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15844	Blazing Spirit	EnemyBase-FireElemental	36	2436.98	5.35	192.00	25765	24.5	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15847	Blazing Spirit	EnemyBase-FireElemental	36	2440.45	2.20	280.36	25757	11.5	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15848	Blazing Spirit	EnemyBase-FireElemental	36	2392.56	10.54	285.34	25775	7.5	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15849	Blazing Spirit	EnemyBase-FireElemental	36	2460.65	15.96	234.20	25753	10	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15850	Blazing Spirit	EnemyBase-FireElemental	36	2447.65	21.00	222.62	25754	8.7	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:36	15852	Blazing Spirit	EnemyBase-FireElemental	36	2394.16	11.34	273.77	25762	11.1	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:44:38	15895	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2371.86	7.57	274.70	25762	17	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:45:26	15899	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2448.64	1.07	167.96	3431	24	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:45:58	15988	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2469.70	3.60	96.29	25531	4.5	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:45:58	15989	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2454.48	2.34	131.10	25528	18.4	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:46:34	15990	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2421.80	4.52	34.31			True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:47:34	16119	Golden Guardian	EnemyBase-MausoleumGuard	36	2303.17	17.23	221.83	1881	12.7	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:47:43	16124	Golden Guardian	EnemyBase-MausoleumGuard	36	2315.45	17.23	176.03	2191	16.2	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:19	16122	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.86	17.25	177.67	2191	22.1	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:20	16100	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2329.17	12.23	162.02	2191	25.4	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:21	16105	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2330.80	12.19	155.79	2191	28.4	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:22	16120	Golden Guardian	EnemyBase-MausoleumGuard	36	2309.74	17.22	223.60	1881	7.3	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:23	16125	Golden Guardian	EnemyBase-MausoleumGuard	36	2339.96	17.15	186.65	1879	16.5	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:24	16123	Golden Guardian	EnemyBase-MausoleumGuard	36	2346.55	7.10	165.80	1879	28.6	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:24	16126	Golden Guardian	EnemyBase-MausoleumGuard	36	2347.51	7.09	162.33	3046	28.5	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:24	16103	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2340.19	17.15	198.59	1879	15.9	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:48:24	16102	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2343.56	17.15	184.26	1879	14.9	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:49:13	16099	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2336.18	17.15	214.22	1984	17.9	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:49:16	16121	Golden Guardian	EnemyBase-MausoleumGuard	36	2329.81	17.15	224.46	1881	16.1	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:54:25	16433	Naga	NagaMelee	35	2064.59	8.25	131.21			False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:54:53	16447	Naga Warden	NagaMelee-NormalElite	35	1951.39	21.61	77.01	2026	1.7	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:54:55	16462	Naga Warden	NagaMelee-NormalElite	35	1938.74	19.72	83.71	1935	2	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:53	16564	Devout	EnemyBase-Cultist	41	1947.43	22.65	-338.91	1696	36.3	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:53	16558	Golden Guardian	EnemyBase-MausoleumGuard	41	1961.26	22.65	-335.78	3052	39.3	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:53	16555	Golden Guardian	EnemyBase-MausoleumGuard	41	1967.85	31.23	-349.56	3052	28.6	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:53	16556	Golden Guardian	EnemyBase-MausoleumGuard	41	1971.03	42.65	-347.93	3052	37.1	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:54	16557	Golden Guardian	EnemyBase-MausoleumGuard	41	1956.49	22.47	-355.08	3052	21.7	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:54	16569	Devout	EnemyBase-Cultist	41	1930.04	23.60	-330.10			False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:56:54	16568	Devout	EnemyBase-Cultist	41	1934.50	23.67	-330.10			False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:01	16562	Devout	EnemyBase-Cultist	41	1947.00	17.31	-372.78	1696	6.8	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:02	16554	Golden Guardian	EnemyBase-MausoleumGuard	41	1963.45	17.63	-376.14	3052	2	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:02	16563	Devout	EnemyBase-Cultist	41	1934.28	17.46	-375.81	1696	6.3	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:02	16575	Darian	EnemyBase-Cultist-Boss-Reliquary	41	1940.99	17.02	-373.69	1696	0.7	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:02	16552	Golden Guardian	EnemyBase-MausoleumGuard	41	1966.08	17.73	-375.53	3052	1.7	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:03	16578	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	41	1891.45	53.81	-365.42	2553	4.3	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:07	16606	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	41	1872.93	66.71	-337.04	2553	32.1	False	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:10	16602	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	41	1873.06	66.70	-325.20			True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:11	16565	Devout	EnemyBase-Cultist	41	1944.42	14.39	-402.99	3165	15.2	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:12	16549	Golden Guardian	EnemyBase-MausoleumGuard	40	1951.91	14.44	-404.54	3165	7.9	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:12	16550	Golden Guardian	EnemyBase-MausoleumGuard	40	1953.10	14.58	-404.38	3165	6.7	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:13	16566	Devout	EnemyBase-Cultist	41	1965.38	16.23	-401.28	3165	6	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:18	16567	Devout	EnemyBase-Cultist	41	1945.02	10.65	-430.84	3165	31.9	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:42	16560	Golden Guardian	EnemyBase-MausoleumGuard	41	1972.79	16.63	-403.16	3165	13.2	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:43	16559	Golden Guardian	EnemyBase-MausoleumGuard	41	1984.36	16.77	-374.61	3052	19.7	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:44	16561	Golden Guardian	EnemyBase-MausoleumGuard	41	1992.12	16.47	-388.96	1668	29.8	True	False	
+20261108-214246-proxy-export#1	2026-11-08 20:57:45	16553	Golden Guardian	EnemyBase-MausoleumGuard	41	2008.23	18.24	-368.65	1668	13.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:22:14	16305	Golden Guardian	EnemyBase-MausoleumGuard	41	1961.26	22.65	-335.78	3052	39.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:22:24	16304	Golden Guardian	EnemyBase-MausoleumGuard	41	2008.23	18.24	-368.65	1668	13.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:22:37	16313	Golden Guardian	EnemyBase-MausoleumGuard	41	1984.36	16.77	-374.61	3052	19.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:22:37	16311	Golden Guardian	EnemyBase-MausoleumGuard	41	1967.85	31.23	-349.56	3052	28.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:22:39	16312	Golden Guardian	EnemyBase-MausoleumGuard	41	1992.12	16.47	-388.96	1668	29.8	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:12	16429	Golden Guardian	EnemyBase-MausoleumGuard	36	2303.17	17.23	221.83	1881	12.7	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:18	16435	Golden Guardian	EnemyBase-MausoleumGuard	36	2309.74	17.22	223.60	1881	7.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:18	16427	Golden Guardian	EnemyBase-MausoleumGuard	36	2315.45	17.23	176.03	2191	16.2	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:21	16428	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.86	17.25	177.67	2191	22.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:39	16521	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2329.17	12.23	162.02	2191	25.4	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:39	16516	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2330.80	12.19	155.79	2191	28.4	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:42	16430	Golden Guardian	EnemyBase-MausoleumGuard	36	2339.96	17.15	186.65	1879	16.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:43	16432	Golden Guardian	EnemyBase-MausoleumGuard	36	2347.51	7.09	162.33	3046	28.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:43	16434	Golden Guardian	EnemyBase-MausoleumGuard	36	2346.55	7.10	165.80	1879	28.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:43	16514	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2340.19	17.15	198.59	1879	15.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:23:43	16515	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2343.56	17.15	184.26	1879	14.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:16	16517	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2336.18	17.15	214.22	1984	17.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:16	16426	Golden Guardian	EnemyBase-MausoleumGuard	36	2329.81	17.15	224.46	1881	16.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:17	16519	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2307.58	12.15	241.17	1820	16.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:17	16518	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2331.91	17.15	228.40	1881	18.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:19	16520	Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36	2306.08	12.19	247.16	1820	14.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:21	16431	Golden Guardian	EnemyBase-MausoleumGuard	36	2322.52	7.91	246.31	1881	25.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:22	16433	Golden Guardian	EnemyBase-MausoleumGuard	36	2321.67	7.85	249.88	1881	28.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:45	16617	Blazing Spirit	EnemyBase-FireElemental	36	2415.62	3.00	218.98	25765	14	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:24:46	16607	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2450.83	1.06	172.46	16712	24.7	True	True	2026-11-11 20:27:21
+20261111-211713-proxy-export#1	2026-11-11 20:24:46	16618	Blazing Spirit	EnemyBase-FireElemental	36	2436.63	5.31	193.69	25765	23.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:02	16678	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2454.48	2.34	131.10	25528	18.4	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:03	16677	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2449.51	1.10	106.36	16031	9.8	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:03	16680	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2469.70	3.60	96.29	25531	4.5	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16759	Blazing Spirit	EnemyBase-FireElemental	36	2414.69	3.05	218.14	25765	13.2	False	True	2026-11-11 20:26:07
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16760	Blazing Spirit	EnemyBase-FireElemental	36	2433.20	5.04	191.69	25765	21.6	False	True	2026-11-11 20:26:25
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16603	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2373.58	7.73	276.09	25762	16.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16758	Blazing Spirit	EnemyBase-FireElemental	36	2392.99	10.85	271.94	25762	9	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16757	Blazing Spirit	EnemyBase-FireElemental	36	2394.46	8.68	287.21	25775	4.3	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16761	Blazing Spirit	EnemyBase-FireElemental	36	2444.76	3.95	279.87	25757	7.7	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16763	Blazing Spirit	EnemyBase-FireElemental	36	2460.29	16.38	232.36	25753	11.1	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:25:52	16764	Blazing Spirit	EnemyBase-FireElemental	36	2451.55	20.47	224.39	25754	9.2	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:26:07	16744	Golden Guardian	EnemyBase-MausoleumGuard	36	2428.76	2.57	167.76	3431	16.1	True	True	2026-11-11 20:26:45
+20261111-211713-proxy-export#1	2026-11-11 20:26:10	16748	Golden Guardian	EnemyBase-MausoleumGuard	36	2435.21	3.80	164.86	3431	13.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:26:20	16743	Golden Guardian	EnemyBase-MausoleumGuard	36	2431.28	8.07	153.10	3431	0.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:27:13	16869	Blazing Spirit	EnemyBase-FireElemental	36	2417.08	2.58	218.10	25765	13.2	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:27:32	16883	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2447.99	1.15	107.45	2209	8.3	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:27:32	16886	Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	2468.82	2.89	94.89	25531	4.7	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:28:29	16906	Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	2449.14	1.06	170.60	16712	22.5	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:28:55	16918	Golden Guardian	EnemyBase-MausoleumGuard	36	2445.14	1.09	169.65	16712	21.2	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:28:55	16914	Golden Guardian	EnemyBase-MausoleumGuard	36	2431.28	8.07	153.10	3431	0.3	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16934	Blazing Spirit	EnemyBase-FireElemental	36	2414.88	2.39	215.73	25765	11	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16929	Blazing Spirit	EnemyBase-FireElemental	36	2441.38	2.78	275.92	25757	8.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16933	Blazing Spirit	EnemyBase-FireElemental	36	2436.56	5.32	193.99	25765	23.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16927	Blazing Spirit	EnemyBase-FireElemental	36	2398.59	6.91	287.74	25775	3.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16928	Blazing Spirit	EnemyBase-FireElemental	36	2396.09	11.29	274.72	25762	13.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16931	Blazing Spirit	EnemyBase-FireElemental	36	2457.18	16.95	234.33	25753	7.8	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:29:01	16932	Blazing Spirit	EnemyBase-FireElemental	36	2452.46	20.22	223.86	25754	8.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:30:20	16925	Blazing Spirit	EnemyBase-FireElemental	36	2347.00	6.57	267.40	25762	39.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:23	17162	Chimerat	EnemyBase-Chimera-Horde	1	-1076.38	4.90	-103.39	1523	37.7	False	True	2026-11-11 20:33:32
+20261111-211713-proxy-export#1	2026-11-11 20:32:23	17163	Chimerat	EnemyBase-Chimera-Horde	1	-1066.20	4.96	-98.24			False	True	2026-11-11 20:33:25
+20261111-211713-proxy-export#1	2026-11-11 20:32:23	17167	Chimerat	EnemyBase-Chimera-Horde	1	-1049.18	4.90	-78.70	1144	33.5	False	True	2026-11-11 20:33:39
+20261111-211713-proxy-export#1	2026-11-11 20:32:30	17161	Chimerat	EnemyBase-Chimera-Horde	1	-1084.67	4.90	-143.64			True	True	2026-11-11 20:33:07
+20261111-211713-proxy-export#1	2026-11-11 20:32:32	17178	Chimerat	EnemyBase-Chimera-Horde	1	-1072.78	20.36	-80.98			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:33	17160	Chimerat	EnemyBase-Chimera-Horde	1	-1093.66	4.90	-95.51	1523	33.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:35	17177	Chimerat	EnemyBase-Chimera-Horde	1	-1076.06	20.37	-71.86			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:36	17166	Chimerat	EnemyBase-Chimera-Horde	1	-1110.69	4.90	-114.72	1523	33.2	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:36	17156	Chimerat	EnemyBase-Chimera-Horde	1	-1096.20	4.90	-156.02			True	True	2026-11-11 20:32:57
+20261111-211713-proxy-export#1	2026-11-11 20:32:36	17179	Chimerat	EnemyBase-Chimera-Horde	1	-1103.14	12.19	-96.83	1523	27.2	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:38	17165	Chimerat	EnemyBase-Chimera-Horde	1	-1116.29	4.90	-123.11	1523	37.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:38	17158	Chimerat	EnemyBase-Chimera-Horde	1	-1094.27	12.15	-68.41			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:32:40	17159	Chimerat	EnemyBase-Chimera-Horde	1	-1119.47	12.15	-102.96	1523	32.5	True	True	2026-11-11 20:34:21
+20261111-211713-proxy-export#1	2026-11-11 20:32:41	17164	Chimerat	EnemyBase-Chimera-Horde	1	-1116.74	4.90	-146.54			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:15	17175	Chimerat	EnemyBase-Chimera-Horde	1	-1127.03	24.40	-70.36			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:16	17180	Chimerat	EnemyBase-Chimera-Horde	1	-1101.77	12.15	-56.94			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:16	17176	Chimerat	EnemyBase-Chimera-Horde	1	-1128.60	24.40	-61.56			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:22	17169	Chimerat	EnemyBase-Chimera-Horde	1	-1081.03	9.73	-40.38			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:26	17157	Chimerat	EnemyBase-Chimera-Horde	1	-1078.94	9.73	-35.37			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:33	17270	Chimerat	EnemyBase-Chimera-Horde	1	-1086.58	4.90	-142.97			False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:53	17168	Chimerat	EnemyBase-Chimera-Horde	1	-1110.68	12.15	-19.36	17259	24	True	True	2026-11-11 20:36:48
+20261111-211713-proxy-export#1	2026-11-11 20:33:57	17274	Chimerat	EnemyBase-Chimera-Horde	1	-1049.47	4.90	-81.05	1144	33.1	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:57	17275	Chimerat	EnemyBase-Chimera-Horde	1	-1076.49	4.90	-105.20	1523	37.3	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:57	17273	Chimerat	EnemyBase-Chimera-Horde	1	-1065.51	4.96	-98.56			False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:33:57	17261	Chimerat	EnemyBase-Chimera-Horde	2	-1105.45	12.23	-5.21	17259	10.3	True	True	2026-11-11 20:35:30
+20261111-211713-proxy-export#1	2026-11-11 20:33:59	17172	Chimerat	EnemyBase-Chimera-Horde	1	-1116.07	12.16	-0.99	2009	8.8	True	True	2026-11-11 20:35:10
+20261111-211713-proxy-export#1	2026-11-11 20:33:59	17170	Chimerat	EnemyBase-Chimera-Horde	1	-1106.85	12.16	2.22	17259	3	True	True	2026-11-11 20:35:10
+20261111-211713-proxy-export#1	2026-11-11 20:33:59	17173	Chimerat	EnemyBase-Chimera-Horde	1	-1104.58	12.16	4.90	17259	4.2	True	True	2026-11-11 20:35:10
+20261111-211713-proxy-export#1	2026-11-11 20:34:01	17260	Chimerat	EnemyBase-Chimera-Horde	2	-1108.57	24.40	5.56	8352	12.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:02	17264	Chimerat	EnemyBase-Chimera-Horde	2	-1104.56	24.40	8.68	8352	13.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:03	17265	Chimerat	EnemyBase-Chimera-Horde	2	-1113.05	12.15	8.24	2009	5.2	True	True	2026-11-11 20:35:10
+20261111-211713-proxy-export#1	2026-11-11 20:34:17	17269	Chimerat	EnemyBase-Chimera-Horde	1	-1096.21	4.93	-156.95			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:40	17171	Chimerat	EnemyBase-Chimera-Horde	1	-1119.69	12.48	8.01	2009	10.9	True	True	2026-11-11 20:35:10
+20261111-211713-proxy-export#1	2026-11-11 20:34:41	17262	Chimerat	EnemyBase-Chimera-Horde	2	-1117.39	24.40	12.54	2009	16.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:41	17266	Chimerat	EnemyBase-Chimera-Horde	2	-1107.92	24.40	12.17	8352	14.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:42	17263	Chimerat	EnemyBase-Chimera-Horde	2	-1108.24	12.15	17.19	8352	12.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:43	17174	Chimerat	EnemyBase-Chimera-Horde	1	-1098.17	12.15	15.41	8352	15	True	True	2026-11-11 20:35:38
+20261111-211713-proxy-export#1	2026-11-11 20:34:43	17244	Underside Exile	Exiled 5-Underside	3	-1078.77	56.53	-0.19			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:47	17250	Exiled Gunner	EnemyBase-RangedExiled	3	-1067.33	56.48	9.14			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:48	17239	Underside Exile	Exiled 5-Underside	3	-1059.51	56.50	0.19			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:49	17243	Underside Exile	Exiled 5-Underside	3	-1059.39	56.48	8.65			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:34:52	17242	Underside Exile	Exiled 5-Underside	3	-1044.72	56.51	4.78			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:35:24	17283	Chimerat	EnemyBase-Chimera-Horde	2	-1099.86	12.23	-0.87	17259	10.4	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:35:40	17286	Chimerat	EnemyBase-Chimera-Horde	1	-1117.62	12.16	-3.47	2009	11.6	False	True	2026-11-11 20:35:56
+20261111-211713-proxy-export#1	2026-11-11 20:35:40	17285	Chimerat	EnemyBase-Chimera-Horde	1	-1105.14	12.17	3.39	17259	3.8	False	True	2026-11-11 20:35:43
+20261111-211713-proxy-export#1	2026-11-11 20:35:40	17287	Chimerat	EnemyBase-Chimera-Horde	1	-1118.35	12.22	5.43	2009	9.1	False	True	2026-11-11 20:35:58
+20261111-211713-proxy-export#1	2026-11-11 20:35:40	17288	Chimerat	EnemyBase-Chimera-Horde	1	-1103.80	12.33	1.89	17259	5.6	False	True	2026-11-11 20:35:49
+20261111-211713-proxy-export#1	2026-11-11 20:35:41	17289	Chimera	EnemyBase-Chimera	2	-1104.18	24.40	6.05	8352	13.1	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:35:44	17292	Chimerat	EnemyBase-Chimera-Horde	2	-1107.18	24.40	1.59	17259	12.7	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:15	17300	Chimera	EnemyBase-Chimera	3	-1112.63	24.68	-0.59	2009	14	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:15	17303	Chimera	EnemyBase-Chimera	3	-1122.17	12.15	3.16	2009	13	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:15	17304	Chimera	EnemyBase-Chimera	3	-1103.54	24.40	7.47	8352	13.6	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:15	17301	Chimera	EnemyBase-Chimera	3	-1102.40	24.40	10.92	8352	15.1	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:15	17302	Chimera	EnemyBase-Chimera	3	-1105.51	25.65	18.19	8352	19.2	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:25	17310	Chimerat	EnemyBase-Chimera-Horde	1	-1117.62	12.16	-3.47	2009	11.6	False	True	2026-11-11 20:36:35
+20261111-211713-proxy-export#1	2026-11-11 20:36:25	17309	Chimerat	EnemyBase-Chimera-Horde	1	-1118.35	12.22	5.43	2009	9.1	False	True	2026-11-11 20:36:37
+20261111-211713-proxy-export#1	2026-11-11 20:36:25	17311	Chimerat	EnemyBase-Chimera-Horde	1	-1105.14	12.17	3.39	17259	3.8	False	True	2026-11-11 20:36:28
+20261111-211713-proxy-export#1	2026-11-11 20:36:25	17312	Chimerat	EnemyBase-Chimera-Horde	1	-1103.80	12.33	1.89	17259	5.6	False	True	2026-11-11 20:36:28
+20261111-211713-proxy-export#1	2026-11-11 20:36:46	17335	Chimerat	EnemyBase-Chimera-Horde	1	-1117.62	12.16	-3.47	2009	11.6	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:46	17337	Chimerat	EnemyBase-Chimera-Horde	1	-1118.35	12.22	5.43	2009	9.1	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:36:46	17336	Chimerat	EnemyBase-Chimera-Horde	1	-1099.63	12.15	14.76	8352	13.5	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:22	17338	Chimerat	EnemyBase-Chimera-Horde	1	-1108.42	12.15	-22.83	17259	27.3	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:26	17240	Underside Exile	Exiled 5-Underside	3	-992.02	43.89	-18.27	1714	28.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:27	17248	Exiled Gunner	EnemyBase-RangedExiled	3	-980.52	43.65	-33.74	1714	35.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:28	17237	Underside Exile	Exiled 5-Underside	3	-984.04	43.66	-15.11	1714	33.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:29	17247	Exiled Gunner	EnemyBase-RangedExiled	3	-979.59	49.18	-15.36	1714	32.4	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:29	17253	Exiled Gunner	EnemyBase-RangedExiled	3	-998.24	50.56	0.87	1714	32.6	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:34	17254	Exiled Gunner	EnemyBase-RangedExiled	3	-973.14	55.54	-26.78	1714	32.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:36	17238	Underside Exile	Exiled 5-Underside	3	-974.61	43.69	-8.02			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:38	17245	Underside Exile	Exiled 5-Underside	3	-968.74	43.65	0.73			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:38	17249	Exiled Gunner	EnemyBase-RangedExiled	3	-988.81	43.67	10.61			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:39	17252	Exiled Gunner	EnemyBase-RangedExiled	3	-1025.59	63.57	-2.34	1714	32.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:37:41	17246	Underside Exile	Exiled 5-Underside	3	-969.33	43.65	14.87			True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:35	17357	Pirate Bandit	EnemyBase-PirateBandit	24	-48.37	-3.45	452.66			False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:36	17418	Pirate Bandit	EnemyBase-PirateBandit	24	-42.58	-3.38	467.11	2634	34.4	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:36	17404	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-26.27	-9.19	544.56	2987	1.4	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:36	17421	Pirate Bandit	EnemyBase-PirateBandit	24	4.27	-1.60	546.58	3049	0.7	False	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:46	17420	Pirate Bandit	EnemyBase-PirateBandit	24	-16.35	-9.19	554.19	2987	12.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:48	17424	Pirate Bandit	EnemyBase-PirateBandit	24	-60.58	-9.19	533.54	2752	17.2	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:48	17416	Pirate Bandit	EnemyBase-PirateBandit	24	15.23	-5.44	560.13	3049	17.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:49	17423	Pirate Bandit	EnemyBase-PirateBandit	24	21.05	-5.44	565.68	3049	25.5	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:50	17422	Pirate Bandit	EnemyBase-PirateBandit	24	-63.56	-13.23	539.33	1899	14.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:50	17425	Pirate Bandit	EnemyBase-PirateBandit	24	5.92	-9.17	577.19	2949	29.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:50	17417	Pirate Bandit	EnemyBase-PirateBandit	24	-25.77	-6.00	573.21	3094	19.4	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:51	17419	Pirate Bandit	EnemyBase-PirateBandit	24	-59.02	-9.19	549.63	2752	14.9	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:52	17426	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-44.38	-5.93	571.54	3094	0.8	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:54	17389	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-25.38	-5.52	595.11	2724	0.4	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:55	17383	Shark Pirate	EnemyBase-SharkPirate-Boss	24	-58.77	-5.98	578.55	2619	1.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:56	17367	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-73.14	-13.27	552.74	1899	3.8	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:38:59	17368	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-95.88	-15.10	547.81	1899	22.2	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:39:04	17511	Soul Siphoner	EnemyBase-Banshee-Veteran	25	-70.49	0.19	611.16	2619	36.7	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:39:08	17380	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-93.77	-16.02	486.34	2479	2.3	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:39:10	17359	Pirate Bandit	EnemyBase-PirateBandit	24	-91.72	-14.65	475.23	2479	13.1	True	False	
+20261111-211713-proxy-export#1	2026-11-11 20:39:21	17360	Pirate Bandit	EnemyBase-PirateBandit	24	-164.93	-0.31	459.23			True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:41:52	17599	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-96.49	-15.10	539.85	2227	16.7	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:41:53	17610	Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24	-89.82	-16.02	488.06	2479	2.7	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17755	Trickster	Ranged Sylphid 1	2	-186.91	-12.25	183.32	2318	7.9	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17733	Sylphid	Baby Sylphid 1	2	-219.60	-11.42	119.00	2071	6.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17736	Sylphid	Baby Sylphid 1	3	-204.23	-10.85	115.10	2117	5.5	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17715	Sylphid	Baby Sylphid 1	2	-175.01	-11.63	128.53	1493	3.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17781	Trickster	Ranged Sylphid 1	2	-198.79	-10.21	119.85	2689	0.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17731	Trickster	Ranged Sylphid 1	2	-194.21	-10.21	127.82	1959	5.4	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17784	Sylphid	Baby Sylphid 1	2	-152.29	-11.71	131.53	2873	3.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17786	Sylphid	Baby Sylphid 1	2	-207.94	-11.49	135.18	2913	3	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17800	Sylphid	Baby Sylphid 1	3	-221.40	-9.51	208.11	3066	9.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17799	Sylphid	Baby Sylphid 1	3	-217.65	-9.35	218.30	3066	6.9	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17817	Fallen Foe	EnemyBase-FallenFoe	9	-162.24	-10.07	200.78	7861	10.4	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17810	Fallen Foe	EnemyBase-FallenFoe	9	-173.95	-9.89	215.06	7861	9.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17818	Fallen Foe	EnemyBase-FallenFoe	9	-170.98	-10.17	221.08	2672	9.7	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17816	Fallen Foe	EnemyBase-FallenFoe	9	-166.60	-9.69	211.68	7861	1.9	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17812	Fallen Foe	EnemyBase-FallenFoe	9	-162.30	-9.53	220.50	2672	5.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17815	Fallen Foe	EnemyBase-FallenFoe	9	-162.29	-9.53	215.49	2672	1.5	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17813	Fallen Foe	EnemyBase-FallenFoe	9	-161.59	-9.77	206.36	7861	5.7	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17811	Fallen Foe	EnemyBase-FallenFoe	9	-155.44	-9.28	208.18	7861	10.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17814	Fallen Foe	EnemyBase-FallenFoe	9	-163.76	-9.74	221.34	2672	6.5	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17740	Sylphid	Baby Sylphid 1	2	-137.57	-11.16	152.51	2219	6	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:05	17809	Fallen Foe	EnemyBase-FallenFoe	9	-159.19	-9.06	216.54	2672	4.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:06	17821	Sylphid	Baby Sylphid 1	2	-121.93	-2.34	145.39	1835	7.4	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:15	17729	Trickster	Ranged Sylphid 1	2	-123.37	-0.69	140.19	1835	1.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:16	17801	Trickster	Ranged Sylphid 1	2	-109.39	0.58	167.11	3079	2.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:17	17820	Sylphid	Baby Sylphid 1	2	-112.26	0.14	151.08	1376	4.7	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:19	17807	Sylphid	Baby Sylphid 1	3	-173.12	-8.76	245.70	2840	20	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:21	17798	Berserk Sylphid	Baby Sylphid 2	2	-109.50	6.15	146.31	3064	0.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:25	17730	Sylphid	Baby Sylphid 1	2	-178.91	-12.10	100.98	1867	6.7	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:25	17737	Sylphid	Baby Sylphid 1	2	-189.11	-11.53	104.51	2145	1.1	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:26	17808	Trickster	Ranged Sylphid 1	2	-164.07	-11.08	89.56	3432	6.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:29	17787	Sylphid	Baby Sylphid 1	2	-224.08	-12.36	90.98	2923	6.7	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:29	17790	Trickster	Ranged Sylphid 1	2	-170.94	-23.93	59.52	2940	14.1	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:29	17789	Trickster	Ranged Sylphid 1	2	-180.55	-12.28	61.73	2940	8.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:32	17788	Sylphid	Baby Sylphid 1	2	-228.42	-12.53	82.63	2923	4.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:32	17829	Sylphid	Baby Sylphid 1	2	-189.67	-12.55	49.78	1413	7.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:33	17831	Trickster	Ranged Sylphid 1	2	-171.46	-8.34	39.14	2943	10.1	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:38	17838	Sylphid	Baby Sylphid 1	3	-158.24	-8.47	18.81	2943	19	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:42	17833	Sylphid	Baby Sylphid 1	2	-200.83	-7.93	19.11	1154	0.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:46	17832	Berserk Sylphid	Baby Sylphid 2	2	-221.08	-6.29	17.00	3385	4.7	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:51	17830	Exiled Brute	Brute	2	-92.34	-10.34	48.35	1580	4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:56	17841	Sylphid	Baby Sylphid 1	4	-73.48	-6.12	5.14	2863	11.9	True	True	2026-11-11 20:44:22
+20261111-214038-proxy-export#1	2026-11-11 20:43:57	17840	Enforcer	Exiled 5	5	-150.56	-11.92	-42.33	2475	1.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:43:57	17842	Sylphid	Baby Sylphid 1	4	-64.38	-6.69	22.95	2863	11.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:04	17857	Sylphid	Baby Sylphid 1	4	-47.16	-6.32	1.76	3150	11.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:09	17858	Sylphid	Baby Sylphid 1	4	-31.99	-4.96	5.14	3150	10.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:36	17873	Enforcer	Exiled 5	5	-55.39	-8.57	-67.37	3078	8.2	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:36	17882	Sylphid	Baby Sylphid 1	5	-5.75	-3.35	-8.13	2912	10.2	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:37	17883	Sylphid	Baby Sylphid 1	5	3.85	-3.90	-19.33	2912	5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:39	17874	Enforcer	Exiled 5	5	-45.41	-8.02	-73.52	3078	7.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:41	17910	Berserk Sylphid	Baby Sylphid 2	4	10.62	-6.56	-64.93	3084	0.9	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:41	17898	Sylphid	Baby Sylphid 1	4	22.34	-1.77	-41.09	3141	3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:44	17908	Sylphid	Baby Sylphid 1	4	43.75	1.19	-22.51	2947	3.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:44:52	17918	Sylphid	Baby Sylphid 1	4	43.63	-0.65	-72.58	2866	3.2	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:08	17906	Sylphid	Baby Sylphid 1	4	9.58	-10.30	-94.02	2931	4.2	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:10	17907	Sylphid	Baby Sylphid 1	4	11.54	-10.89	-99.66	2931	4.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:38	18074	Enforcer	Exiled 5	6	81.05	-1.09	117.69	1141	9.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:39	18077	Enforcer	Exiled 5	6	132.42	-14.26	77.83	2864	1.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:39	18073	Exiled Sharpshooter	EnemyBase-RangedExiled-Veteran	6	71.17	-1.16	121.76	1141	10.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:40	18072	Anarchist	Exiled 6	6	68.72	-1.78	128.25	1627	10.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:43	18108	Enforcer	Exiled 5	6	68.39	-2.25	140.01	1627	14.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:45	18079	Exiled Gunner	EnemyBase-RangedExiled	6	148.40	-14.27	89.10	2557	1.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:45	18120	Enforcer	Exiled 5	6	104.51	-0.77	109.71	18069	1.6	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:46	18080	Enforcer	Exiled 5	6	150.86	-14.27	83.34	2910	2.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:46	18122	Enforcer	Exiled 5	6	80.38	-1.42	153.65	18037	2.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:54	18134	Exiled Sharpshooter	EnemyBase-RangedExiled-Veteran	6	96.62	-0.91	105.51	18068	1.8	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:54	18136	Enforcer	Exiled 5	6	78.33	-1.31	154.09	18037	2.2	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:56	18116	Enforcer	Exiled 5	5	45.43	-7.88	167.79	18143	4.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:45:57	18125	Enforcer	Exiled 5	5	122.29	-5.83	180.46	3417	1.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:00	18126	Enforcer	Exiled 5	5	137.89	-6.92	178.51	1743	0.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:02	18150	Exiled Gunner	EnemyBase-RangedExiled	6	42.94	-7.88	164.96	18144	2	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:02	18149	Enforcer	Exiled 5	6	46.96	-7.71	172.40	18143	2.3	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:03	18151	Enforcer	Exiled 5	6	78.69	-1.40	151.69	18037	2.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:11	18152	Enforcer	Exiled 5	6	80.52	-1.52	151.18	18037	2.7	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:11	18153	Exiled Gunner	EnemyBase-RangedExiled	6	89.65	-1.40	153.46	18036	2.5	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:12	18154	Enforcer	Exiled 5	6	107.73	0.12	111.83	18069	2.4	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:19	18157	Exiled Sharpshooter	EnemyBase-RangedExiled-Veteran	6	93.57	-0.93	104.07	18068	2.2	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:24	18162	Enforcer	Exiled 5	6	103.52	-0.81	111.22	18069	2.1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:24	18124	Ezrel the Betrayed	Exiled 6	6	164.20	-14.22	146.24	2934	1.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:26	18142	Enforcer	Exiled 5	5	171.80	-14.25	176.22	1691	2.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:27	18164	Enforcer	Exiled 5	6	79.57	-1.47	151.38	18037	2.3	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:27	18163	Enforcer	Exiled 5	5	176.14	-14.26	179.65	1845	1.5	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:28	18121	Enforcer	Exiled 5	5	173.13	-14.20	131.63	2934	15.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:33	18141	Enforcer	Exiled 5	5	187.26	-14.21	157.85	1445	2.8	True	True	2026-11-11 20:46:55
+20261111-214038-proxy-export#1	2026-11-11 20:46:41	18117	Enforcer	Exiled 5	6	172.85	-14.27	111.19	2868	3.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:46:43	18118	Exiled Gunner	EnemyBase-RangedExiled	6	171.56	-14.29	102.83	3230	1.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:07	18179	Enforcer	Exiled 5	6	169.11	-14.26	66.77	2953	2.4	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:10	18178	Enforcer	Exiled 5	6	159.87	-14.23	62.04	2885	3.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:11	18186	Enforcer	Exiled 5	6	160.72	-14.32	55.96	2952	1.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:13	18185	Enforcer	Exiled 5	6	181.17	-14.33	46.26	2880	1.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:14	18205	Enforcer	Exiled 5	6	174.50	-14.29	40.90	2903	1.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:17	18206	Enforcer	Exiled 5	6	199.31	-14.22	44.24	2946	1.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:18	18204	Enforcer	Exiled 5	6	205.92	-14.31	44.70	2897	1.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:19	18169	Enforcer	Exiled 5	6	204.18	-14.35	39.31	2883	1.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:19	18251	Exiled Gunner	EnemyBase-RangedExiled	6	171.66	-14.26	64.12	2288	1.6	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:23	18225	Naga	NagaMelee-NormalElite	6	190.62	-12.19	13.54	3069	1.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:23	18260	Exiled Gunner	EnemyBase-RangedExiled	6	151.22	-14.19	61.21	2714	1	False	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:24	18227	Naga	NagaMelee-NormalElite	6	130.42	-12.22	6.61	1706	1.3	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:24	18249	Naga	NagaMelee-NormalElite	6	157.32	-12.27	1.71	3011	1.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:30	18258	Naga	NagaMelee-NormalElite	6	169.06	-12.19	-15.93	2287	1.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:30	18250	Naga	NagaMelee-NormalElite	6	134.90	-12.27	-9.27	3123	1.7	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:42	18259	Naga	NagaMelee-NormalElite	6	183.76	-12.24	-22.62	1490	0.9	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:45	18263	Naga	NagaMelee-NormalElite	6	185.07	-12.19	-38.83	1572	1	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:50	18264	Naga	NagaMelee-NormalElite	6	166.40	-12.27	-47.80	2150	1.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:51	18262	Naga	NagaMelee-NormalElite	6	148.18	-12.25	-40.48	1099	1.1	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:52	18257	Naga	NagaMelee-NormalElite	6	129.51	-12.27	-15.69	2258	0.8	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:47:56	18261	Naga	NagaMelee-NormalElite	6	132.24	-12.27	-37.13	3077	1.6	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:48:01	18267	Ixxil the Devourer	NagaMelee-Boss	6	184.35	-12.19	-61.54	1544	0.5	True	False	
+20261111-214038-proxy-export#1	2026-11-11 20:48:23	18294	Naga	NagaMelee-NormalElite	6	186.10	-12.19	-11.56	2528	1.8	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:20	31637	Naga	NagaMelee-NormalElite	6	133.40	-12.27	-39.39	3077	1.4	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:21	31643	Naga	NagaMelee-NormalElite	6	147.96	-12.23	-39.68	1099	1.2	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:21	31665	Naga	NagaMelee-NormalElite	6	184.00	-12.19	-39.11	1572	0.9	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:21	31662	Naga	NagaMelee-NormalElite	6	182.13	-12.24	-23.04	1490	1.5	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:22	31694	Naga	NagaMelee-NormalElite	6	168.18	-12.27	-48.27	2150	1.6	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:51:23	31727	Naga	NagaMelee-NormalElite	6	185.36	-12.19	-11.27	2528	1	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:52:30	31894	Naga	NagaMelee-NormalElite	6	166.12	-12.19	-15.06	2287	1.8	False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:52:44	31936	Enforcer	Exiled 5	5	-170.54	-13.93	-150.54			False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:52:44	31950	Enforcer	Exiled 5	6	-204.76	-7.55	-237.39	2800	23.6	False	True	2026-11-12 20:53:31
+20261112-214808-proxy-export#1	2026-11-12 20:52:45	31970	Enforcer	Exiled 5	6	-192.31	-4.55	-266.37			False	False	
+20261112-214808-proxy-export#1	2026-11-12 20:53:06	31952	Enforcer	Exiled 5	6	-209.08	-4.10	-264.21	2327	14.8	True	True	2026-11-12 20:53:57
+20261112-214808-proxy-export#1	2026-11-12 20:53:48	31923	Enforcer	Exiled 5	5	-169.01	-13.94	-151.79			True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:53:55	31922	Enforcer	Exiled 5	5	-170.81	-13.92	-151.57			True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:54:43	32072	Enforcer	Exiled 5	6	-222.87	-2.55	-260.24	2327	0.5	False	True	2026-11-12 20:55:41
+20261112-214808-proxy-export#1	2026-11-12 20:55:05	32070	Enforcer	Exiled 5	5	-170.36	-13.91	-149.94			True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:55:28	32097	Enforcer	Exiled 5	6	-211.96	-3.60	-270.48	2427	12	True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:56:01	31972	Exiled Gunner	EnemyBase-RangedExiled	7	-150.78	-12.26	-276.84	1726	36.3	True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:56:16	31964	Enforcer	Exiled 5	7	-162.46	-9.85	-287.35	2875	1	True	False	
+20261112-214808-proxy-export#1	2026-11-12 20:56:57	32279	Enforcer	Exiled 5	6	-224.00	-2.45	-261.43	2327	1.2	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:25:17	72017	Enforcer	Exiled 5	5	-180.55	-13.22	-160.16			False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:25:17	72031	Enforcer	Exiled 5	6	-207.38	-4.27	-263.14	2924	14.7	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:03	72085	Enforcer	Exiled 5	7	-161.29	-10.37	-286.72	2875	0.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:12	72087	Enforcer	Exiled 5	7	-114.74	-10.85	-319.13	2899	2.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:13	71969	Enforcer	Exiled 5	7	-108.33	-11.24	-320.43	3208	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:15	71968	Exiled Gunner	EnemyBase-RangedExiled	7	-90.38	-11.46	-315.46	3208	19.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:15	72014	Enforcer	Exiled 5	7	-90.63	-10.36	-301.43	2723	20.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:16	72089	Enforcer	Exiled 5	7	-84.17	-9.27	-293.75	2723	18.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:17	71990	Enforcer	Exiled 5	7	-92.25	-11.90	-340.31	3308	21.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:21	72086	Enforcer	Exiled 5	7	-69.58	-10.27	-323.40	3208	39.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:27	71988	Enforcer	Exiled 5	7	-79.74	-5.30	-263.48	2785	6.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:28	72072	Exiled Gunner	EnemyBase-RangedExiled	7	-51.92	-10.42	-331.41	3297	22.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:33	72154	Exiled Gunner	EnemyBase-RangedExiled	8	-31.63	-5.61	-331.37	3297	1.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:35	72247	Enforcer	Exiled 5	9	-40.03	-11.23	-373.01	1943	20.8	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:35	72157	Exiled Gunner	EnemyBase-RangedExiled	8	-27.96	-9.34	-362.71	1943	21.6	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:36	72159	Enforcer	Exiled 5	7	-18.49	8.23	-326.49	2040	13.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:37	72172	Exiled Gunner	EnemyBase-RangedExiled	8	-24.17	-10.58	-377.12	1943	6.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:41	72209	Enforcer	Exiled 5	9	-17.57	-9.02	-405.78	1409	1.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:41	72227	Enforcer	Exiled 5	9	-12.93	-9.36	-405.13	2984	1.6	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:43	72236	Enforcer	Exiled 5	9	-14.81	-11.35	-418.07	1160	4.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:26:49	72270	Exiled Gunner	EnemyBase-RangedExiled	8	8.46	-8.86	-413.93	1052	1.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:00	72264	Enforcer	Exiled 5	9	16.53	2.05	-421.59	2583	9.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:05	72266	Enforcer	Exiled 5	9	33.68	1.05	-378.84	2655	0.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:09	72263	Exiled Gunner	EnemyBase-RangedExiled	8	28.26	53.80	-351.15	2530	0.7	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:14	72169	Enforcer	Exiled 5	7	3.35	-1.10	-308.61	1478	1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:17	72269	Enforcer	Exiled 5	9	55.02	1.13	-390.80	3372	9.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:17	72314	Enforcer	Exiled 5	9	58.88	2.69	-344.28	2648	1.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:18	72316	Enforcer	Exiled 5	9	42.77	0.53	-424.65	2774	1.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:18	72322	Enforcer	Exiled 5	9	51.79	0.97	-423.13	2124	0.2	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:19	72325	Exiled Gunner	EnemyBase-RangedExiled	8	63.60	1.33	-415.40	2599	1.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:25	72333	Exiled Gunner	EnemyBase-RangedExiled	8	53.69	1.10	-460.35	1763	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:26	72335	Exiled Gunner	EnemyBase-RangedExiled	9	3.10	0.68	-493.43	2341	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:28	72330	Enforcer	Exiled 5	9	-23.58	0.41	-506.85	3337	1.6	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:29	72339	Enforcer	Exiled 5	9	14.05	2.04	-514.47	1760	0.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:29	72338	Enforcer	Exiled 5	9	-1.89	2.18	-519.05	2980	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:30	72334	Enforcer	Exiled 5	9	-39.12	-0.78	-516.48	2272	1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:30	72332	Exiled Gunner	EnemyBase-RangedExiled	9	-32.88	0.12	-517.12	1212	0.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:30	72337	Enforcer	Exiled 5	9	-14.59	2.22	-522.04	2598	1.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:27:56	72174	Enforcer	Exiled 5	8	-125.03	1.73	-446.80	2563	1.8	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:33	72653	Rivu Ranger	Amarite Hybrid	12	-345.49	-3.05	-892.32	2078	0.4	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:33	72654	Rivu Ranger	Amarite Hybrid	12	-356.47	-2.94	-866.05	2080	1.3	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:34	72656	Essence Wolf	EnemyBase-EssenceWolf	12	-352.85	-2.95	-866.00	2080	3.3	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:36	72659	Rivu Ranger	Amarite Hybrid	12	-355.92	-10.94	-825.64	3117	1.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:37	72704	Essence Wolf	EnemyBase-EssenceWolf	11	-342.97	-10.94	-813.97	2433	9.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:39	72746	Essence Wolf	EnemyBase-EssenceWolf	11	-327.62	-5.53	-783.40	2613	6.1	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:39	72714	Ent	EnemyBase-Ent	11	-373.59	-8.47	-762.59	3205	2.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:40	72747	Ent	EnemyBase-Ent	11	-392.41	-10.89	-739.36	2324	1.9	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:40	72712	Rivu Ranger	Amarite Hybrid	12	-322.08	-6.40	-783.12	2613	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:40	72749	Ent	EnemyBase-Ent	11	-362.00	1.41	-731.31	2512	3.2	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:40	72755	Rivu Ranger	Amarite Hybrid	11	-338.50	-1.85	-739.00	3209	1.1	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:41	72748	Ent	EnemyBase-Ent	11	-348.40	-11.18	-723.83	2510	1.1	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:41	72750	Ent	EnemyBase-Ent	11	-381.05	3.40	-709.26	2762	3.8	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:42	72754	Ent	EnemyBase-Ent	11	-370.83	-11.53	-709.28	3172	1.5	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:42	72759	Essence Wolf	EnemyBase-EssenceWolf	11	-313.76	-5.46	-706.30	2244	1.2	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:42	72768	Rivu Ranger	Amarite Hybrid	11	-312.50	-5.44	-699.83	1184	1.3	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:42	72753	Rivu Ranger	Amarite Hybrid	11	-289.15	-3.85	-759.75	2950	4.2	True	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:43	72760	Nightshade	Amarite Ranged	11	-289.83	-5.77	-717.00	2480	1.6	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:34:44	72767	Essence Wolf	EnemyBase-EssenceWolf	11	-268.58	-5.85	-732.79	3089	5.4	False	False	
+20261113-082258-proxy-export#1	2026-11-13 07:35:34	72784	Rivu Ranger	Amarite Hybrid	10	-211.85	-10.49	-631.48	3132	2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:08:36	4203	Rivu Ranger	Amarite Hybrid	10	-214.09	-10.13	-633.20	3132	1.1	False	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:08	4123	Rivu Ranger	Amarite Hybrid	10	-247.27	-5.74	-597.93	2474	1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:08	4152	Rivu Ranger	Amarite Hybrid	10	-268.55	-4.82	-599.91	2549	0.3	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:09	4154	Rivu Ranger	Amarite Hybrid	10	-189.13	-11.27	-631.78	2720	3.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:11	4121	Rivu Ranger	Amarite Hybrid	10	-239.26	-5.33	-566.76	2447	1.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:11	4305	Rivu Ranger	Amarite Hybrid	10	-240.95	-5.24	-566.64	2447	2.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:12	4307	Rivu Ranger	Amarite Hybrid	10	-244.44	-4.94	-562.38	2447	6.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:12	4306	Rivu Ranger	Amarite Hybrid	10	-226.02	-5.52	-563.49	1709	10	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:12	4304	Rivu Ranger	Amarite Hybrid	10	-216.56	-5.44	-564.94	1709	15.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:13	4206	Rivu Ranger	Amarite Hybrid	10	-240.37	-4.85	-552.53	3224	1.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:14	4120	Rivu Ranger	Amarite Hybrid	10	-200.52	-8.14	-554.70	2329	1.2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:15	4303	Rivu Ranger	Amarite Hybrid	10	-234.42	-4.86	-541.29	3224	12.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:21	4360	Exiled Leader	Exiled 6	8	-208.79	4.06	-485.46	2432	19.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:31	4364	Enforcer	Exiled 5	8	-233.80	3.82	-465.32	3196	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:35	4365	Exiled Gunner	EnemyBase-RangedExiled	7	-167.13	4.04	-461.35	2711	0.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:37	4377	Exiled Gunner	EnemyBase-RangedExiled	8	-190.34	4.11	-445.27	2813	1.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:42	4374	Enforcer	Exiled 5	8	-263.96	9.06	-448.40	2103	1.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:42	4375	Enforcer	Exiled 5	8	-236.62	4.13	-421.93	2208	1.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:42	4384	Exiled Gunner	EnemyBase-RangedExiled	8	-221.00	4.14	-417.96	1651	1.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:44	4372	Exiled Sharpshooter	EnemyBase-RangedExiled-Veteran	8	-271.38	9.53	-436.59	1758	1.2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:44	4408	Exiled Gunner	EnemyBase-RangedExiled	7	-210.74	3.23	-395.00	2547	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:48	4402	Enforcer	Exiled 5	8	-140.92	2.23	-428.14	1549	1.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:49	4435	Enforcer	Exiled 5	7	-225.75	-0.13	-347.82	2904	6.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:52	4436	Enforcer	Exiled 5	7	-222.53	-2.07	-329.11	2955	0.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:52	4429	Exiled Gunner	EnemyBase-RangedExiled	7	-220.92	-2.08	-329.27	2955	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:56	4438	Exiled Gunner	EnemyBase-RangedExiled	7	-171.76	-5.87	-301.76	2561	2.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:57	4449	Enforcer	Exiled 5	7	-119.25	-10.76	-317.30	2899	2.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:13:58	4452	Enforcer	Exiled 5	7	-110.35	-11.05	-318.68	3208	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:14:05	4453	Enforcer	Exiled 5	7	-114.07	-11.64	-290.50	3340	0.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:14:47	4579	Rivu Ranger	Amarite Hybrid	15	-32.05	-10.66	-903.14	2836	3.3	False	True	2026-11-13 10:15:28
+20261113-110534-proxy-export#1	2026-11-13 10:15:01	4561	Essence Wolf	EnemyBase-EssenceWolf	14	-3.87	-4.69	-903.89	2305	7.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:03	4580	Rivu Ranger	Amarite Hybrid	14	8.02	-3.77	-906.70	3073	4.3	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:05	4581	Rivu Ranger	Amarite Hybrid	14	15.37	-2.65	-910.68	3073	4.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:24	4578	Rivu Shadowdancer	Amarite Hybrid-Veteran	15	-28.43	12.16	-836.02	2799	2.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:39	4558	Rivu Ranger	Amarite Hybrid	14	13.82	-10.97	-961.28	2221	1.2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:39	4523	Essence Wolf	EnemyBase-EssenceWolf	14	28.32	-10.83	-962.51	1377	2.2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:15:39	4544	Rivu Ranger	Amarite Hybrid	14	34.35	-10.77	-959.15	1890	0.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:06	4592	Rivu Ranger	Amarite Hybrid	14	14.81	-6.20	-1016.66	1206	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:12	4598	Nightshade	Amarite Ranged	14	40.52	-10.94	-1010.23	3425	0.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:12	4615	Rivu Ranger	Amarite Hybrid	14	49.24	-10.94	-1002.94	2676	2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:12	4596	Rivu Ranger	Amarite Hybrid	14	19.57	-5.81	-1026.14	2699	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:13	4616	Rivu Shadowdancer	Amarite Hybrid-Veteran	14	44.55	-10.94	-1011.55	2796	3.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:22	4637	Rivu Ranger	Amarite Hybrid	14	66.23	-10.61	-1049.75	1690	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:22	4636	Rivu Ranger	Amarite Hybrid	14	73.49	-10.87	-1045.72	3352	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:23	4620	Rivu Ranger	Amarite Hybrid	14	84.94	-1.58	-958.96	1826	1.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:26	4663	Rivu Ranger	Amarite Hybrid	14	122.37	-10.94	-1037.78	1878	0.9	True	True	2026-11-13 10:17:12
+20261113-110534-proxy-export#1	2026-11-13 10:16:29	4668	Essence Wolf	EnemyBase-EssenceWolf	14	149.87	-10.85	-1045.66	2971	1.2	True	True	2026-11-13 10:16:56
+20261113-110534-proxy-export#1	2026-11-13 10:16:30	4665	Rivu Ranger	Amarite Hybrid	14	152.37	-7.02	-1060.84	2069	0.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:30	4667	Nightshade	Amarite Ranged	14	155.49	-9.85	-1034.00	2558	0.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:31	4669	Rivu Ranger	Amarite Hybrid	14	152.14	-1.86	-1071.10	1411	1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:35	4670	Rivu Shadowdancer	Amarite Hybrid-Veteran	14	155.81	-1.94	-1093.55	2060	1.1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:46	4671	Rivu Ranger	Amarite Hybrid	14	196.38	-3.26	-1001.97	2121	0.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:47	4679	Rivu Ranger	Amarite Hybrid	14	217.87	-3.50	-1037.95	1125	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:47	4675	Essence Wolf	EnemyBase-EssenceWolf	14	217.78	-3.90	-1033.93	2450	1.1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:48	4676	Nightshade	Amarite Ranged	14	223.13	-3.21	-1037.80	2973	0.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:16:48	4674	Rivu Ranger	Amarite Hybrid	14	217.37	-3.25	-1015.36	2211	1.1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:29	4712	Essence Wolf	EnemyBase-EssenceWolf	14	245.54	-3.13	-1020.94	1394	12	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:30	4715	Essence Wolf	EnemyBase-EssenceWolf	14	248.07	-2.61	-1024.79	1394	7.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:30	4678	Rivu Shadowdancer	Amarite Hybrid-Veteran	14	214.97	-2.90	-974.78	3389	2.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:33	4714	Essence Wolf	EnemyBase-EssenceWolf	14	254.38	-0.83	-1035.96	1394	6.1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:34	4713	Essence Wolf	EnemyBase-EssenceWolf	14	256.42	-0.47	-1040.31	1394	10.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:35	4687	Rivu Ranger	Amarite Hybrid	14	252.33	0.01	-1055.91	3148	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:41	4705	Essence Wolf	EnemyBase-EssenceWolf	14	281.21	0.45	-977.64	2802	0.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:43	4677	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	204.91	-2.30	-936.83	3163	14.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:17:44	4711	Rivu Ranger	Amarite Hybrid	16	291.09	0.45	-971.63	3339	0.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:03	4734	Rivu Ranger	Amarite Hybrid	16	308.72	0.69	-916.66	1417	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:06	4739	Nightshade	Amarite Ranged	16	343.78	2.22	-939.81	1902	1.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:10	4763	Rivu Ranger	Amarite Hybrid	16	302.94	5.15	-880.99	1467	1.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:10	4795	Rivu Ranger	Amarite Hybrid	16	346.21	2.43	-919.82	2729	1.3	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:11	4764	Rivu Ranger	Amarite Hybrid	16	313.74	5.16	-881.84	1650	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:11	4772	Essence Wolf	EnemyBase-EssenceWolf	16	319.65	5.17	-882.09	2381	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:14	4796	Rivu Ranger	Amarite Hybrid	16	283.53	5.20	-858.86	3082	1.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:14	4799	Rivu Ranger	Amarite Hybrid	16	350.33	7.09	-888.12	2587	1.3	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:14	4798	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	310.60	12.38	-860.90	2449	1.2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:16	4816	Rivu Ranger	Amarite Hybrid	16	339.40	6.21	-868.92	2363	0.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:17	4794	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	269.91	7.36	-854.11	2659	1.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:18	4818	Rivu Ranger	Amarite Hybrid	16	353.62	7.29	-878.68	1792	1.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:19	4820	Essence Wolf	EnemyBase-EssenceWolf	16	323.95	7.18	-844.87	2332	3.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:22	4821	Essence Wolf	EnemyBase-EssenceWolf	16	298.63	7.56	-822.60	3295	1.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:22	4822	Rivu Ranger	Amarite Hybrid	16	300.29	7.56	-823.23	2179	1.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:23	4826	Nightshade	Amarite Ranged	16	298.48	7.56	-815.61	2831	1.1	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:23	4825	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	315.19	12.16	-822.35	2793	3.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:25	4828	Essence Wolf	EnemyBase-EssenceWolf	16	276.32	4.67	-802.24	2384	0.6	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:25	4829	Rivu Ranger	Amarite Hybrid	16	292.26	10.31	-796.09	3215	1.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:26	4831	Rivu Ranger	Amarite Hybrid	16	306.17	7.23	-788.43	2767	2	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:27	4830	Rivu Ranger	Amarite Hybrid	16	265.90	3.50	-794.10	1875	0.3	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:27	4832	Rivu Ranger	Amarite Hybrid	16	291.53	5.98	-782.09	2966	1.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:29	4855	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	310.76	9.48	-771.30	2535	0.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:30	4856	Rivu Ranger	Amarite Hybrid	16	274.73	5.04	-762.25	1986	1.4	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:35	4834	Rivu Shadowdancer	Amarite Hybrid-Veteran	16	241.68	2.36	-797.61	1875	24.5	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:18:38	4887	Essence Wolf	EnemyBase-EssenceWolf	16	286.01	8.78	-718.58	2056	2.8	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:21:26	4984	Essence Wolf	EnemyBase-EssenceWolf	14	-12.82	-10.83	-932.48	2490	28.7	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:21:26	5014	Rivu Ranger	Amarite Hybrid	15	-28.91	-10.50	-899.86	2836	5.9	True	False	
+20261113-110534-proxy-export#1	2026-11-13 10:21:26	5015	Rivu Ranger	Amarite Hybrid	14	8.02	-3.77	-906.70	3073	4.3	True	False	
+20261113-183006-proxy-export#1	2026-11-13 17:32:27	17586	Essence Wolf	EnemyBase-EssenceWolf	14	-12.82	-10.83	-932.48	2490	28.7	False	False	
+20261113-183006-proxy-export#1	2026-11-13 17:32:28	17656	Rivu Ranger	Amarite Hybrid	15	-28.91	-10.50	-899.86	2836	5.9	False	False	
+20261113-183006-proxy-export#1	2026-11-13 17:33:10	17573	Rivu Ranger	Amarite Hybrid	14	13.82	-10.97	-961.28	2221	1.2	True	False	
+20261113-183006-proxy-export#1	2026-11-13 17:33:13	17480	Rivu Ranger	Amarite Hybrid	14	15.37	-2.65	-910.68	3073	4.5	True	False	
+20261113-183006-proxy-export#1	2026-11-13 17:33:26	17521	Essence Wolf	EnemyBase-EssenceWolf	14	28.32	-10.83	-962.51	1377	2.2	True	False	
+20261113-183006-proxy-export#1	2026-11-13 17:35:04	17479	Rivu Ranger	Amarite Hybrid	14	8.02	-3.77	-906.70	3073	4.3	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:14:05	26628	Rivu Ranger	Amarite Hybrid	14	32.63	-10.80	-958.86	1890	1.9	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:14:06	26632	Rivu Ranger	Amarite Hybrid	14	13.72	-10.98	-961.39	2221	1.2	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:14:06	26645	Essence Wolf	EnemyBase-EssenceWolf	14	6.51	-3.97	-905.58	2305	5.4	False	True	2026-11-14 19:15:59
+20261114-201156-proxy-export#1	2026-11-14 19:14:07	26735	Rivu Ranger	Amarite Hybrid	14	8.90	-3.60	-905.43	3073	4	False	True	2026-11-14 19:18:06
+20261114-201156-proxy-export#1	2026-11-14 19:14:07	26736	Rivu Ranger	Amarite Hybrid	14	13.71	-2.69	-906.59	3073	2.3	False	True	2026-11-14 19:18:18
+20261114-201156-proxy-export#1	2026-11-14 19:14:08	26777	Essence Wolf	EnemyBase-EssenceWolf	14	29.50	-10.75	-960.57	1377	2.3	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:15:25	26713	Rivu Ranger	Amarite Hybrid	15	-39.35	-10.17	-898.77	2836	5.2	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:17:07	26836	Essence Wolf	EnemyBase-EssenceWolf	14	2.72	-4.19	-917.61	2305	9	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:18:28	26604	Rivu Shadowdancer	Amarite Hybrid-Veteran	14	69.42	4.44	-909.57			True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:19:13	26881	Rivu Ranger	Amarite Hybrid	14	11.50	-3.45	-908.94	3073	1.5	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:19:13	26880	Rivu Ranger	Amarite Hybrid	14	14.77	-2.10	-904.15	3073	4.8	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:19:53	27008	Rivu Ranger	Amarite Hybrid	17	426.12	-6.21	-400.57	2892	1.9	True	True	2026-11-14 19:20:15
+20261114-201156-proxy-export#1	2026-11-14 19:19:54	26900	Rivu Ranger	Amarite Hybrid	17	412.50	-5.96	-408.66	1784	1.7	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:19:54	27009	Nightshade	Amarite Ranged	17	469.29	-6.40	-371.63	2917	0.5	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:02	27018	Nightshade	Amarite Ranged	17	455.67	0.28	-419.45	3193	0.6	True	True	2026-11-14 19:21:42
+20261114-201156-proxy-export#1	2026-11-14 19:20:03	27004	Rivu Ranger	Amarite Hybrid	17	461.46	0.60	-416.84	2871	1.5	True	True	2026-11-14 19:22:20
+20261114-201156-proxy-export#1	2026-11-14 19:20:05	27020	Rivu Ranger	Amarite Hybrid	17	444.73	-0.20	-440.50	3448	2	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:09	27006	Rivu Ranger	Amarite Hybrid	17	402.73	-4.35	-456.20	2887	0.9	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:09	26981	Rivu Ranger	Amarite Hybrid	17	413.32	-4.97	-458.27	2567	0.4	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:09	27007	Rivu Ranger	Amarite Hybrid	17	486.17	-5.06	-381.49	2891	1	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:17	27139	Rivu Ranger	Amarite Hybrid	17	437.88	-6.14	-370.20	1988	3	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:21	27140	Rivu Ranger	Amarite Hybrid	17	437.67	-5.44	-361.27	1988	8.8	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:25	27141	Rivu Ranger	Amarite Hybrid	17	442.31	-6.63	-371.36	1988	7.6	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:29	27143	Rivu Ranger	Amarite Hybrid	17	441.54	-6.77	-374.09	1988	8	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:20:29	27142	Rivu Ranger	Amarite Hybrid	17	430.02	-5.81	-371.32	1988	5.3	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:21:05	27089	Essence Wolf	EnemyBase-EssenceWolf	17	439.63	-5.16	-472.45	2233	3.9	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:21:08	27088	Nightshade	Amarite Ranged	17	449.17	-5.10	-480.93	2076	1.9	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:21:08	27012	Rivu Ranger	Amarite Hybrid	17	502.85	-3.74	-380.92	3038	0.1	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:21:08	27077	Rivu Shadowdancer	Amarite Hybrid-Veteran	18	509.20	14.98	-419.68	2199	8	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:21:10	27075	Rivu Ranger	Amarite Hybrid	18	513.74	20.56	-410.21	1793	1.1	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:22:23	27090	Essence Wolf	EnemyBase-EssenceWolf	18	514.30	14.98	-448.77	2340	0	True	False	
+20261114-201156-proxy-export#1	2026-11-14 19:22:52	27247	Nightshade	Amarite Ranged	17	457.45	1.12	-420.88	3193	2	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:23:30	27260	Rivu Ranger	Amarite Hybrid	17	463.20	1.06	-417.23	2871	0.9	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:24:09	27263	Ent	EnemyBase-Ent	17	427.50	-5.75	-468.49	1994	12.6	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:24:28	27333	Devout	EnemyBase-Cultist	20	572.43	31.31	126.79	3093	1.4	False	False	
+20261114-201156-proxy-export#1	2026-11-14 19:24:28	27332	Devout	EnemyBase-Cultist	20	575.10	37.48	148.87	3019	1.9	False	False	

@@ -2,6 +2,8 @@ using System.Net;
 using Zenith.Protocol.Net;
 using ZenithServer;
 using ZenithServer.Accounts;
+using ZenithServer.Database;
+using ZenithServer.World;
 using ZenithServer.Http;
 using ZenithServer.ZenFabric;
 
@@ -17,15 +19,25 @@ using ZenithServer.ZenFabric;
 // =====================================================================================
 
 var builder = WebApplication.CreateBuilder(args);
+// Local overrides (database password, capture paths) – not committed, see .gitignore.
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
+builder.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.Local.json"), optional: true, reloadOnChange: false);
+builder.Configuration.AddEnvironmentVariables();
+builder.Configuration.AddCommandLine(args);
 var opts = builder.Configuration.GetSection("Zenith").Get<ServerOptions>() ?? new ServerOptions();
 opts.DataDirectory = Path.GetFullPath(opts.DataDirectory);
 Directory.CreateDirectory(opts.DataDirectory);
 
-var ca = LocalCertificateAuthority.LoadOrCreate(Path.Combine(opts.DataDirectory, "certs"));
+var ca = LocalCertificateAuthority.LoadOrCreate(string.IsNullOrWhiteSpace(opts.CertificateDirectory)
+    ? Path.Combine(opts.DataDirectory, "certs")
+    : Path.GetFullPath(opts.CertificateDirectory));
 
 builder.Services.AddSingleton(opts);
 builder.Services.AddSingleton(ca);
+builder.Services.AddZenithDatabase(opts);
 builder.Services.AddSingleton<AccountStore>();
+builder.Services.AddSingleton<TemplateWorld>();
+builder.Services.AddSingleton<HttpReplay>();
 builder.Services.AddSingleton<IGameLogic, DefaultGameLogic>();
 builder.Services.AddSingleton<ZenFabricRuntime>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<ZenFabricRuntime>());
@@ -41,13 +53,18 @@ builder.WebHost.ConfigureKestrel(k =>
 });
 
 var app = builder.Build();
+var startLog = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("ZenithServer");
+app.Services.EnsureZenithDatabase(startLog);
+app.Services.GetRequiredService<TemplateWorld>().Load();
 app.UseMiddleware<HttpLogging>();
 
 GameApiEndpoints.Map(app);
 PlayFabEndpoints.Map(app);
 
-// Everything unknown: 200 + empty JSON, marked as not implemented in http.jsonl.
-app.MapFallback((HttpContext ctx) => Results.Json(new { }));
+// Everything unknown: recorded response from the template capture if there is one,
+// otherwise 200 + empty JSON (marked as not implemented in http.jsonl).
+var httpReplay = app.Services.GetRequiredService<HttpReplay>();
+app.MapFallback(async (HttpContext ctx) => await httpReplay.TryServe(ctx) ? Results.Empty : Results.Json(new { }));
 
 app.Lifetime.ApplicationStarted.Register(() =>
 {

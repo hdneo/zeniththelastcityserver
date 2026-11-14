@@ -1,0 +1,39 @@
+name	prefab	levels	max_health	seen	kills	spawners	loot_bundles	loot_tables	observed_drops
+Anarchist	Exiled 6	6	2340	1	0	1	bundle_lvl_5_6		
+Automaton Commander	EnemyBase-MausoleumGuard-Veteran	36-41	20000	33	1	6	desert_elite_leveling_lowChance_bundle	Desert1_Veteran_MasterLootTable, Desert3_Veteran_MasterLootTable	Demon Leggings (armor_legs_em_desert_uncommon) x1, Fire Seed (d1_fire_seed) x1
+Berserk Sylphid	Baby Sylphid 2	2-4	1960	7	0	4	plains_leveling_lowChance_bundle, plains_leveling_highChance_bundle	Plains1_Veteran_MasterLootTable	
+Blazing Spirit	EnemyBase-FireElemental	36	5500	42	3	11	desert_leveling_veryLowChance_bundle	Desert1_MasterLootTable	Demon Leggings (armor_legs_em_desert) x1, Fire Seed (d1_fire_seed) x1, Demon Wraps (armor_hands_em_desert) x1
+Chimera	EnemyBase-Chimera	2-3	523	6	0	2	plains_elite_leveling_lowChance_bundle		
+Chimerat	EnemyBase-Chimera-Horde	1-2	160	82	22	5	plains_leveling_veryLowChance_bundle		
+Darian	EnemyBase-Cultist-Boss-Reliquary	41	95000	1	0	1	desert_elite_leveling_highChance_bundle	Desert3_Boss_MasterLootTable	
+Devout	EnemyBase-Cultist	20-41	7500	10	0	4	desert_leveling_veryLowChance_bundle, mountains_leveling_lowChance_bundle	Desert3_MasterLootTable, Mountain1_ZoneDropLootTable	
+Enforcer	Exiled 5	5-9	1760	108	4	69	plains_leveling_lowChance_bundle, plains_leveling_veryLowChance_bundle, plains_leveling_lowchance_enemy_bundle, plains_elite_leveling_lowChance_bundle	Plains1_MasterLootTable, Plains2_MasterLootTable, Plains2_Veteran_MasterLootTable	Exiled's Broken Mask (p2_exiled_mask) x3, Broken Sylphid Horn (p1_sylphid_horn) x1
+Ent	EnemyBase-Ent	11-17	7632	7	0	7	forest_elite_leveling_lowChance_bundle	Forest1_Veteran_MasterLootTable	
+Essence Wolf	EnemyBase-EssenceWolf	11-18	1680	27	2	19	forest_leveling_lowChance_bundle	Vanilla_Normal_GodstoneLootTable, Forest2_MasterLootTable, Forest3_MasterLootTable	Essence Wolf's Fang (f2_wolf_fang) x2
+Exiled Brute	Brute	2	1600	2	0	1	plains_leveling_lowChance_bundle	Plains1_MasterLootTable	
+Exiled Dueler	EnemyBase-MeleeExiled-Skyland	1-3	605	7	2	6	bundle_lvl_5_6	Skyland1_POI1_MasterLootTable	Fertilizer (item_resource_dirt) x1, Ore (item_resource_ore) x1, Essodust (item_craftingMaterial_Skyland1_EssotechDust1) x1, Constructor Nugget (item_currency_Skyland1_SocialPBC) x1, Expedition Suit Gloves (armor_hands_cn_oni_skyland) x1
+Exiled Grenadier	EnemyBase-GrenadierExiled-Skyland	2-6	1260	4	0	4	Skyland1_POI1_MasterLootTable		
+Exiled Gunner	EnemyBase-RangedExiled	3-9	1073	31	0	23	plains_leveling_lowChance_bundle, plains_leveling_veryLowChance_bundle, plains_leveling_lowchance_enemy_bundle	Plains1_MasterLootTable, Plains2_MasterLootTable	
+Exiled Leader	Exiled 6	8	3380	1	0	1	bundle_lvl_5_6	Plains2_Boss_MasterLootTable	
+Exiled Sharpshooter	EnemyBase-RangedExiled-Veteran	6-8	5200	4	0	3	plains_leveling_veryLowChance_bundle, plains_elite_leveling_lowChance_bundle	Plains2_Veteran_MasterLootTable	
+Ezrel the Betrayed	Exiled 6	6	2600	1	0	1	bundle_lvl_5_6	Plains1_Boss_MasterLootTable	
+Fallen Foe	EnemyBase-FallenFoe	9	4350	30	0	2	plains_leveling_veryLowChance_bundle		
+Golden Guardian	EnemyBase-MausoleumGuard	36-41	7000	57	7	11	desert_leveling_veryLowChance_bundle	Desert1_MasterLootTable, Desert3_MasterLootTable	Fire Seed (d1_fire_seed) x1
+Ixxil the Devourer	NagaMelee-Boss	6	12000	1	0	1	plains_leveling_highChance_bundle	Plains1_Boss_MasterLootTable	
+Naga	NagaMelee	35	6848	1	0	0	Plains3_MasterLootTable		
+Naga	NagaMelee-NormalElite	6	4800	19	0	12	plains_leveling_highChance_bundle	Plains1_Veteran_MasterLootTable	
+Naga Warden	NagaMelee-NormalElite	35	25680	2	0	2	plains_leveling_highChance_bundle	Plains3_Veteran_MasterLootTable	
+Nightshade	Amarite Ranged	11-17	1908	10	1	9	forest_leveling_lowChance_bundle, forest_weapon_armor_leveling_bundle	Forest1_MasterLootTable, Forest2_MasterLootTable, Forest3_MasterLootTable	Basil Noodles (ingredient_noodles_basil) x1, Ent Leaf (f3_ent_leaf) x1
+Outcast Ranger	EnemyBase-RangedExiled-Skyland	1-5	352	5	1	5	Skyland1_POI1_MasterLootTable		
+Pirate Bandit	EnemyBase-PirateBandit	24-26	4540	47	2	10	beach_leveling_lowChance_bundle	Beach1_MasterLootTable	
+Pirate Cutthroat	EnemyBase-PirateBandit-Veteran	24-26	14540	26	1	8	beach_elite_leveling_lowChance_bundle	Beach1_Veteran_MasterLootTable	Rosemary Noodles (food_NoodlesRosemary) x1, Shark Tooth (b1_shark_tooth) x1
+Rivu Ranger	Amarite Hybrid	10-18	2464	81	6	57	forest_leveling_lowChance_bundle, plains_leveling_lowchance_enemy_bundle, forest_weapon_armor_leveling_bundle	Forest1_MasterLootTable, Plains2_MasterLootTable, Forest2_MasterLootTable, Forest3_MasterLootTable	Essence Wolf's Fang (f2_wolf_fang) x1, Enchanted Shoes (armor_feet_em_enchanted) x1, Ent Leaf (f3_ent_leaf) x1
+Rivu Shadowdancer	Amarite Hybrid-Veteran	14-18	6720	12	0	11	forest_elite_leveling_lowChance_bundle	Forest2_Veteran_MasterLootTable, Forest3_Veteran_MasterLootTable	
+Shark Pirate	EnemyBase-SharkPirate-Boss	24-26	56000	4	0	2	beach_elite_leveling_highChance_bundle	Beach1_Boss_MasterLootTable	
+Soul Siphoner	EnemyBase-Banshee-Veteran	25	18480	4	0	3	beach_elite_leveling_highChance_bundle	Beach1_Veteran_MasterLootTable	
+Sylphid	Baby Sylphid 1	2-5	748	113	11	29	plains_leveling_lowChance_bundle, plains_leveling_highChance_bundle	Plains1_MasterLootTable, Plains1_Veteran_MasterLootTable	Broken Sylphid Horn (p1_sylphid_horn) x6, Basic Noodles (ingredient_noodles_basic) x1
+Trickster	Ranged Sylphid 1	2-3	418	37	2	13	plains_leveling_lowChance_bundle	Plains1_MasterLootTable	Broken Sylphid Horn (p1_sylphid_horn) x1
+Tyrant	NagaMelee-Boss	6	12000	1	0	1	plains_leveling_lowchance_enemy_bundle		
+Underside Exile	Exiled 5-Underside	3	308	12	0	2			
+Unhinged Essomancer	EnemyBase-RangedExiled-Cultist-Veteran	37	16950	13	0	5	desert_elite_leveling_lowChance_bundle	Desert1_Veteran_MasterLootTable	
+Unleashed Pyromancer	EnemyBase-FireElemental-Veteran	36	16500	8	1	4	desert_elite_leveling_lowChance_bundle	Desert1_Veteran_MasterLootTable	

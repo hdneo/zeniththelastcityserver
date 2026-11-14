@@ -38,6 +38,7 @@ public static class GameApiEndpoints
     {
         var opts = app.Services.GetRequiredService<ServerOptions>();
         var store = app.Services.GetRequiredService<AccountStore>();
+        var replay = app.Services.GetRequiredService<ZenithServer.World.HttpReplay>();
         var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("GameApi");
 
         // ------------------------------------------------------------------
@@ -156,8 +157,10 @@ public static class GameApiEndpoints
         app.MapGet("/api/status", (HttpContext ctx) => Ok(ctx, new { message = "", loginEnabled = true }));
 
         // Dictionary<string, DeploymentInfo | RealmListEntry>
-        //   DeploymentInfo { id, name, region, status, load }  +  RealmListEntry { workerHost, workerPort }
-        app.MapMethods("/api/realm/list", ["GET", "POST"], (HttpContext ctx) =>
+        //   live: { name, region, workerHost, workerPort, load, tags: ["4BB7B", "prod-build40"], version }
+        //   The client asks /api/realm/list/<shard tag> (e.g. prod-build40) for normal shards and
+        //   /api/realm/list for Infinite Realms – we return our realm(s) for both.
+        IResult RealmList(HttpContext ctx, string? tag)
         {
             var dict = new Dictionary<string, object>();
             foreach (var r in opts.Realms)
@@ -171,10 +174,41 @@ public static class GameApiEndpoints
                     load = r.Load,
                     workerHost = r.WorkerHost ?? opts.PublicHost,
                     workerPort = r.WorkerPort ?? opts.ZenFabric.Port,
+                    tags = new[] { opts.PlayFabTitleId, tag ?? r.Tag },
+                    version = r.Version,
                 };
             }
             return Ok(ctx, dict);
+        }
+        app.MapMethods("/api/realm/list", ["GET", "POST"], (HttpContext ctx) => RealmList(ctx, null));
+        app.MapMethods("/api/realm/list/{tag}", ["GET", "POST"], (HttpContext ctx, string tag) => RealmList(ctx, tag));
+
+        // Account preferences (shard, character, comfort settings). The client always POSTs the complete object.
+        app.MapGet("/api/account/{env}/preferences", async (HttpContext ctx, string env) =>
+        {
+            var acc = AccountFromBearer(ctx);
+            if (acc?.PreferencesJson is { Length: > 0 } json)
+            {
+                ctx.Items["zenith.handled"] = true;
+                return Results.Text(json, "application/json; charset=utf-8");
+            }
+            // nothing stored yet: recorded preferences from the template capture, else empty
+            return await replay.TryServe(ctx) ? Results.Empty : Ok(ctx, new { });
         });
+        app.MapPost("/api/account/{env}/preferences", async (HttpContext ctx, string env) =>
+        {
+            using var reader = new StreamReader(ctx.Request.Body);
+            var body = await reader.ReadToEndAsync();
+            var acc = AccountFromBearer(ctx);
+            if (acc is not null && body.TrimStart().StartsWith('{')) store.Update(acc, a => a.PreferencesJson = body);
+            return Ok(ctx, new { });
+        });
+
+        Account? AccountFromBearer(HttpContext ctx)
+        {
+            var s = store.Resolve(ctx.Request.Headers.Authorization.ToString());
+            return s is null ? null : store.FindById(s.PlayFabId);
+        }
 
         // NoodleAuthZeuzRequest { projectId, playFabId, deploymentId, titleId, token } -> NoodleAuthResponse
         app.MapMethods("/api/realm/join", ["POST", "GET"], async (HttpContext ctx) =>

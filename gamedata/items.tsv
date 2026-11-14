@@ -1,0 +1,1588 @@
+id	name	type	rarity	stackable	max_stack	damage	armor	heal	min_spawn_level	max_spawn_level	equippable	description
+Currency-EndGame-Skyland1-Citadel-RB	Mark of Dread	QUEST	LEGENDARY	True	999	0	0	0	0	0	False	A metallic emblem forged of pure essence extracted from the heart of The Citadel, worn as a sign of allegiance to Sae and the Exiled cause.
+Currency-EndGame-Skyland1-Citadel-WB	Mark of Devotion	QUEST	LEGENDARY	True	999	0	0	0	0	0	False	A glowing crystaline chunk of pure essence extracted from the heart of The Citadel, shaped by Sae's devotion to the Exiled cause.
+Item-Currency-Armor-Body-Token-Tier4High	Celestial Shards	QUEST	COMMON	True	100	0	0	0	0	0	False	High-grade material used in the crafting of body armor
+Item-Currency-Armor-Body-Token-Tier4Low	Fractured Chest Token	QUEST	COMMON	True	100	0	0	0	0	0	False	Medium-grade material used in the crafting of body armor
+Item-Currency-Armor-Feet-Token-Tier4High	Celestial Soles	QUEST	COMMON	True	100	0	0	0	0	0	False	High-grade material used in the crafting of feet armor
+Item-Currency-Armor-Feet-Token-Tier4Low	Fractured Boots Token	QUEST	COMMON	True	100	0	0	0	0	0	False	Medium-grade material used in the crafting of feet armor
+Item-Currency-Armor-Head-Token-Tier4High	Celestial Eyepiece	QUEST	COMMON	True	100	0	0	0	0	0	False	High-grade material used in the crafting of head armor
+Item-Currency-Armor-Head-Token-Tier4Low	Fractured Helm Token	QUEST	COMMON	True	100	0	0	0	0	0	False	Medium-grade material used in the crafting of head armor
+Item-Currency-Armor-Legs-Token-Tier4High	Celestial Scales	QUEST	COMMON	True	100	0	0	0	0	0	False	High-grade material used in the crafting of leg armor
+Item-Currency-Armor-Legs-Token-Tier4Low	Fractured Leggings Token	QUEST	COMMON	True	100	0	0	0	0	0	False	Medium-grade material used in the crafting of leg armor
+Item_Currency-Armor-Body-Token	Fractured Shards	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of body armor
+Item_Currency-Armor-Feet-Token	Fractured Soles	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of foot armor
+Item_Currency-Armor-Hands-Token	Fractured Leather Strips	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of hand armor
+Item_Currency-Armor-Hands-Token-Tier4High	Celestial Leather Strips	QUEST	COMMON	True	100	0	0	0	0	0	False	High-grade material used in the crafting of hand armor
+Item_Currency-Armor-Hands-Token-Tier4Low	Fractured Gloves Token	QUEST	COMMON	True	100	0	0	0	0	0	False	Medium-grade material used in the crafting of hand armor
+Item_Currency-Armor-Head-Token	Fractured Eyepiece	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of head armor
+Item_Currency-Armor-Legs-Token	Fractured Scales	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of leg armor
+Item_Currency-Weapon-Token	Shattered Handle	QUEST	COMMON	True	100	0	0	0	0	0	False	Generic material used in the crafting of weapons
+Quest_RecipePieces	Pieces of a Family Recipe	QUEST	COMMON	True	99	0	0	0	0	0	False	This is a page from a family recipe, hopefully Brimm knows the right order to put them in!
+Recipe-EmeraldCitySalad	Recipe - Emerald City Salad	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	This salad is made from greens collected throughout the Fractured land of Zenith
+Recipe-FlamingFigDrops	Recipe - Haco's Flaming Fig Drops	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	These flaming fruity little fig drops pack a heated punch.
+Recipe_AgedCheeseKatta	Recipe - Aged Cheese Katta	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	This delicious noodles are hand prepared to provide only the best in sustenance.
+Recipe_CakeCelebration	Recipe - Celebration Cake	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A cake recipe for anniversaries, birthdays, level-capping, and so on.
+Recipe_CheesyKelpSticks	Recipe - Cheesy Kelp-sticks	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	An exciting twist on your normal all-you-can-eat breadsticks.
+Recipe_CookieWinter	Recipe - Winter Cookie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Sugar cookies have nothing on these aromatic winter-spiced wonders.
+Recipe_CupcakeLovely	Recipe - Lovely Cupcake	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	For baking a lovely little cuppy-cake.
+Recipe_GreenSmashSmoothie	Recipe - Green Smash Smoothie	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	This recipe teaches you how to make a smoothie that is easy to craft, yet filled with flavour complexities. And it's green.
+Recipe_NoodlesBasicCarrot	Recipe - Basic Carrot Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	An enticing recipe for Basic Noodles with some freshly cooked carrots thrown in.
+Recipe_NoodlesBasil	Recipe - Basil Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to make Basil Noodles, a good base for fancier noodles.
+Recipe_NoodlesBasilMushroom	Recipe - Basil Mushroom Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe for a deliciously steaming bowl of Basil Noodles and Common Mushrooms
+Recipe_NoodlesCilantro	Recipe - Cilantro Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe detailing how to cook the best cilantro noodles you've ever had!
+Recipe_NoodlesCilantroMushroom	Recipe - Cilantro Mushroom Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe telling you how to cook the most delicious bowl of Cilantro Noodles with Mushrooms you have ever tasted.
+Recipe_NoodlesRosemary	Recipe - Rosemary Noodles	CONSUMABLE	COMMON	False	50	0	0	0	0	0	False	The recipe for Rosemary Noodles, a tasty base for delicious noodles
+Recipe_NoodlesRosemaryRareMushroom	Recipe - Rosemary Rare Mushroom Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe that will teach you how to create a healthy bowl of Rosemary Noodles, topped with Rare Mushrooms!
+Recipe_NoodlesRosemarySourCarrot	Recipe - Rosemary Sour Carrot Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A slightly sour twist on an old favourite, now with Rosemary! This deliciously sour bowl of Rosemary Noodles contains Carrots with a hint of lemon.
+Recipe_NoodlesRosemaryVeggieFeast	Recipe - Rosemary Noodles Veggie Feast	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A rare recipe showing to create a feast of Noodles and Veggies, fit for an adventuring team out to conquor the dungeons of Zenith
+Recipe_NoodlesSpicyCaterpillarRoll	Recipe - Spicy Caterpillar Roll	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This interesting recipe teaches you how to make Brimm's World Famouse Caterpillar Roll - with a bit of spice to liven things up!
+Recipe_NoodlesWinter	Recipe - Winter Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe for body 'n' soul warming Winter Noodles.
+Recipe_PineappleEssenceDrops	Recipe - Pineapple Essence Drops	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to craft delicate pineapple drops, with a kick of essence.
+Recipe_PomegranateKelpSmoothie	Recipe - Pomegranate Kelp Smoothie	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	A relatively easy recipe for those hard-to-prepare Pomegranates. Plus some added kelp to keep it healthy.
+Recipe_RadiantPineappleMarmalade	Recipe - Radiant Pineapple Marmalade	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to craft a sweet, yet tart marmalde that is used in specialty snacks and smoothies.
+Recipe_RamshackleCheeseSauce	Recipe - Ramshackle Cheese Sauce	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	This specialty cheese sauce is a rare delicacy that is used in some of Zenith's more difficult to prepare recipes.
+Recipe_SmoothieAppleJuice	Recipe - Apple Juice Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	More... juice than smoothie, this sweetened apple juice will quench your thirst and boost your stats!
+Recipe_SmoothieDragonfruit	Recipe - Dragonfruit Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A delicious smoothie made from fresh dragonfruit
+Recipe_SmoothieFlamingPineapple	Recipe - Flaming Pineapple Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This smoothie recipe invokes memories of your time on the plains, back when you were afraid of flaming pineapples flying about!
+Recipe_SmoothieFruitOnTheBeach	Recipe - Fruit-on-the-Beach Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to properly mix some of those amazing beach fruit you've been able to find.
+Recipe_SmoothieOrangeCheesecake	Recipe - Orange Cheesecake Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A recipe that'll teach you to craft a smoothie that reminds you of an Orange Cheesecake. It may smell a little funny, though.
+Recipe_SmoothieOrangeCreamsicle	Recipe - Orange Creamsicle Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you an easy-to-make, and stat boosting Orange Creamsicle smoothie!
+Recipe_SmoothieOrangeRabbit	Recipe - Orange Rabbit Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches how to create the perfect mix of veggies and fruit! The Orange Rabbit Smoothie!
+Recipe_SmoothiePeach	Recipe - Peach Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you to make a simple, yet stat-buffing Peach Smoothie
+Recipe_SmoothieSunsetDragon	Recipe - Sunset Dragon Smoothie	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to create a smoothie that'll sky-rocket you into the next level, the Sunset Dragon Smoothie!
+Recipe_SmoothieTropicalSunrise	Recipe - Tropical Sunrise Smoothie Feast	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This extremely rare recipe teaches you how to make a Tropical Sunrise Smoothie Feast - great for sharing with your friends!
+Recipe_SmoothieWinter	Recipe - Winter Nog	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	The apples are for the pectin, to make this sweet, winter-spiced egg- and alchohol-free nog DUMMY THICK.
+Recipe_Smoothie_BugJuice	Recipe - Bug Juice	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This recipe teaches you how to make a masterfully delicious smoothie using some of the critters found in Zenith.
+Recipe_Snack_Basil_Cracker	Recipe - Basil Bun Snack	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	A simple recipe teaching you how to craft a light snack. Slightly crunch on the outside, soft and chewy on the inside.
+Recipe_Snack_CrunchyCritterSnack	Recipe - Crunchy Critter Snack	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	A crunchy snack, made from the healthy critters of Zenith
+Recipe_Snack_CrunchyDragonDrops	Recipe - Crunchy Dragon Drops	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A critter snack with a bit of fire
+Recipe_Snack_RosemaryCheeseEssenceCracker	Recipe - Rosemary-Cheese Essence Bun	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A relatively simple recipe, but with added essence it packs quite a punch when it comes to restoring one's health.
+Recipe_Snack_SaltedBasilCracker	Recipe - Salted Basil Bun Snack	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	A relatively simple cracker recipe with a salty twist.
+Recipe_TurtletopFigSpread	Recipe - Turtletop Fig Spread	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	This is a very special recipe, known to only a select few. This is some of the best spread that Brimm has ever tasted. It is used as a base in some sweets
+SummonSpell_Pet_BabyArboruht	Summoning Lesson - Baby Arboruht	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Learn to summon a baby Arboruht as a pet!
+SummonSpell_Pet_EssencePup	Summoning Lesson - Cdseteo Pgs	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Learn to summon your very own pet Cdseteo Pgs!
+SummonSpell_Pet_FallenFriendEvent	Summoning Lesson - Precursor Fallen Friend	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Learn to summon a very special Fallen Friend as a pet!
+SummonSpell_Pet_Kojika	Summoning Lesson - Kojika	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Learn to summon Sae Jiko's Kojika as a pet!
+SummonSpell_Pet_Pandowl	Summoning Lesson - Pandowl	CONSUMABLE	COMMON	False	100	0	0	0	0	0	False	Learn to summon your very owl pet Pandowl!
+SummonSpell_Pet_WinterTigerCub	Summoning Lesson - Frosted Stripetail	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Learn to summon a very special Winter pet!
+Training_Badge	Training Badge	QUEST	COMMON	True	5	0	0	0	0	0	False	A small metalic badge awarded to recruits for completion of various training exercises at the Zenithean Academy
+ZenithClientQuestItem-AIConstructMatrix_Depot	Corrupted AI's Knowledge Matrix	QUEST	COMMON	True	50	0	0	0	0	0	False	This is the knowledge matrix of a corrupted AI.
+ZenithClientQuestItem-AmariteBow	A Bow	QUEST	COMMON	True	50	0	0	0	0	0	False	This is the bow of a seasoned warrior, designed and built around speed and damage.
+ZenithClientQuestItem-AmariteSword	A sword	QUEST	COMMON	True	50	0	0	0	0	0	False	A sword designed for quick, devestating slashes.
+ZenithClientQuestItem-AncientTome	An Ancient Tome	QUEST	COMMON	False	0	0	0	0	0	0	False	This weathered, ancient and slightly smelly tome is blank when you open it. The pages are old, wrinkled and yellowed.
+ZenithClientQuestItem-Antenna	A Commications Antenna	QUEST	COMMON	True	5	0	0	0	0	0	True	This piece of advanced technology helps transfer data at astonishing speeds.
+ZenithClientQuestItem-ArtifactEyeAnalyzer_T0	Artifact of the Eye (Tier 0)	QUEST	COMMON	False	0	0	0	0	0	0	False	This rare artifact had been thought to be lost forever. The power of this artifact is unknown.
+ZenithClientQuestItem-ArtifactEyeAnalyzer_T1	Artifact of the Eye (Tier 1)	QUEST	COMMON	False	0	0	0	0	0	0	False	This Artifact of the Eye has been slightly charged with corrupted essence. You now know it is designed to function as a tuning mechanism to allow entry into the Vault of the Ancients
+ZenithClientQuestItem-ArtifactEyeAnalyzer_T2	Artifact of the Eye (Tier 2)	QUEST	COMMON	False	0	0	0	0	0	0	False	The power this artifact now holds causes it to send out what appears to be small bolts of essence, and it sends out sparks that leave small burn marks on your skin the longer you hold it.
+ZenithClientQuestItem-ArtifactHeartAnalyzer_T0	Spectrum Analyzer Tier 0	QUEST	COMMON	False	0	0	0	0	0	0	True	This Artifact, which Kai has named the 'Spectrum Analyzer' is able to take in recently released essence from its surrounding environment - and perform the complex calculations necessary to catalogue Essence data.
+ZenithClientQuestItem-ArtifactHeartAnalyzer_T1	Spectrum Analyzer Tier 1	QUEST	COMMON	False	0	0	0	0	0	0	False	An upgraded version of the Spectrum Analyzer Tier 0, this artifact now contains essence to be analyzed.
+ZenithClientQuestItem-ArtifactHeartAnalyzer_T2	Spectrum Analyzer Tier 2	QUEST	COMMON	False	0	0	0	0	0	0	False	This Spectrum Analyzer is ready to deliver its final dataset on the corrupted essence it contains.
+ZenithClientQuestItem-ArtifactMindAnalyzer_T0	Spectrum Analyzer of the Mind Tier 0	QUEST	COMMON	False	0	0	0	0	0	0	False	This Spectrum Analysis Artifact harnesses the power of Essence and the Minds that meld and control it to store data and essence. Its computational power is unmatched by anything you have seen before in your life as a Zenithean.
+ZenithClientQuestItem-ArtifactMindAnalyzer_T1	Spectrum Analyzer of the Mind Tier 1	QUEST	COMMON	False	0	0	0	0	0	0	False	This Spectrum Analyzer has been slighly charged. You can tell from the glow of the item that it is harnessing the energy and power of the minds and essence around it.
+ZenithClientQuestItem-ArtifactMindAnalyzer_T2	Spectrum Analyzer of the Mind Tier 2	QUEST	COMMON	False	0	0	0	0	0	0	False	This Analyzer has been fully charged, and is currently working to correlate and compute the data required for determining the frequency of the twisted and corrupted essence to which it has been exposed.
+ZenithClientQuestItem-BatteryOrb	Essence Energy Sphere	QUEST	COMMON	False	0	0	0	0	0	0	False	This sphere contains captured essence, often used to power structures, items, or for storage when raw Essence is needed for experiments.
+ZenithClientQuestItem-BlueFlower	Blue Flower Petals	QUEST	COMMON	True	50	0	0	0	0	0	False	Beautiful flower petals that exude an inner blue glow.
+ZenithClientQuestItem-Button	A Button	QUEST	COMMON	True	100	0	0	0	0	0	True	A simple button.
+ZenithClientQuestItem-Carrot	A dirty carrot	QUEST	COMMON	True	50	0	0	0	0	0	False	This looks like a delicious carrot - under all the dirt and grime.
+ZenithClientQuestItem-CorruptedCrystal	Corrupted Crystal	QUEST	COMMON	False	0	0	0	0	0	0	False	This tainted crystal contains a concentration of twisted essence that is dangerous to even be near. Handle with care.
+ZenithClientQuestItem-CorruptedCrystalShard	Corrupted Shard	QUEST	COMMON	True	5	0	0	0	0	0	False	A shard of corrupted crystal 
+ZenithClientQuestItem-CorruptedCrystal_Arboretum	Cultist's Crystal	QUEST	COMMON	True	50	0	0	0	0	0	False	This crystal exhudes an aura of death and corruption.
+ZenithClientQuestItem-CorruptedEssenceOrb_Attunement	Orb of stored essence	QUEST	COMMON	False	0	0	0	0	0	0	False	This storage orb contains concentrated corrupt essence. Perfect for analyzing. If you have a Spectrum Analyzer, that is.
+ZenithClientQuestItem-DataStone	Data Stone	QUEST	COMMON	False	3	0	0	0	0	0	False	A small hand-held device for storing data
+ZenithClientQuestItem-EntLeaf-Arboretum	Living Ent Leaf	QUEST	COMMON	True	50	0	0	0	0	0	False	Somehow, this branch of leaves stripped from a slain Ent still lives and is rampant with essence of life.
+ZenithClientQuestItem-FlowerEssenceLauncher	An Essence Launcher	QUEST	COMMON	True	50	0	0	0	0	0	False	This is an elegant essence launcher, fused with the life of the forest
+ZenithClientQuestItem-ForestArmlet	A curious armlet	QUEST	COMMON	True	50	0	0	0	0	0	False	This armlet is imbued with technology and nature in such a clever way that you aren't sure what it does. But it feels powerful to your Essence Senses
+ZenithClientQuestItem-GreenGemBright	Bright Green Gem	QUEST	COMMON	True	50	0	0	0	0	0	False	This green gem glows brightly to your essence enhanced site
+ZenithClientQuestItem-KuraykenInk	Ancient Kurayken Ink	QUEST	COMMON	False	0	0	0	0	0	0	False	This ink was willingly given to the first Tome Keeper. How this was possible has never been discovered, nor repeated.
+ZenithClientQuestItem-LeatherSack	A leather sack	QUEST	COMMON	True	50	0	0	0	0	0	False	This leather sack contains goodies, of that much you are certain.
+ZenithClientQuestItem-Lever	A Lever	QUEST	COMMON	True	100	0	0	0	0	0	True	This simple lever can perform many actions, if placed in the right spot.
+ZenithClientQuestItem-MetalMeteor_Furnace	Metallic Meteor Piece	QUEST	COMMON	True	50	0	0	0	0	0	False	This is a carefully formed piece of metal from a meteor that fell during the time of Sidion. Due to its origin and concentrated essence, this is a very strong metal.
+ZenithClientQuestItem-Mojito	A delicious Mojito	QUEST	COMMON	True	50	0	0	0	0	0	False	This looks like the most delicious Mojito you have ever seen
+ZenithClientQuestItem-MoltonRock_Furnace	Molten Rock	QUEST	COMMON	True	50	0	0	0	0	0	False	A Molten rock, infused with so much essence it is aflame. Somehow the molten rock can be used to forge items, but it doesn't burn when picked up.
+ZenithClientQuestItem-OrangeThistle	Orange Thistle Flower	QUEST	COMMON	True	50	0	0	0	0	0	False	The plucked flower of an Orange Thistle. Beautiful, and definitely bitter to the taste!
+ZenithClientQuestItem-Peach	A fresh peach	QUEST	COMMON	True	50	0	0	0	0	0	False	This peach comes complete with a pretty, single leaf. It looks ripe... you think
+ZenithClientQuestItem-PinkFlowerBulb	Pink Flower Bulb	QUEST	COMMON	True	50	0	0	0	0	0	False	This mysterious bulb comes from a rare pink flower. Plant it wisely.
+ZenithClientQuestItem-PurpleFlower	A purple flower	QUEST	COMMON	True	50	0	0	0	0	0	False	A beautiful purple flower. Obviously it must be very rare, very valuable
+ZenithClientQuestItem-RedMushroom	A common mushroom	QUEST	COMMON	True	50	0	0	0	0	0	False	A common mushroom, usually found in damp, dark areas.
+ZenithClientQuestItem-Skyland1-Citadel-UnlockItem	Pylon Core	QUEST	COMMON	True	64	0	0	0	0	0	False	Temp Item for Citadel Reward Unlock Quest
+ZenithClientQuestItem-SmallRock	A Small Rock	QUEST	COMMON	True	50	0	0	0	0	0	False	It looks like just a small rock. But... it thrums with an inner power.
+ZenithClientQuestItem-SupplyCrate	Supply Crate	QUEST	COMMON	True	999	0	0	0	0	0	False	Crate full of Zenithean Supplies.
+ZenithClientQuestItem-Transponder	Transponder	QUEST	COMMON	True	3	0	0	0	0	0	False	Device used by the Exiled to communicate with and access Fast Travel Points
+ZenithClientQuestItem-WritingStick	Living Branch	QUEST	COMMON	False	0	0	0	0	0	0	False	This living branch contains the concentrated essence of a tree denizen of Zenith.
+ZenithClientQuestItem-geometric_core	Tekbrid Core	QUEST	COMMON	True	50	0	0	0	0	0	False	Essence-based energy source used to power Essotech automatons.
+apple_gathering	Learn - Apple Gathering	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Eat this Apple to learn how to properly harvest apples without destroying them so they can be used in recipes.
+armor_body_Streetwear_cosmetic	Neowear Duster	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_beach_cosmetic	Sunshine Cover	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_beachbug_cosmetic	Summer Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_berserkmecha_cosmetic	Berserk Mecha Body Armor - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_bm_ancient_epic	Ancient Plate	ARMOR	EPIC	False	0	0	120	0	0	0	True	
+armor_body_bm_ancient_legendary	Ancient Plate (Legendary)	ARMOR	LEGENDARY	False	0	0	120	0	0	0	True	
+armor_body_bm_casual	Body Armor - Casual	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_desert	Dreadlord's Plate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_desert_epic	Dreadlord's Plate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_desert_rare	Dreadlord's Plate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_desert_uncommon	Dreadlord's Plate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_bm_dragon_epic	Dragonhunter's Armored Scales	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_dreadlord	Body Armor - Dreadlord	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_dungeon1_epic	Ancient Hero's Plate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_dungeon1_rare	Ancient Hero's Plate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_dungeon3_epic	Shadowforge Plate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_dungeon3_rare	Shadowforge Plate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_essotech_epic	Essotech Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	Armor enhanced with the purest Essotech materials.
+armor_body_bm_essotech_legendary	Essotech Aegis	ARMOR	LEGENDARY	False	0	5	140	5	0	0	True	
+armor_body_bm_gothicraven_epic	Dark Omen Chestplate	ARMOR	LEGENDARY	False	0	0	120	0	0	0	True	
+armor_body_bm_hardenedchestplate	Hardened Chestplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_hardenedchestplate_epic	Hardened Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_hardenedchestplate_rare	Hardened Chestplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_hardenedchestplate_uncommon	Hardened Chestplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_bm_heavy	Body Armor - Heavy	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_ironchestplate	Defender's Chestplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_ironchestplate_epic	Defender's Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_ironchestplate_epic_skyland	Expedition Kit Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	Glowing Skyland expedition heavy armor, enhanced with Tekbrid Essotech.
+armor_body_bm_ironchestplate_rare	Defender's Chestplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_ironchestplate_rare_skyland	Expedition Kit Chestplate	ARMOR	RARE	False	0	0	110	0	0	0	True	Sparkling Skyland expedition heavy armor, enhanced with Tekbrid Essotech.
+armor_body_bm_ironchestplate_skyland	Expedition Kit Chestplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	Heavy armor designed for Zenith's Skyland expedition.
+armor_body_bm_ironchestplate_uncommon	Defender's Chestplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_bm_ironchestplate_uncommon_skyland	Expedition Kit Chestplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	Glinting Skyland expedition heavy armor, enhanced with Essodust.
+armor_body_bm_knight	Body Armor - Knight	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_outlander_epic	Myrmidon's Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_protector	Body Armor - Protector	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_squire	Squire's Garb	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_squire_epic	Squire's Garb	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_squire_rare	Squire's Garb	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_tidekeeperchestplate	Tidekeeper's Chestplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_tidekeeperchestplate_epic	Tidekeeper's Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_tidekeeperchestplate_instance_epic	Tidekeeper's Chestplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_tidekeeperchestplate_rare	Tidekeeper's Chestplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_tidekeeperchestplate_uncommon	Tidekeeper's Chestplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_bm_twilight_legendary	Battlemaster's Aegis	ARMOR	LEGENDARY	False	0	5	130	5	0	0	True	
+armor_body_bm_wornchestplate	Galian Bodyplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_bm_wornchestplate_cosmetic	Galian Bodyplate - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_bm_wornchestplate_epic	Galian Bodyplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_bm_wornchestplate_rare	Galian Bodyplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_bm_wornchestplate_uncommon	Galian Bodyplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_booster_cosmetic	Booster Jacket	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_cn_berserkmecha	Berserk Mecha Chestplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_berserkmecha_rare	Berserk Mecha Chestplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_berserkmecha_uncommon	Berserk Mecha Chestplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_desertscavenger	Desert Scavenger Vest	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_desertscavenger_epic	Desert Scavenger Vest	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_desertscavenger_rare	Desert Scavenger Vest	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_desertscavenger_uncommon	Desert Scavenger Vest	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_essotech_epic	Essotech Gambeson	ARMOR	EPIC	False	0	0	115	0	0	0	True	Light armor enhanced with the purest Essotech.
+armor_body_cn_essotech_legendary	Essotech Aegis	ARMOR	LEGENDARY	False	0	5	140	5	0	0	True	
+armor_body_cn_grimreaper	Reaper's Bodywrap	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_grimreaper_legendary	Reaper's Bodywrap	ARMOR	LEGENDARY	False	0	0	120	0	0	0	True	
+armor_body_cn_grimreaper_rare	Reaper's Bodywrap	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_grimreaper_uncommon	Reaper's Bodywrap	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_mysticalmoon	Mystical Moon Coat	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_mysticalmoon_rare	Mystical Moon Coat	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_mysticalmoon_uncommon	Mystical Moon Coat	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_nighthawk	Nighthawk Vest	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_nighthawk_epic	Nighthawk Vest	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_nighthawk_rare	Nighthawk Vest	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_nighthawk_uncommon	Nighthawk Vest	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_oni	Oni Body Armor	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_oni_cosmetic	Oni Body Armor - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_cn_oni_epic_skyland	Expedition Suit Gambeson	ARMOR	EPIC	False	0	0	115	0	0	0	True	Glowing Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_body_cn_oni_rare	Oni Body Armor	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_oni_rare_skyland	Expedition Suit Gambeson	ARMOR	RARE	False	0	0	110	0	0	0	True	Sparkling Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_body_cn_oni_skyland	Expedition Suit Gambeson	ARMOR	COMMON	False	0	0	100	0	0	0	True	Light armor designed for Zenith's Skyland expedition.
+armor_body_cn_oni_uncommon	Oni Body Armor	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_oni_uncommon_skyland	Expedition Suit Gambeson	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	Glinting Skyland expedition light armor, enhanced with Essodust.
+armor_body_cn_pirateoctopus	Corsair's Coat	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_pirateoctopus_epic	Corsair's Coat	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_pirateoctopus_rare	Corsair's Coat	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_pirateoctopus_uncommon	Corsair's Coat	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_soulless	Soulless Bodyplate	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_soulless_epic	Soulless Bodyplate	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_soulless_rare	Soulless Bodyplate	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_soulless_uncommon	Soulless Bodyplate	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_streetwear	Streetwear Jacket	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_streetwear_epic	Streetwear Jacket	ARMOR	EPIC	False	0	0	120	0	0	0	True	
+armor_body_cn_streetwear_rare	Streetwear Jacket	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_streetwear_uncommon	Streetwear Jacket	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_toxicalchemist	Alchemist's Coat	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_toxicalchemist_rare	Alchemist's Coat	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_toxicalchemist_uncommon	Alchemist's Coat	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_twilight_legendary	Bowmaster's Aegis	ARMOR	LEGENDARY	False	0	5	130	5	0	0	True	
+armor_body_cn_viperassassin	Viper Assassin's Vest	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_viperassassin_epic	Viper Assassin's Vest	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_viperassassin_uncommon	Viper Assassin's Vest	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_cn_waveform	Waveform Jacket	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_cn_waveform_epic	Waveform Jacket	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_cn_waveform_rare	Waveform Jacket	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_cn_waveform_uncommon	Waveform Jacket	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_acolyte	Windsong Robe	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_acolyte_epic	Windsong Robe	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_acolyte_epic_skyland	Expedition Garb Jacket	ARMOR	EPIC	False	0	0	115	0	0	0	True	Glowing Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_body_em_acolyte_rare	Windsong Robe	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_acolyte_rare_skyland	Expedition Garb Jacket	ARMOR	RARE	False	0	0	110	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_body_em_acolyte_skyland	Expedition Garb Jacket	ARMOR	COMMON	False	0	0	100	0	0	0	True	Mage's wear designed for Zenith's Skyland expedition.
+armor_body_em_acolyte_uncommon	Windsong Robe	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_acolyte_uncommon_skyland	Expedition Garb Jacket	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	Glinting Skyland expedition mage's wear, enhanced with Essodust.
+armor_body_em_ancientpriest_epic	Ancient Priest's Robes	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_desert	Demon's Robes	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_desert_epic	Demon's Robes	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_desert_rare	Demon's Robes	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_desert_uncommon	Demon's Robes	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_dungeon1_epic	Geomancer's Robes	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_dungeon1_rare	Geomancer's Robes	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_dungeon3_epic	Robe of the Ancient Magician	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_dungeon3_rare	Robe of the Ancient Magician	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_enchanted	Enchanted Robe	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_enchanted_epic	Enchanted Robe	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_enchanted_rare	Enchanted Robe	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_enchanted_uncommon	Enchanted Robe	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_essotech_epic	Essotech Jacket	ARMOR	EPIC	False	0	0	115	0	0	0	True	Mage's wear, enhanced with the purest Essotech.
+armor_body_em_essotech_legendary	Essotech Kaftan	ARMOR	LEGENDARY	False	0	5	140	5	0	0	True	
+armor_body_em_gaia	Body Armor - Gaia	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_kitsune_epic	Kitsune Robes	ARMOR	EPIC	False	0	0	120	0	0	0	True	
+armor_body_em_kitsune_legendary	Kitsune Robes (Legendary)	ARMOR	LEGENDARY	False	0	0	120	0	0	0	True	
+armor_body_em_owl_epic	Wizened Robes of the Astromancer	ARMOR	LEGENDARY	False	0	0	120	0	0	0	True	
+armor_body_em_reader	Galian Cloak	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_reader_cosmetic	Galian Cloak - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_em_reader_epic	Galian Cloak	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_reader_rare	Galian Cloak	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_reader_uncommon	Galian Cloak	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_regal	Body Armor - Regal	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_sage	Body Armor - Sage	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_shroud	Initiate's Robes	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_shroud_epic	Initiate's Robes	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_shroud_rare	Initiate's Robes	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_twilight_legendary	Tome Keeper's Kaftan	ARMOR	LEGENDARY	False	0	5	130	5	0	0	True	
+armor_body_em_wanderer_epic	Robes of the Wandering Wizard	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_waverider	Waverider Robe	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_body_em_waverider_epic	Waverider Robe	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_waverider_instance_epic	Waverider Robe	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_em_waverider_rare	Waverider Robe	ARMOR	RARE	False	0	0	110	0	0	0	True	
+armor_body_em_waverider_uncommon	Waverider Robe	ARMOR	UNCOMMON	False	0	0	105	0	0	0	True	
+armor_body_em_woodland_epic	Primalist's Mantle	ARMOR	EPIC	False	0	0	115	0	0	0	True	
+armor_body_exiled_cosmetic	Exiled Top - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_mika_cosmetic	Zenithean Officer Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_n_beaterv1_cosmetic	Qtjocg Lsseg	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_n_beaterv2_cosmetic	Ntywyl's Overcoat	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_n_founder_cosmetic	Founder's Chestplate	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_n_ogfounder_cosmetic	OG Founder's Chestplate	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_body_navarre_cosmetic	Navarre Vest - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_pirate_cosmetic	Pirate Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_protector_cosmetic	Protector Body Armor - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_reimagined_desert	Chestplate	ARMOR	COMMON	False	0	0	0	0	0	0	True	Chestplate Armor
+armor_body_reimagined_starter	Squire's Garb	ARMOR	COMMON	False	0	0	10	0	0	0	True	
+armor_body_reimagined_unique_S1_cosmetic	Branded Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_shin_cosmetic	Shinji Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_shroud_cosmetic	Shroud Body Armor - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_body_toxicalch_cosmetic	Toxic Alchemist Body Armor - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_beach_cosmetic	Sunshine Sandals	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_beachbug_cosmetic	Summer Shoes - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_berserkmecha_cosmetic	Berserk Mecha Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_bm_ancient_epic	Ancient Greaves	ARMOR	EPIC	False	0	0	60	0	0	0	True	
+armor_feet_bm_ancient_legendary	Ancient Greaves (Legendary)	ARMOR	LEGENDARY	False	0	0	60	0	0	0	True	
+armor_feet_bm_casual	Foot Armot - Casual	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_desert	Dreadlord's Greaves	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_desert_epic	Dreadlord's Greaves	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_desert_rare	Dreadlord's Greaves	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_desert_uncommon	Dreadlord's Greaves	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_bm_dragon_epic	Dragonhunter's Talons	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_dreadlord	Foot Armor - Dreadlord	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_dungeon1_epic	Ancient Hero's Stompers	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_dungeon1_rare	Ancient Hero's Stompers	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_dungeon3_epic	Shadowforge Stompers	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_dungeon3_rare	Shadowforge Stompers	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_essotech_epic	Essotech Greaves	ARMOR	EPIC	False	0	0	55	0	0	0	True	Armor enhanced with the purest Essotech materials.
+armor_feet_bm_essotech_legendary	Essotech Sabatons	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_feet_bm_gothicraven_epic	Dark Omen Greaves	ARMOR	LEGENDARY	False	0	0	60	0	0	0	True	
+armor_feet_bm_hardenedboots	Hardened Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_hardenedboots_epic	Hardened Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_hardenedboots_rare	Hardened Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_hardenedboots_uncommon	Hardened Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_bm_heavy	Foot Armor - Heavy	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_ironboots	Defender's Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_ironboots_epic	Defender's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_ironboots_epic_skyland	Expedition Kit Greaves	ARMOR	EPIC	False	0	0	55	0	0	0	True	Glowing Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_feet_bm_ironboots_rare	Defender's Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_ironboots_rare_skyland	Expedition Kit Greaves	ARMOR	RARE	False	0	0	50	0	0	0	True	Sparkling Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_feet_bm_ironboots_skyland	Expedition Kit Greaves	ARMOR	COMMON	False	0	0	40	0	0	0	True	Heavy armor designed for Zenith's Skyland expedition.
+armor_feet_bm_ironboots_uncommon	Defender's Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_bm_ironboots_uncommon_skyland	Expedition Kit Greaves	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	Glinting Skyland expedition armor, enhanced with Essodust.
+armor_feet_bm_knight	Foot Armor - Knight	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_outlander_epic	Myrmidon's Greaves	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_protector	Foot Armor - Protector	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_squire	Squire's Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_squire_epic	Squire's Shoes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_squire_rare	Squire's Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_tidekeeperboots	Tidekeeper's Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_tidekeeperboots_epic	Tidekeeper's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_tidekeeperboots_instance_epic	Tidekeeper's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_tidekeeperboots_rare	Tidekeeper's Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_tidekeeperboots_uncommon	Tidekeeper's Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_bm_twilight_legendary	Battlemaster's Sabatons	ARMOR	LEGENDARY	False	0	2	65	2	0	0	True	
+armor_feet_bm_wornboots	Galian Steel-Toes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_bm_wornboots_cosmetic	Galian Steel-Toes - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_bm_wornboots_epic	Galian Steel-Toes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_bm_wornboots_rare	Galian Steel-Toes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_bm_wornboots_uncommon	Galian Steel-Toes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_booster_cosmetic	Booster Boots	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_cn_berserkmecha	Berserk Mecha Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_berserkmecha_rare	Berserk Mecha Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_berserkmecha_uncommon	Berserk Mecha Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_desertscavenger	Desert Scavenger Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_desertscavenger_epic	Desert Scavenger Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_desertscavenger_rare	Desert Scavenger Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_desertscavenger_uncommon	Desert Scavenger Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_essotech_epic	Essotech Footwear	ARMOR	EPIC	False	0	0	55	0	0	0	True	Light armor enhanced with the purest Essotech.
+armor_feet_cn_essotech_legendary	Essotech Boots	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_feet_cn_grimreaper	Reaper's Soles	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_grimreaper_legendary	Reaper's Soles	ARMOR	LEGENDARY	False	0	0	60	0	0	0	True	
+armor_feet_cn_grimreaper_rare	Reaper's Soles	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_grimreaper_uncommon	Reaper's Soles	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_mysticalmoon	Mystical Moon Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_mysticalmoon_rare	Mystical Moon Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_mysticalmoon_uncommon	Mystical Moon Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_nighthawk	Nighthawk Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_nighthawk_epic	Nighthawk Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_nighthawk_rare	Nighthawk Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_nighthawk_uncommon	Nighthawk Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_oni	Oni Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_oni_cosmetic	Oni Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_cn_oni_epic_skyland	Expedition Suit Footwear	ARMOR	EPIC	False	0	0	55	0	0	0	True	Glowing Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_feet_cn_oni_rare	Oni Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_oni_rare_skyland	Expedition Suit Footwear	ARMOR	RARE	False	0	0	50	0	0	0	True	Sparkling Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_feet_cn_oni_skyland	Expedition Suit Footwear	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_oni_uncommon	Oni Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_oni_uncommon_skyland	Expedition Suit Footwear	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	Glinting Skyland expedition light armor, enhanced with Essodust.
+armor_feet_cn_pirateoctopus	Corsair's Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_pirateoctopus_epic	Corsair's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_pirateoctopus_rare	Corsair's Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_pirateoctopus_uncommon	Corsair's Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_soulless	Soulless Greaves	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_soulless_epic	Soulless Greaves	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_soulless_rare	Soulless Greaves	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_soulless_uncommon	Soulless Greaves	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_streetwear	Streetwear Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_streetwear_epic	Streetwear Shoes	ARMOR	EPIC	False	0	0	60	0	0	0	True	
+armor_feet_cn_streetwear_rare	Streetwear Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_streetwear_uncommon	Streetwear Shoes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_toxicalchemist	Alchemist's Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_toxicalchemist_rare	Alchemist's Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_toxicalchemist_uncommon	Alchemist's Shoes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_twilight_legendary	Bowmaster's Sabatons	ARMOR	LEGENDARY	False	0	2	65	2	0	0	True	
+armor_feet_cn_viperassassin	Viper Assassin's Soles	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_viperassassin_epic	Viper Assassin's Soles	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_viperassassin_uncommon	Viper Assassin's Soles	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_cn_waveform	Waveform Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_cn_waveform_epic	Waveform Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_cn_waveform_rare	Waveform Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_cn_waveform_uncommon	Waveform Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_em_acolyte	Windsong Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_acolyte_epic	Windsong Shoes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_acolyte_epic_skyland	Expedition Garb Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	Glowing Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_feet_em_acolyte_rare	Windsong Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_acolyte_rare_skyland	Expedition Garb Boots	ARMOR	RARE	False	0	0	50	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_feet_em_acolyte_skyland	Expedition Garb Boots	ARMOR	COMMON	False	0	0	40	0	0	0	True	Mage's wear designed for Zenith's Skyland expedition.
+armor_feet_em_acolyte_uncommon	Windsong Shoes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_em_acolyte_uncommon_skyland	Expedition Garb Boots	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	Glinting Skyland expedition mage's wear, enhanced with Essodust.
+armor_feet_em_ancientpriest_epic	Ancient Priest's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_desert_epic	Demon Soles	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_desert_rare	Demon Soles	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_dungeon1_epic	Geomancer's Soles	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_dungeon3_epic	Soles of the Ancient Magician	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_dungeon3_rare	Soles of the Ancient Magician	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_dungeon_rare	Geomancer's Soles	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_enchanted	Enchanted Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_enchanted_epic	Enchanted Shoes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_enchanted_rare	Enchanted Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_enchanted_uncommon	Enchanted Shoes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_em_essotech_epic	Essotech Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	Mage's wear, enhanced with the purest Essotech.
+armor_feet_em_essotech_legendary	Essotech Slippers	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_feet_em_gaia	Foot Armor - Gaia	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_kitsune_epic	Kitsune Boots	ARMOR	EPIC	False	0	0	60	0	0	0	True	
+armor_feet_em_kitsune_legendary	Kitsune Boots (Legendary)	ARMOR	LEGENDARY	False	0	0	60	0	0	0	True	
+armor_feet_em_owl_epic	Weathered Boots of the Astromancer	ARMOR	LEGENDARY	False	0	0	60	0	0	0	True	
+armor_feet_em_reader	Galian Softsoles	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_reader_cosmetic	Galian Softsoles - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_em_reader_epic	Galian Softsoles	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_reader_rare	Galian Softsoles	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_reader_uncommon	Galian Softsoles	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_em_regal	Foot Armor - Regal	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_sage	Foot Armor - Sage	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_shroud	Initiate's Slippers	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_shroud_epic	Initiate's Slippers	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_shroud_rare	Initiate's Slippers	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_twilight_legendary	Tome Keeper's Slippers	ARMOR	LEGENDARY	False	0	2	65	2	0	0	True	
+armor_feet_em_wanderer_epic	Boots of the Wandering Wizard	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_waverider	Waverider Shoes	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+armor_feet_em_waverider_epic	Waverider Shoes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_waverider_instance_epic	Waverider Shoes	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_em_waverider_rare	Waverider Shoes	ARMOR	RARE	False	0	0	50	0	0	0	True	
+armor_feet_em_waverider_uncommon	Waverider Shoes	ARMOR	UNCOMMON	False	0	0	45	0	0	0	True	
+armor_feet_em_woodland_epic	Primalist's Boots	ARMOR	EPIC	False	0	0	55	0	0	0	True	
+armor_feet_exiled_cosmetic	Exiled Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_mika_cosmetic	Zenithean Officer Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_n_beaterv1_cosmetic	Ntywyl Boots	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_n_beaterv2_cosmetic	Ntywyl's Boots	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_n_founder_cosmetic	Founder's Boots	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_n_ogfounder_cosmetic	OG Founder's Boots	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_navarre_cosmetic	Navarre Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_pirate_cosmetic	Pirate Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_protector_cosmetic	Protector Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_reimagined_desert	Greaves	ARMOR	COMMON	False	0	0	0	0	0	0	True	Greaves
+armor_feet_reimagined_starter	Squire's Shoes	ARMOR	COMMON	False	0	0	4	0	0	0	True	
+armor_feet_reimagined_unique_S1_cosmetic	Branded Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_shin_cosmetic	Shinji Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_shroud_cosmetic	Shroud Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_feet_streetwear_cosmetic	Neowear High Tops	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_feet_toxicalch_cosmetic	Toxic Alchemist Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_haad_n_beater_cosmetic	Zen-Dive Helmet	ARMOR	COMMON	False	0	0	0	0	0	0	False	
+armor_hands_beach_cosmetic	Sunshine Braclet	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_beachbug_cosmetic	Summer Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_berserkmecha_cosmetic	Berserk Mecha Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_bm_ancient_epic	Ancient Gauntlets	ARMOR	EPIC	False	0	0	80	0	0	0	True	
+armor_hands_bm_ancient_legendary	Ancient Gauntlets (Legendary)	ARMOR	LEGENDARY	False	0	0	80	0	0	0	True	
+armor_hands_bm_casual	Hand Armor - Casual	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_desert	Dreadlord's Mitts	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_desert_epic	Dreadlord's Mitts	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_desert_rare	Dreadlord's Mitts	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_desert_uncommon	Dreadlord's Mitts	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_bm_dragon_epic	Dragonhunter's Claws	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_dreadlord	Hand Armor - Dreadlord	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_dungeon1_epic	Ancient Hero's Mitts	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_dungeon1_rare	Ancient Hero's Mitts	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_dungeon3_epic	Shadowforge Mitts	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_dungeon3_rare	Shadowforge Mitts	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_essotech_epic	Essotech Gauntlets	ARMOR	EPIC	False	0	0	75	0	0	0	True	Armor enhanced with the purest Essotech materials.
+armor_hands_bm_essotech_legendary	Essotech Gauntlets	ARMOR	LEGENDARY	False	0	2	95	2	0	0	True	
+armor_hands_bm_gothicraven_epic	Dark Omen Gauntlets	ARMOR	LEGENDARY	False	0	0	80	0	0	0	True	
+armor_hands_bm_hardenedgloves	Hardened Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_hardenedgloves_epic	Hardened Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_hardenedgloves_rare	Hardened Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_hardenedgloves_uncommon	Hardened Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_bm_heavy	Hand Armor - Heavy	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_irongloves	Defender's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_irongloves_epic	Defender's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_irongloves_epic_skyland	Expedition Kit Gauntlets	ARMOR	EPIC	False	0	0	75	0	0	0	True	Glowing Skyland expedition armor, further enhanced with Tekbrid Essotech.
+armor_hands_bm_irongloves_rare	Defender's Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_irongloves_rare_skyland	Expedition Kit Gauntlets	ARMOR	RARE	False	0	0	70	0	0	0	True	Sparkling Skyland expedition armor, further enhanced with Tekbrid Essotech.
+armor_hands_bm_irongloves_skyland	Expedition Kit Gauntlets	ARMOR	COMMON	False	0	0	60	0	0	0	True	Heavy armor designed for Zenith's Skyland expedition.
+armor_hands_bm_irongloves_uncommon	Defender's Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_bm_irongloves_uncommon_skyland	Expedition Kit Gauntlets	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	Glinting Skyland expedition armor, enhanced with Essodust.
+armor_hands_bm_knight	Hand Armor - Knight	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_outlander_epic	Myrmidon's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_protector	Hand Armor - Protector	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_squire	Squire's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_squire_epic	Squire's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_squire_rare	Squire's Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_tidekeepergloves	Tidekeeper's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_tidekeepergloves_epic	Tidekeeper's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_tidekeepergloves_instance_epic	Tidekeeper's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_tidekeepergloves_rare	Tidekeeper's Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_tidekeepergloves_uncommon	Tidekeeper's Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_bm_twilight_legendary	Battlemaster's Gauntlets	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_hands_bm_worngloves	Galian Gauntlets	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_bm_worngloves_cosmetic	Galian Gauntlets - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_bm_worngloves_epic	Galian Gauntlets	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_bm_worngloves_rare	Galian Gauntlets	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_bm_worngloves_uncommon	Galian Gauntlets	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_booster_cosmetic	Booster Gloves	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_bugcatcher_cosmetic	Creature Catcher's Clenchers	ARMOR	COMMON	False	0	0	0	0	0	0	True	These meticulously engineered gloves are the Creature Catcher's favored hand coverings.
+armor_hands_cn_berserkmecha	Berserk Mecha Gauntlets	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_berserkmecha_rare	Berserk Mecha Gauntlets	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_berserkmecha_uncommon	Berserk Mecha Gauntlets	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_desertscavenger	Desert Scavenger Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_desertscavenger_epic	Desert Scavenger Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_desertscavenger_rare	Desert Scavenger Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_desertscavenger_uncommon	Desert Scavenger Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_essotech_epic	Essotech Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	Light armor enhanced with the purest Essotech.
+armor_hands_cn_essotech_legendary	Essotech Wraps	ARMOR	LEGENDARY	False	0	2	95	2	0	0	True	
+armor_hands_cn_grimreaper	Reaper's Grasps	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_grimreaper_legendary	Reaper's Grasps	ARMOR	LEGENDARY	False	0	0	80	0	0	0	True	
+armor_hands_cn_grimreaper_rare	Reaper's Grasps	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_grimreaper_uncommon	Reaper's Grasps	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_mysticalmoon	Mystical Moon Bracers	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_mysticalmoon_rare	Mystical Moon Bracers	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_mysticalmoon_uncommon	Mystical Moon Bracers	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_nighthawk	Nighthawk Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_nighthawk_epic	Nighthawk Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_nighthawk_rare	Nighthawk Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_nighthawk_uncommon	Nighthawk Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_oni	Oni Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_oni_cosmetic	Oni Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_cn_oni_epic_skyland	Expedition Suit Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	Glowing Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_hands_cn_oni_rare	Oni Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_oni_rare_skyland	Expedition Suit Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	Sparkling Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_hands_cn_oni_skyland	Expedition Suit Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	Light armor designed for Zenith's Skyland expedition.
+armor_hands_cn_oni_uncommon	Oni Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_oni_uncommon_skyland	Expedition Suit Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	Glinting Skyland expedition light armor, enhanced with Essodust.
+armor_hands_cn_pirateoctopus	Corsair's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_pirateoctopus_epic	Corsair's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_pirateoctopus_rare	Corsair's Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_pirateoctopus_uncommon	Corsair's Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_soulless	Soulless Gauntlets	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_soulless_epic	Soulless Gauntlets	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_soulless_rare	Soulless Gauntlets	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_soulless_uncommon	Soulless Gauntlets	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_streetwear	Streetwear Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_streetwear_epic	Streetwear Gloves	ARMOR	EPIC	False	0	0	80	0	0	0	True	
+armor_hands_cn_streetwear_rare	Streetwear Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_streetwear_uncommon	Streetwear Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_toxicalchemist	Alchemist's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_toxicalchemist_rare	Alchemist's Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_toxicalchemist_uncommon	Alchemist's Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_twilight_legendary	Bowmaster's Gauntlets	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_hands_cn_viperassassin	Viper Assassin's Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_viperassassin_epic	Viper Assassin's Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_viperassassin_uncommon	Viper Assassin's Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_cn_waveform	Waveform Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_cn_waveform_epic	Waveform Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_cn_waveform_rare	Waveform Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_cn_waveform_uncommon	Waveform Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_acolyte	Windsong Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_acolyte_epic	Windsong Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_acolyte_epic_skyland	Expedition Garb Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	Glowing Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_hands_em_acolyte_rare	Windsong Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_acolyte_rare_skyland	Expedition Garb Wraps	ARMOR	RARE	False	0	0	70	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_hands_em_acolyte_skyland	Expedition Garb Wraps	ARMOR	COMMON	False	0	0	60	0	0	0	True	Mage's wear designed for Zenith's Skyland expedition.
+armor_hands_em_acolyte_uncommon	Windsong Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_acolyte_uncommon_skyland	Expedition Garb Wraps	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	Glinting Skyland expedition mage's wear, enhanced with Essodust.
+armor_hands_em_ancientpriest_epic	Ancient Priest's Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_desert	Demon Wraps	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_desert_epic	Demon Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_desert_rare	Demon Wraps	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_desert_uncommon	Demon Wraps	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_dungeon1_epic	Geomancer's Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_dungeon3_epic	Wraps of the Ancient Magician	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_dungeon3_rare	Wraps of the Ancient Magician	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_dungeon_rare	Geomancer's Wraps	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_enchanted	Enchanted Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_enchanted_epic	Enchanted Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_enchanted_rare	Enchanted Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_enchanted_uncommon	Enchanted Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_essotech_epic	Essotech Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	Mage's wear, enhanced with the purest Essotech.
+armor_hands_em_essotech_legendary	Essotech Gloves	ARMOR	LEGENDARY	False	0	2	95	2	0	0	True	
+armor_hands_em_gaia	Hand Armor - Gaia	ARMOR	COMMON	False	0	0	100	0	0	0	True	
+armor_hands_em_kitsune_epic	Kitsune Wraps	ARMOR	EPIC	False	0	0	80	0	0	0	True	
+armor_hands_em_kitsune_legendary	Kitsune Wraps (Legendary)	ARMOR	LEGENDARY	False	0	0	80	0	0	0	True	
+armor_hands_em_owl_epic	Winged Gloves of the Astromancer	ARMOR	LEGENDARY	False	0	0	80	0	0	0	True	
+armor_hands_em_reader	Galian Grasps	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_reader_cosmetic	Galian Grasps - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_em_reader_epic	Galian Grasps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_reader_rare	Galian Grasps	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_reader_uncommon	Galian Grasps	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_regal	Hand Armor - Regal	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_sage	Hand Armor - Sage	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_shroud	Initiate's Wraps	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_shroud_epic	Initiate's Wraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_shroud_rare	Initiate's Wraps	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_twilight_legendary	Tome Keeper's Gloves	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_hands_em_wanderer_epic	Gloves of the Wandering Wizard	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_waverider	Waverider Gloves	ARMOR	COMMON	False	0	0	60	0	0	0	True	
+armor_hands_em_waverider_epic	Waverider Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_waverider_instance_epic	Waverider Gloves	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_em_waverider_rare	Waverider Gloves	ARMOR	RARE	False	0	0	70	0	0	0	True	
+armor_hands_em_waverider_uncommon	Waverider Gloves	ARMOR	UNCOMMON	False	0	0	65	0	0	0	True	
+armor_hands_em_woodland_epic	Primalist's Handwraps	ARMOR	EPIC	False	0	0	75	0	0	0	True	
+armor_hands_exiled_cosmetic	Exiled Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_mika_cosmetic	Zenithean Officer Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_n_ariksgauntlets_cosmetic	Arik's Gauntlets	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_n_beaterv1_cosmetic	Ntywyl Hands	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_n_beaterv2_cosmetic	Ntywyl's Hands	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_n_founder_cosmetic	Founder's Hands	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_n_ogfounder_cosmetic	OG Founder's Gloves	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_navarre_cosmetic	Navarre Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_pirate_cosmetic	Pirate Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_protector_cosmetic	Protector Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_reimagined_desert	Gauntlets	ARMOR	COMMON	False	0	0	0	0	0	0	True	Gauntlets
+armor_hands_reimagined_starter	Squire's Gloves	ARMOR	COMMON	False	0	0	5	0	0	0	True	
+armor_hands_reimagined_unique_S1_cosmetic	Branded Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_shin_cosmetic	Shinji Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_shroud_cosmetic	Shroud Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_hands_streetwear_cosmetic	Neowear Gloves	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_hands_toxicalch_cosmetic	Toxic Alchemist Gloves - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_beach_cosmetic	Sunshine Hat	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_head_beachbug_cosmetic	Summer Hat - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_berserkmecha_cosmetic	Berserk Mecha Headgear - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_bm_desert_epic	Dreadlord's Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_desert_rare	Dreadlord's Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_bm_desert_uncommon	Dreadlord's Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_bm_dragon_epic	Dragonhunter's  Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_dungeon1_epic	Ancient Hero's Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_dungeon1_rare	Ancient Hero's Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_bm_essotech_epic	Essotech Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	Armor enhanced with the purest Essotech materials.
+armor_head_bm_essotech_legendary	Essotech visor	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_head_bm_gothicraven_epic	Dark Omen Helm	ARMOR	LEGENDARY	False	0	0	70	0	0	0	True	
+armor_head_bm_ironhelm	Defender's Helm	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_bm_ironhelm_epic	Defender's Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_ironhelm_epic_skyland	Expedition Kit Protector	ARMOR	EPIC	False	0	0	65	0	0	0	True	Glowing Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_head_bm_ironhelm_rare	Defender's Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_bm_ironhelm_rare_skyland	Expedition Kit Protector	ARMOR	RARE	False	0	0	60	0	0	0	True	Sparkling Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_head_bm_ironhelm_skyland	Expedition Kit Protector	ARMOR	COMMON	False	0	0	50	0	0	0	True	Heavy armor designed for Zenith's Skyland expedition.
+armor_head_bm_ironhelm_uncommon	Defender's Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_bm_ironhelm_uncommon_skyland	Expedition Kit Protector	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	Glinting Skyland expedition armor, enhanced with Essodust.
+armor_head_bm_outlander_epic	Myrmidon's Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_tidekeeperhelm_epic	Tidekeeper's Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_bm_tidekeeperhelm_rare	Tidekeeper's Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_bm_tidekeeperhelm_uncommon	Tidekeeper's Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_bm_twilight_legendary	Battlemaster's Helmet	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_head_booster_cosmetic	Booster Helmet	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_head_brimms_hat_cosmetic	Brimm's Hat	ARMOR	COMMON	False	0	0	0	0	0	0	True	This was the first chef's hat Brimm ever owned. Are you ready to become his apprentice? Yes, chef!
+armor_head_bugcatcher_cosmetic	Creature Catcher's Cap	ARMOR	COMMON	False	0	0	0	0	0	0	True	This headgear is specially made for those Agents that specialize in Creature Capturing.
+armor_head_cn_berserkmecha	Berserk Mecha Helm	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_berserkmecha_rare	Berserk Mecha Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_berserkmecha_uncommon	Berserk Mecha Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_desertscavenger	Desert Scavenger Mask	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_desertscavenger_epic	Desert Scavenger Mask	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_desertscavenger_rare	Desert Scavenger Mask	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_desertscavenger_uncommon	Desert Scavenger Mask	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_essotech_epic	Essotech Mask	ARMOR	EPIC	False	0	0	65	0	0	0	True	Light armor enhanced with the purest Essotech.
+armor_head_cn_essotech_legendary	Essotech Mask	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_head_cn_grimreaper	Reaper's Helm	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_grimreaper_legendary	Reaper's Helm	ARMOR	LEGENDARY	False	0	0	70	0	0	0	True	
+armor_head_cn_grimreaper_rare	Reaper's Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_grimreaper_uncommon	Reaper's Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_mysticalmoon	Mystical Moon Headgear	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_mysticalmoon_rare	Mystical Moon Headgear	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_mysticalmoon_uncommon	Mystical Moon Headgear	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_nighthawk	Nighhawk Headgear	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_nighthawk_epic	Nighhawk Headgear	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_nighthawk_rare	Nighhawk Headgear	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_nighthawk_uncommon	Nighhawk Headgear	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_oni	Oni Headgear	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_oni_cosmetic	Oni Headgear - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_cn_oni_epic_skyland	Expedition Suit Mask	ARMOR	EPIC	False	0	0	65	0	0	0	True	Glowing Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_head_cn_oni_rare	Oni Headgear	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_oni_rare_skyland	Expedition Suit Mask	ARMOR	RARE	False	0	0	60	0	0	0	True	Sparkling Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_head_cn_oni_skyland	Expedition Suit Mask	ARMOR	COMMON	False	0	0	50	0	0	0	True	Light armor designed for Zenith's Skyland expedition.
+armor_head_cn_oni_uncommon	Oni Headgear	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_oni_uncommon_skyland	Expedition Suit Mask	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	Glinting Skyland expedition light armor, enhanced with Essodust.
+armor_head_cn_pirateoctopus	Corsair's Tricorn	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_pirateoctopus_epic	Corsair's Tricorn	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_pirateoctopus_rare	Corsair's Tricorn	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_pirateoctopus_uncommon	Corsair's Tricorn	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_soulless	Soulless Helm	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_soulless_epic	Soulless Helm	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_soulless_rare	Soulless Helm	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_soulless_uncommon	Soulless Helm	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_streetwear	Streetwear Hat	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_streetwear_epic	Streetwear Hat	ARMOR	EPIC	False	0	0	70	0	0	0	True	
+armor_head_cn_streetwear_rare	Streetwear Hat	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_streetwear_uncommon	Streetwear Hat	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_toxicalchemist	Alchemist's Hood	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_toxicalchemist_rare	Alchemist's Hood	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_toxicalchemist_uncommon	Alchemist's Hood	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_twilight_legendary	Bowmaster's Mask	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_head_cn_viperassassin	Viper Assassin's Headgear	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_viperassassin_epic	Viper Assassin's Headgear	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_viperassassin_uncommon	Viper Assassin's Headgear	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_cn_waveform	Waveform Headgear	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_cn_waveform_epic	Waveform Headgear	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_cn_waveform_rare	Waveform Headgear	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_cn_waveform_uncommon	Waveform Headgear	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_em_acolyte	Windsong Hood	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_em_acolyte_epic	Windsong Hood	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_em_acolyte_epic_skyland	Expedition Garb Hood	ARMOR	EPIC	False	0	0	65	0	0	0	True	Glowing Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_head_em_acolyte_rare	Windsong Hood	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_em_acolyte_rare_skyland	Expedition Garb Hood	ARMOR	RARE	False	0	0	60	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_head_em_acolyte_skyland	Expedition Garb Hood	ARMOR	COMMON	False	0	0	50	0	0	0	True	Mage's wear designed for Zenith's Skyland expedition.
+armor_head_em_acolyte_uncommon	Windsong Hood	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_em_acolyte_uncommon_skyland	Expedition Garb Hood	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	Glinting Skyland expedition mage's wear, enhanced with Essodust.
+armor_head_em_desert_epic	Demon's Shroud	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_em_desert_rare	Demon's Shroud	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_em_desert_uncommon	Demon's Shroud	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_em_dungeon3_epic	Mask of the Ancient Magician	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_em_dungeon3_rare	Mask of the Ancient Magician	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_em_essotech_epic	Essotech Hood	ARMOR	EPIC	False	0	0	65	0	0	0	True	Mage's wear, enhanced with the purest Essotech.
+armor_head_em_essotech_legendary	Essotech Helm	ARMOR	LEGENDARY	False	0	2	85	2	0	0	True	
+armor_head_em_owl_epic	Mask of the Astromancer	ARMOR	LEGENDARY	False	0	0	70	0	0	0	True	
+armor_head_em_shroud	Initiate's Mask	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+armor_head_em_twilight_legendary	Tome Keeper's Cowl	ARMOR	LEGENDARY	False	0	2	75	2	0	0	True	
+armor_head_em_wanderer_epic	Hat of the Wandering Wizard	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_em_waverider_epic	Waverider Hood	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_em_waverider_rare	Waverider Hood	ARMOR	RARE	False	0	0	60	0	0	0	True	
+armor_head_em_waverider_uncommon	Waverider Hood	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+armor_head_em_woodland_epic	Primalist's Hat	ARMOR	EPIC	False	0	0	65	0	0	0	True	
+armor_head_exiled_cosmetic	Exiled Mask - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_mika_cosmetic	Zenithean Officer Hat - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_n_founder_cosmetic	Founder's Headgear	ARMOR	COMMON	False	0	0	0	0	0	0	False	
+armor_head_n_ogfounder_cosmetic	OG Founder's Headgear	ARMOR	COMMON	False	0	0	0	0	0	0	False	
+armor_head_pirate_cosmetic	Pirate Hat - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_protector_cosmetic	Protector Headgear - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_reimagined_desert	Helm	ARMOR	COMMON	False	0	0	0	0	0	0	True	Helm
+armor_head_reimagined_unique_S1_cosmetic	Branded Shroud - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_shin_cosmetic	Shinji Shroud - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_shroud_cosmetic	Shroud Headgear - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_streetwear_cosmetic	Neowear Rebreather	ARMOR	COMMON	False	0	0	0	0	0	0	False	
+armor_head_toxicalch_cosmetic	Toxic Alchemist Mask - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_head_winterholiday_cosmetic	Pandowl Cap	ARMOR	COMMON	False	0	0	0	0	0	0	True	A comfy knitted hat.
+armor_head_winterholiday_santa_cosmetic	Red Felt Cap	ARMOR	COMMON	False	0	0	0	0	0	0	True	Oh, you KNOW what this is. Happy Winter Festival!
+armor_legs_beach_cosmetic	Sunshine Bottoms	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_beachbug_cosmetic	Summer Swimwear- Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_berserkmecha_cosmetic	Berserk Mecha Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_bm_ancient_epic	Ancient Legguards	ARMOR	EPIC	False	0	0	100	0	0	0	True	
+armor_legs_bm_ancient_legendary	Ancient Legguards (Legendary)	ARMOR	LEGENDARY	False	0	0	100	0	0	0	True	
+armor_legs_bm_casual	Leg Armor - Casual	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_desert	Dreadlord's Legguards	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_desert_epic	Dreadlord's Legguards	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_desert_rare	Dreadlord's Legguards	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_desert_uncommon	Dreadlord's Legguards	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_bm_dragon_epic	Dragonhunter's Scaled Legplates	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_dreadlord	Leg Armor - Dreadlord	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_dungeon1_epic	Ancient Hero's Legguards	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_dungeon1_rare	Ancient Hero's Legguards	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_dungeon3_epic	Shadowforge Legguards	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_dungeon3_rare	Shadowforge Legguards	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_essotech_epic	Essotech Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	Armor enhanced with the purest Essotech materials.
+armor_legs_bm_essotech_legendary	Essotech Legplates	ARMOR	LEGENDARY	False	0	3	120	3	0	0	True	
+armor_legs_bm_gothicraven_epic	Dark Omen Leggings	ARMOR	LEGENDARY	False	0	0	100	0	0	0	True	
+armor_legs_bm_hardenedchausses	Hardened Chausses	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_hardenedchausses_epic	Hardened Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_hardenedchausses_rare	Hardened Chausses	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_hardenedchausses_uncommon	Hardened Chausses	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_bm_heavy	Leg Armor - Heavy	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_ironchausses	Defender's Chausses	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_ironchausses_epic	Defender's Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_ironchausses_epic_skyland	Expedition Kit Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	Sparkling Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_legs_bm_ironchausses_rare	Defender's Chausses	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_ironchausses_rare_skyland	Expedition Kit Chausses	ARMOR	RARE	False	0	0	90	0	0	0	True	Sparkling Skyland expedition armor, enhanced with Tekbrid Essotech.
+armor_legs_bm_ironchausses_skyland	Expedition Kit Chausses	ARMOR	COMMON	False	0	0	80	0	0	0	True	Heavy armor designed for Zenith's Skyland expedition.
+armor_legs_bm_ironchausses_uncommon	Defender's Chausses	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_bm_ironchausses_uncommon_skyland	Expedition Kit Chausses	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	Glinting Skyland expedition armor, enhanced with Essodust.
+armor_legs_bm_knight	Leg Armor - Knight	ARMOR	COMMON	False	0	80	1	0	0	0	True	
+armor_legs_bm_outlander_epic	Myrmidon's Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_protector	Leg Armor - Protector	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_squire	Squire's Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_squire_epic	Squire's Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_squire_rare	Squire's Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_tidekeeperchausses	Tidekeeper's Chausses	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_tidekeeperchausses_epic	Tidekeeper's Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_tidekeeperchausses_instance_epic	Tidekeeper's Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_tidekeeperchausses_rare	Tidekeeper's Chausses	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_tidekeeperchausses_uncommon	Tidekeeper's Chausses	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_bm_twilight_legendary	Battlemaster's Legplates	ARMOR	LEGENDARY	False	0	3	110	3	0	0	True	
+armor_legs_bm_wornchausses	Galian Legguards	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_bm_wornchausses_cosmetic	Galian Legguards - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_bm_wornchausses_epic	Galian Legguards	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_bm_wornchausses_rare	Galian Legguards	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_bm_wornchausses_uncommon	Galian Legguards	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_booster_cosmetic	Booster Pants	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_cn_berserkmecha	Berserk Mecha Legguards	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_berserkmecha_rare	Berserk Mecha Legguards	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_berserkmecha_uncommon	Berserk Mecha Legguards	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_desertscavenger	Desert Scavenger Breeches	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_desertscavenger_epic	Desert Scavenger Breeches	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_desertscavenger_rare	Desert Scavenger Breeches	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_desertscavenger_uncommon	Desert Scavenger Breeches	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_essotech_epic	Essotech Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	Light armor enhanced with the purest Essotech.
+armor_legs_cn_essotech_legendary	Essotech Breeches	ARMOR	LEGENDARY	False	0	3	120	3	0	0	True	
+armor_legs_cn_grimreaper	Reaper's Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_grimreaper_legendary	Reaper's Leggings	ARMOR	LEGENDARY	False	0	0	100	0	0	0	True	
+armor_legs_cn_grimreaper_rare	Reaper's Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_grimreaper_uncommon	Reaper's Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_mysticalmoon	Mystical Moon Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_mysticalmoon_rare	Mystical Moon Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_mysticalmoon_uncommon	Mystical Moon Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_nighthawk	Nighthawk Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_nighthawk_epic	Nighthawk Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_nighthawk_rare	Nighthawk Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_nighthawk_uncommon	Nighthawk Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_oni	Oni Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_oni_cosmetic	Oni Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_cn_oni_epic_skyland	Expedition Suit Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	Glowing Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_legs_cn_oni_rare	Oni Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_oni_rare_skyland	Expedition Suit Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	Sparkling Skyland expedition light armor, enhanced with Tekbrid Essotech.
+armor_legs_cn_oni_skyland	Expedition Suit Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	Light armor designed for Zenith's Skyland expedition.
+armor_legs_cn_oni_uncommon	Oni Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_oni_uncommon_skyland	Expedition Suit Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	Glinting Skyland expedition light armor, enhanced with Essodust.
+armor_legs_cn_pirateoctopus	Corsair's Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_pirateoctopus_epic	Corsair's Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_pirateoctopus_rare	Corsair's Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_pirateoctopus_uncommon	Corsair's Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_soulless	Soulless Chausses	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_soulless_epic	Soulless Chausses	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_soulless_rare	Soulless Chausses	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_soulless_uncommon	Soulless Chausses	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_streetwear	Streetwear Trousers	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_streetwear_epic	Streetwear Trousers	ARMOR	EPIC	False	0	0	100	0	0	0	True	
+armor_legs_cn_streetwear_rare	Streetwear Trousers	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_streetwear_uncommon	Streetwear Trousers	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_toxicalchemist	Alchemist's Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_toxicalchemist_rare	Alchemist's Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_toxicalchemist_uncommon	Alchemist's Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_twilight_legendary	Bowmaster's Legplates	ARMOR	LEGENDARY	False	0	3	110	3	0	0	True	
+armor_legs_cn_viperassassin	Viper Assassin's Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_viperassassin_epic	Viper Assassin's Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_viperassassin_uncommon	Viper Assassin's Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_cn_waveform	Waveform Trousers	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_cn_waveform_epic	Waveform Trousers	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_cn_waveform_rare	Waveform Trousers	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_cn_waveform_uncommon	Waveform Trousers	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_acolyte	Windsong Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_acolyte_epic	Windsong Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_acolyte_epic_skyland	Expedition Garb Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_legs_em_acolyte_rare	Windsong Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_acolyte_rare_skyland	Expedition Garb Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	Sparkling Skyland expedition mage's wear, enhanced with Tekbrid Essotech.
+armor_legs_em_acolyte_skyland	Expedition Garb Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	Mage's wear designed for Zenith's Skyland expedition.
+armor_legs_em_acolyte_uncommon	Windsong Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_acolyte_uncommon_skyland	Expedition Garb Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	Glinting Skyland expedition mage's wear, enhanced with Essodust.
+armor_legs_em_ancientpriest_epic	Ancient Priest's Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_desert	Demon Leggings	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_desert_epic	Demon Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_desert_rare	Demon Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_desert_uncommon	Demon Leggings	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_dungeon1_epic	Geomancer's Leggings	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_dungeon3_epic	Leggings of the Ancient Magician	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_dungeon3_rare	Leggings of the Ancient Magician	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_dungeon_rare	Geomancer's Leggings	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_enchanted	Enchanted Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_enchanted_epic	Enchanted Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_enchanted_rare	Enchanted Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_enchanted_uncommon	Enchanted Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_essotech_epic	Essotech Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	Mage's wear, enhanced with the purest Essotech.
+armor_legs_em_essotech_legendary	Essotech Leg Wraps	ARMOR	LEGENDARY	False	0	3	120	3	0	0	True	
+armor_legs_em_gaia	Leg Armor - Gaia	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_kitsune_epic	Kitsune Pants	ARMOR	EPIC	False	0	0	100	0	0	0	True	
+armor_legs_em_kitsune_legendary	Kitsune Pants (Legendary)	ARMOR	LEGENDARY	False	0	0	100	0	0	0	True	
+armor_legs_em_owl_epic	Feathered Breeches of the Astromancer	ARMOR	LEGENDARY	False	0	0	100	0	0	0	True	
+armor_legs_em_reader	Galian Legwraps	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_reader_cosmetic	Galian Legwraps	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_em_reader_epic	Galian Legwraps	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_reader_rare	Galian Legwraps	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_reader_uncommon	Galian Legwraps	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_regal	Leg Armor - Regal	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_sage	Leg Armor - Sage	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_shroud	Initiate's Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_shroud_epic	Initiate's Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_shroud_rare	Initiate's Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_twilight_legendary	Tome Keeper's Leg Wraps	ARMOR	LEGENDARY	False	0	3	110	3	0	0	True	
+armor_legs_em_wanderer_epic	Pantaloons of the Wandering Wizard	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_waverider	Waverider Pants	ARMOR	COMMON	False	0	0	80	0	0	0	True	
+armor_legs_em_waverider_epic	Waverider Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_waverider_instance_epic	Waverider Pants	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_em_waverider_rare	Waverider Pants	ARMOR	RARE	False	0	0	90	0	0	0	True	
+armor_legs_em_waverider_uncommon	Waverider Pants	ARMOR	UNCOMMON	False	0	0	85	0	0	0	True	
+armor_legs_em_woodland_epic	Primalist's Breeches	ARMOR	EPIC	False	0	0	95	0	0	0	True	
+armor_legs_exiled_cosmetic	Exiled Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_mika_cosmetic	Zenithean Officer Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_n_beaterv1_cosmetic	Uuiccs Maene	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_n_beaterv2_cosmetic	Ntywyl's Pants	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_n_founder_cosmetic	Founder's Pants	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_n_ogfounder_cosmetic	OG Founder's Pants	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_navarre_cosmetic	Navarre Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_pirate_cosmetic	Pirate Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_protector_cosmetic	Protector Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_reimagined_desert	Chausses	ARMOR	COMMON	False	0	0	0	0	0	0	True	Chausses
+armor_legs_reimagined_starter	Squire's Leggings	ARMOR	COMMON	False	0	0	8	0	0	0	True	
+armor_legs_reimagined_unique_S1_cosmetic	Branded Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_shin_cosmetic	Shinji Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_shroud_cosmetic	Shroud Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+armor_legs_streetwear_cosmetic	Neowear Pants	ARMOR	COMMON	False	0	0	0	0	0	0	True	
+armor_legs_toxicalch_cosmetic	Toxic Alchemist Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+b1_shark_tooth	Shark Tooth	QUEST	COMMON	True	50	0	0	0	0	0	False	A shark's tooth, it contains a great concentration of essence, especially useful when ground up for powder and used in crafting.
+b2_gold_doubloon	Gold Doubloon	QUEST	COMMON	True	50	0	0	0	0	0	False	This shiny doubloon was recently rescued from a former pirate's treasure chest.
+b3_water_droplet	Water Droplet	QUEST	COMMON	True	50	0	0	0	0	0	False	A little droplet of valuable essence filled water, taken from a slain Water Elemental
+banana	Banana	CRAFTING	COMMON	False	0	0	0	0	0	0	False	
+beach_elite_leveling_guarenteedEpic_bundle_item	Epic Beach Equipment - Level 30	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random Epic Beach equipment. 
+beach_elite_leveling_guarenteedRare_bundle_item	Rare Beach Equipment - Level 30	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random rare Beach equipment.
+biome_beach_primal_pearl	Primal Pearl	QUEST	COMMON	True	50	0	0	0	0	0	False	Utilized to create powerful equipment at Synthesis Stations.  You can FEEL the rage and fury contained within this swirling pearl.
+biome_desert_ember_core	Ember Core	QUEST	COMMON	True	50	0	0	0	0	0	False	Utilized to create powerful equipment at Synthesis Stations.  This mysterious core contains the power that keeps the ancient automotons active.
+biome_forest_essence_seed	Essence Seed	QUEST	COMMON	True	50	0	0	0	0	0	False	Utilized to create powerful equipment at Synthesis Stations.  This small seed of essence contains the power of a new universe. 
+biome_mountain_mountain_heart	Mountain Heart	QUEST	COMMON	True	50	0	0	0	0	0	False	Utilized to create powerful equipment at Synthesis Stations.  This seemingly nondescript piece of rock is warm and gently pulses in your hand, almost like you hold the heart of the mountain. 
+biome_plains_dancing_spark	Dancing Spark	QUEST	COMMON	True	50	0	0	0	0	0	False	Utilized to create powerful equipment at Synthesis Stations.  This spark contains the very essence of the plains, the dancing trees, swaying grass and the very stars sparkling overhead. 
+bm_f_mid_chest	BM Female Mid Chest	ARMOR	COMMON	False	0	0	5	0	0	0	True	
+bm_f_mid_feet	BM Female Mid Feet	ARMOR	COMMON	False	0	0	3	0	0	0	True	
+bm_f_mid_hands	BM Female Mid Hands	ARMOR	COMMON	False	0	0	3	0	0	0	True	
+bm_f_mid_legs	BM Female Mid Legs	ARMOR	COMMON	False	0	0	5	0	0	0	True	
+bm_m_low_chest	BM Male Low Chest	ARMOR	COMMON	False	0	0	4	0	0	0	True	
+bm_m_low_feet	BM Male Low Feet	ARMOR	COMMON	False	0	0	3	0	0	0	True	
+bm_m_low_hands	BM Male Low Hands	ARMOR	COMMON	False	0	0	2	0	0	0	True	
+bm_m_low_legs	BM Male Low Legs	ARMOR	COMMON	False	0	0	4	0	0	0	True	
+bo_staff	Bo-Kama (OG)	WEAPON	COMMON	False	0	250	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee attacks and defense.
+bugjar_001	Pandowl	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A Pandowl captured within a small jar.
+bugjar_Kojika	Kojika Jar	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Kojika.
+bugjar_beetle1	Burroweetle	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Burroweetle.
+bugjar_beetle1-rare	Dazzling Burroweetle	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Burroweetle.
+bugjar_beetle2	Gemcrusher	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Gemcrusher.
+bugjar_beetle2-rare	Dazzling Gemcrusher	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Gemcrusher.
+bugjar_beetle3	Rockroach	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Rockroach.
+bugjar_beetle3-rare	Dazzling Rockroach	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling  Rockroach.
+bugjar_beetle4	Royal Scarab	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Royal Scarab.
+bugjar_beetle4-rare	Dazzling Royal Scarab	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Royal Scarab
+bugjar_butterfly1	Faeriefly	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Faeriefly.
+bugjar_butterfly1-rare	Dazzling Faeriefly	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Faeriefly.
+bugjar_butterfly2	Amara's Wings	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Amara's Wings.
+bugjar_butterfly2-rare	Dazzling Amara's Wings	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Amara's Wings.
+bugjar_dodo	Bumblewing	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Bumblewing.
+bugjar_dodo-rare	Dazzling Bumblewing	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Bumblewing.
+bugjar_dragonfly1	Wyveria	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Wyveria.
+bugjar_dragonfly1-rare	Dazzling Wyveria	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Wyveria.
+bugjar_dragonfly2	Dragonflutter	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dragonflutter.
+bugjar_dragonfly2-rare	Dazzling Dragonflutter	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Dragonflutter.
+bugjar_empty	Creature Trap Orb	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This creature capturing device hums and crackles with an aetherial energy.
+bugjar_fallenfriend	Fallen Friend	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Fallen Friend.
+bugjar_fallenfriend-rare	Dazzling Fallen Friend	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Fallen Friend.
+bugjar_grasshopper	Beetle Jar	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Beetle.
+bugjar_jellypuff	Twilight Jellypuff	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Twilight Jellypuff.
+bugjar_jellypuff-rare	Dazzling Twilight Jellypuff	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Twilight Jellypuff.
+bugjar_jellypuffvariant	Grasslands Jellypuff	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Grasslands Jellypuff.
+bugjar_jellypuffvariant-rare	Dazzling Grasslands Jellypuff	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Grasslands Jellypuff.
+bugjar_mosquito	Dragonfly Jar	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dragonfly.
+bugjar_pandowl1	Pandowl	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Pandowl.
+bugjar_pandowl1-Rare	Dazzling Pandowl	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Pandowl.
+bugjar_tigercub	Stripetail Cub	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Stripetail Cub.
+bugjar_tigercub-rare	Dazzling Stripetail	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Stripetail.
+bugjar_worm1	Waddler	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Waddler.
+bugjar_worm1-rare	Dazzling Waddler	CRAFTING	COMMON	True	100	0	0	0	0	0	False	A captured Dazzling Waddler.
+building_arc_basic_ceiling01	Ceiling	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A basic tile ceiling section.
+building_arc_basic_column01	Column 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative column.
+building_arc_basic_column02	Column 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative column.
+building_arc_basic_column03	Column 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative column.
+building_arc_basic_door_double	Door, Double	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	Cosmetic double doors.
+building_arc_basic_door_single	Door	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A cosmetic door.
+building_arc_basic_doorway_double2	Doorway, Double 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A double doorway frame.
+building_arc_basic_doorway_double3	Doorway, Double 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A double doorway frame and wall.
+building_arc_basic_doorway_single1quarter	Doorway 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A single doorway frame.
+building_arc_basic_doorway_single2	Doorway 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A doorway frame and wall.
+building_arc_basic_doorway_single3	Doorway 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A doorway frame and wall.
+building_arc_basic_floor01	Floor	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A basic wooden floor section.
+building_arc_basic_wall_corner	Wall, Corner	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A wall corner.
+building_arc_basic_wall_straight	Wall	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A wall section.
+building_arc_basic_wall_straight_half	Wall, Half	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A narrow wall section.
+building_arc_basic_wall_window01	Window 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A barred window and wall.
+building_arc_basic_wall_window02	Window 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A barred window and wall.
+building_arc_basic_wall_window03	Window 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A full window.
+building_arc_basic_window01	Window, Cosmetic 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A faux window.
+building_arc_basic_window02	Window, Cosmetic 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A faux window.
+building_cookingstation_uc	Cooking Station	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A functional Cooking Station.
+building_dec_basic_misc_book01	Book	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A single book.
+building_dec_basic_misc_book02	Book, Stack	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A stack of books.
+building_dec_basic_misc_bottle01	Bottle 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle.
+building_dec_basic_misc_bottle02	Bottle 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle.
+building_dec_basic_misc_bottle03	Bottle 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle.
+building_dec_basic_misc_bottle04	Bottle 04	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle on a stand.
+building_dec_basic_misc_bottle05	Bottle 05	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle.
+building_dec_basic_misc_bowl01	Bowl	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple bowl.
+building_dec_basic_misc_cup01	Cup	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple cup.
+building_dec_basic_misc_fork	Fork	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple utensil.
+building_dec_basic_misc_icebucket	Ice Bucket	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	An ice bucket.
+building_dec_basic_misc_icecube	Ice Cube	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	An ice cube.
+building_dec_basic_misc_inkpot	Inkpot	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	An inkpot.
+building_dec_basic_misc_knife	Knife	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple utensil.
+building_dec_basic_misc_lanterns01	Lanterns, Hanging 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	Hanging paper lanterns.
+building_dec_basic_misc_lanterns02	Lanterns, Hanging 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	Hanging paper lanterns.
+building_dec_basic_misc_musicalcube	Musicube	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A device to play music.
+building_dec_basic_misc_musicalcube_stereo	Musicube, Stereo	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A device for playing music, in stereo.
+building_dec_basic_misc_paper01	Paper	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A sheet of paper.
+building_dec_basic_misc_paper02	Paper, Stack	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A stack of paper sheets.
+building_dec_basic_misc_scale	Scale	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A balance scale.
+building_dec_basic_misc_vase01	Vase 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_misc_vase02	Vase 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_misc_vase03	Vase 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_misc_vase04	Vase 04	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_misc_vase05	Vase 05	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_misc_wineglass	Glass, Wine	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A wine glass.
+building_dec_basic_panel01	Panel 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative panel.
+building_dec_basic_panel02	Panel 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative panel.
+building_dec_basic_plant01	Plant 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative plant.
+building_dec_basic_plant02	plant 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative plant.
+building_dec_basic_plant03	Plant 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative plant.
+building_dec_basic_plate01	Plate	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple plate.
+building_dec_basic_rug01	Rug	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative rug.
+building_dec_basic_vase06	Vase 06	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_vase07	Vase 07	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_vase08	Vase 08	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_vase09	Vase 09	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative vase.
+building_dec_basic_wallpicture02	Wall Scroll 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative wall hanging.
+building_dec_basic_winebottle	Bottle 06	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A bottle.
+building_duodraconis_bedroomsetd_picturebanner	Wall Scroll 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative wall hanging.
+building_furn_academy_flag_green	Flag Stand	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A Zenith Academy flag stand.
+building_furn_basic_bar01	Bar 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A straight bar section.
+building_furn_basic_bar02	Bar 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A curved bar section.
+building_furn_basic_bed_double01	Bed 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A double bed.
+building_furn_basic_bed_double02	Bed 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A double bed.
+building_furn_basic_bed_double03	Bed 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative double bed.
+building_furn_basic_bookcase01	Bookcase 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A wide bookcase.
+building_furn_basic_bookcase02	Bookcase 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A tall, narrow bookcase.
+building_furn_basic_cabinets01	Cabinet 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A closed cabinet.
+building_furn_basic_cabinets02	Cabinet 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	An open cabinet.
+building_furn_basic_chair01	Chair 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple chair.
+building_furn_basic_chair02	Chair 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A cushioned chair.
+building_furn_basic_chair03	Chair 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A frame chair.
+building_furn_basic_chair04	Stool	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple stool.
+building_furn_basic_divider_full	Divider	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A decorative divider.
+building_furn_basic_divider_half	Divider, Half	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A narrow decorative divider.
+building_furn_basic_dresser01	Dresser 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A dresser.
+building_furn_basic_dresser02	Dresser 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A narrow dresser.
+building_furn_basic_lamp_ceiling01	Lamp, Ceiling	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A hanging circular lamp.
+building_furn_basic_lamp_ceiling02	Lamp, Ceiling 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A hanging conical lamp.
+building_furn_basic_lamp_floor01	Lamp, Floor	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A standing candelabra.
+building_furn_basic_lamp_table	Lamp, Table	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A paper table lamp.
+building_furn_basic_lamp_wall	Lamp, Wall	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A paper wall lamp.
+building_furn_basic_nightstand01	Nightstand	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple nightstand.
+building_furn_basic_shelf01	Shelf 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A single wall shelf.
+building_furn_basic_shelf02	Shelf 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A single wall shelf.
+building_furn_basic_shelf03	Shelf 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A square wall shelf.
+building_furn_basic_shelf04	Shelf 04	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A square wall shelf.
+building_furn_basic_shelf05	Shelf 05	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A square wall shelf.
+building_furn_basic_sofa01	Sofa 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A simple sofa.
+building_furn_basic_sofa02	Sofa 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A high-backed sofa.
+building_furn_basic_sofa02_backless	Sofa 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A backless sofa.
+building_furn_basic_table01	Table 01	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A long table.
+building_furn_basic_table02	Table 02	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A long table.
+building_furn_basic_table03	Table 03	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A long, low table.
+building_furn_basic_table04	Table 04	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A square table.
+building_group_prototype_room_3x3	Building Group — Prototype Room 3x3	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_group_prototype_room_3x5	Building Group — Prototype Room 3x5	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_power_dumplingsspicy	Essential Mushroom Dumplings	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_power_esmek_chunk	Artifact, Essotech 01	BUILDING_COMPONENT	UNCOMMON	True	0	0	0	0	0	0	False	
+building_power_hookshotanchor	Lamp, Essotech 03	BUILDING_COMPONENT	RARE	True	0	0	0	0	0	0	False	
+building_power_magitek_arch1	Artifact, Essotech 02	BUILDING_COMPONENT	RARE	True	0	0	0	0	0	0	False	
+building_power_magitek_lantern	Lamp, Essotech 01	BUILDING_COMPONENT	UNCOMMON	True	0	0	0	0	0	0	False	
+building_power_magitek_lantern2	Lamp, Essotech 02	BUILDING_COMPONENT	RARE	True	0	0	0	0	0	0	False	
+building_power_magitek_sphere1	Artifact, Essotech Sphere	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_power_noodleseggplant	Essential Nasu Nabe	BUILDING_COMPONENT	UNCOMMON	True	0	0	0	0	0	0	False	
+building_prototype_bed_a	Building — Prototype Bed A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_bed_b	Building — Prototype Bed B	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_block_1x1	Building — Prototype Block 1x1	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_bookshelf_1	Building — Prototype Book Shelf	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	<color=#888>Effects</color> — It buffs!
+building_prototype_booth_a	Building — Prototype Booth A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_bridge_wood	Building — Prototype Bridge (Wood)	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_carpet_a	Building — Prototype Carpet A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_carpet_b	Building — Prototype Carpet B	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_chair_a	Building — Prototype Chair A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_column_4	Building — Prototype Column 4	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_column_5	Building — Prototype Column 5	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_doorway_1	Building — Prototype Doorway 1	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_dresser_a	Building — Prototype Dresser A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_floor_a	Building — Prototype Floor A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_floor_b	Building — Prototype Floor B	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_flower_5	Building — Prototype Flower 5	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_lantern_1	Building — Prototype Lantern 1	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_lantern_2	Building — Prototype Lantern 2	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_lantern_3	Building — Prototype Lantern 3	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_loo_a	Building — Prototype Loo A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_mirror_a	Building — Prototype Mirror A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_ramen_2	Building — Prototype Ramen 2	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_roof_a	Building — Prototype Roof A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_stairs_quarter_dock	Building — Prototype Stair (Dock, Quarter)	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_succulent_2	Building — Prototype Succulent 2	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_table_a	Building — Prototype Table A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_table_bedroom_a	Building — Prototype Table Bedroom A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_wall	Building — Prototype Wall	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_wall_corner	Building — Prototype Wall Corner	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_wall_divider	Building — Prototype Wall Divider	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_wall_panel	Building — Prototype Wall Panel	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_wall_window	Building — Prototype Wall Window	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_prototype_window_a	Building — Prototype Window A	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	
+building_util_basic_light_crystal_medium	Light Crystal	BUILDING_COMPONENT	COMMON	True	0	0	0	0	0	0	False	A light-emitting crystal; may be colored.
+catcher	Catcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	
+consumable_portalPotion	Portal Potion	CONSUMABLE	COMMON	True	15	0	0	0	0	0	True	One portaly potion, used to warp back to the City.
+consumable_potion_health_small	Small Health Potion	CONSUMABLE	COMMON	True	64	0	0	25	0	0	True	The most standard item in any MMO ever.
+consumable_recipe_jordan_cookie	Recipe - Cookie	CONSUMABLE	LEGENDARY	False	0	0	0	0	0	0	False	A simple recipe, for a simple, but delicious cookie
+consumable_recipe_roast_chicken	Recipe - Roast Chik'n HD	CONSUMABLE	LEGENDARY	False	0	0	0	0	0	0	False	Use this to learn the COOK_ROAST_CHICKEN skill.
+crafting_cooking_fuel_basic	Basic Cooking Fuel	CRAFTING	COMMON	True	100	0	0	0	0	0	False	Use this fuel to keep your Cooking Station up and running.
+crafting_cooking_fuel_mega	Mega Cooking Fuel	CRAFTING	EPIC	True	100	0	0	0	0	0	False	Very flammable. Will definitely elevate your workflow.
+crafting_cooking_fuel_super	Super Cooking Fuel	CRAFTING	RARE	True	100	0	0	0	0	0	False	Better than basic.
+crafting_ore_diamond	Diamond	CRAFTING	LEGENDARY	True	64	0	0	0	0	0	False	
+currency_CosmeticEvent1	Neowear Coin	QUEST	COMMON	True	999	0	0	0	0	0	False	A coin that can be redeemed for service towards Zenith.  Utilized to create the cosmetic set "Neowear"
+currency_CosmeticEvent2	Sunshine Coin	QUEST	COMMON	True	999	0	0	0	0	0	False	A coin that can be redeemed for service towards Zenith.  Utilized to print the cosmetic set "Sunshine"
+currency_Reimagined_BossSummonToken	Shard of Telos	QUEST	COMMON	True	999	0	0	0	0	0	False	Used to summon tougher boss!
+currency_Reimagined_ChestToken_1	Corrupted Essence	QUEST	COMMON	True	999	0	0	0	0	0	False	Used to unlock chests!
+currency_customization0	Customization Ticket	QUEST	COMMON	True	999	0	0	0	0	0	False	A ticket used for character customization.
+currency_invasion_vanilla	Mark of Sidion	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to create epic equipment.  The sigil calls out to you, yet is ice cold to the touch.
+currency_reroll	Optima Orb	QUEST	COMMON	True	999	0	0	0	0	0	False	An orb filled with mysterious shifting energy. Utilized to change the properties of equipment.
+currency_season0	Radiant Crest	QUEST	COMMON	True	999	0	0	0	0	0	False	A valuable currency coveted by Zenithean elite. Can be synthesized into many different resources.
+d1_fire_seed	Fire Seed	QUEST	COMMON	True	50	0	0	0	0	0	False	This small seed of fiery essence is highly sought after by essence users.
+d2_chimera_feather	Chimera Feather	QUEST	COMMON	True	50	0	0	0	0	0	False	A feather, filched from the famous Desert Chimera.
+d3_automaton_cog	Automaton's Cog	QUEST	COMMON	True	50	0	0	0	0	0	False	This essential piece of the machinery reminds you of your heroics, a major cog in a great story.
+dingbo_pet	Dingbo Pet	NONE	COMMON	False	0	0	0	0	0	0	False	Check the Summoning page to summon Dingbo! (YOU MAY SAFELY DISCARD THIS ITEM.)
+elemental_projectilelauncher	Initiate's Elemental Projectile Launcher	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_alioth	Alioth's Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Alioth´s very own Projectile Launcher
+elemental_projectilelauncher_anson	Anson's Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Anson´s very own Projectile Launcher
+elemental_projectilelauncher_ashes	Ashes Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Ashes very own Projectile Launcher
+elemental_projectilelauncher_blaster	Projectile Launcher (Blaster)	WEAPON	COMMON	False	0	0	0	0	0	0	True	Variant of projectile launcher that looks like a blaster.
+elemental_projectilelauncher_chaosworld	Chaosworld´s Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Chaosworld´s very own Projectile Launcher
+elemental_projectilelauncher_desert	Demon Catalyst	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_desert_epic	Primalist's Catalyst	WEAPON	EPIC	False	0	40	0	0	0	0	True	
+elemental_projectilelauncher_desert_rare	Demon Catalyst	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_desert_uncommon	Demon Catalyst	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	
+elemental_projectilelauncher_disc	Projectile Launcher (Disc)	WEAPON	COMMON	False	0	0	0	0	0	0	True	Variant of projectile launcher that looks like a disc launcher on top of the arm.
+elemental_projectilelauncher_disc2	Projectile Launcher (Disc 2)	WEAPON	COMMON	False	0	0	0	0	0	0	True	Variant of projectile launcher that looks like a disc launcher on top of the arm.
+elemental_projectilelauncher_dungeon1_epic	Geomancer's Catalyst (Epic)	WEAPON	EPIC	False	0	37	0	0	0	0	True	
+elemental_projectilelauncher_dungeon1_rare	Geomancer's Catalyst	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_dungeon3_rare	Catalyst of the Ancient Magician	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_enchanted	Enchanted Amplifier	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_enchanted_legendary	Launcher of Unlimited Potential	WEAPON	LEGENDARY	False	0	40	0	0	0	0	True	The launcher's hum causes the hairs on your neck to rise, like a beast intimidating its prey.
+elemental_projectilelauncher_epic_skyland_citadel	Essotech Launcher	WEAPON	EPIC	False	0	40	0	0	0	0	True	Essotech Launcher forged from the vast power found within The Citadel
+elemental_projectilelauncher_level2	Galian Catalyst	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_level2_rare	Galian Catalyst	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_level2_rare_DEPRECATED	Galian Catalyst (Rare)	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_level2_uncommon	Galian Catalyst	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	
+elemental_projectilelauncher_level4	Enchanted Elemental Projectile Launcher	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_level4_DEPRECATED	Enchanted Elemental Projectile Launcher (DEPRECATED)	WEAPON	COMMON	False	0	0	160	0	0	0	True	
+elemental_projectilelauncher_level4_rare	Enchanted Elemental Projectile Launcher	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_level4_uncommon	Enchanted Elemental Projectile Launcher	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	
+elemental_projectilelauncher_lunikc	Lunikc´s Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Lunikc´s very own Projectile Launcher
+elemental_projectilelauncher_machetec	Machetec's Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Machetec´s very own Projectile Launcher
+elemental_projectilelauncher_mirthful	Mirthful's Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Mirthful's very own Projectile Launcher
+elemental_projectilelauncher_newns	Newns's Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Newns's  very own Projectile Launcher
+elemental_projectilelauncher_shuri	Projectile Launcher (Shuri)	WEAPON	COMMON	False	0	0	0	0	0	0	True	Variant of projectile launcher that looks more like Shuri from Black Panther.
+elemental_projectilelauncher_twilight_epic	Lich's Bane	WEAPON	EPIC	False	0	42	5	10	0	0	True	This ancient weapon was hidden away in the Tome Keeper's quarters. It used to belong to the wisest and most knowledgable of them all, before his downfall.
+elemental_projectilelauncher_waverider	Waverider's Cannon	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_waverider_epic	Waverider's Cannon	WEAPON	EPIC	False	0	40	0	0	0	0	True	
+elemental_projectilelauncher_waverider_rare	Waverider's Cannon	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_waverider_uncommon	Waverider's Cannon	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	
+elemental_projectilelauncher_windsong	Windcaller's Instrument	WEAPON	COMMON	False	0	25	0	0	0	0	True	
+elemental_projectilelauncher_windsong_epic_skyland	Expedition Launcher	WEAPON	EPIC	False	0	34	0	0	0	0	True	A sparkling Skyland expedition launcher, enhanced with Tekbrid Essotech.
+elemental_projectilelauncher_windsong_rare	Windcaller's Instrument	WEAPON	RARE	False	0	32	0	0	0	0	True	
+elemental_projectilelauncher_windsong_rare_skyland	Expedition Launcher	WEAPON	RARE	False	0	32	0	0	0	0	True	A sparkling Skyland expedition launcher, enhanced with Tekbrid Essotech.
+elemental_projectilelauncher_windsong_skyland	Expedition Launcher	WEAPON	COMMON	False	0	25	0	0	0	0	True	Mage's armament designed for Zenith's Skyland expedition.
+elemental_projectilelauncher_windsong_uncommon	Windcaller's Instrument	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	
+elemental_projectilelauncher_windsong_uncommon_skyland	Expedition Launcher	WEAPON	UNCOMMON	False	0	28	0	0	0	0	True	A glinting Skyland expedition launcher, enhanced with Essodust.
+empty	empty	NONE	COMMON	False	0	0	0	0	0	0	False	yay
+enhancement_dust_basic	Basic Enhancement Dust	CRAFTING	COMMON	True	64	0	0	0	0	0	False	Used to enhance items from level 1-5.
+enhancement_dust_basic_reimagined	Basic Enhancement Dust	CRAFTING	COMMON	True	64	0	0	0	0	0	False	Used to enhance items.
+enhancement_dust_mega	Mega Enhancement Dust	CRAFTING	EPIC	True	64	0	0	0	0	0	False	Used to enhance items from levels 9-10.
+enhancement_dust_mega_reimagined	Mega Enhancement Dust	CRAFTING	EPIC	True	64	0	0	0	0	0	False	Used to enhance items.
+enhancement_dust_super	Super Enhancement Dust	CRAFTING	RARE	True	64	0	0	0	0	0	False	Used to enhance from levels 5-8.
+enhancement_dust_super_reimagined	Super Enhancement Dust	CRAFTING	RARE	True	64	0	0	0	0	0	False	Used to enhance items.
+f1_amaras_children_key	Amarite Prisoner's Key	QUEST	COMMON	True	50	0	0	0	0	0	False	A key used to free prisoners held by the amarites
+f1_amaras_children_key_DEPRECATED	Amarite Prisoner's Key	QUEST	COMMON	True	50	0	0	0	0	0	False	A key used to free prisoners held by the amarites
+f1_trophy_bow	Rivu Headband	QUEST	COMMON	True	50	0	0	0	0	0	False	A headband that counts as a trophy that the Khiren will surely reward you for
+f2_wolf_fang	Essence Wolf's Fang	QUEST	COMMON	True	50	0	0	0	0	0	False	The fang of an Essence Wolf that you are pretty sure you had to remove from your leg at one time.
+f3_ent_leaf	Ent Leaf	QUEST	COMMON	True	50	0	0	0	0	0	False	This leaf has been stripped from the branch of a former walking tree
+fishing_rod	Fishing Rod	WEAPON	COMMON	False	0	0	0	0	0	0	True	
+food_AgedCheeseKatta	Aged Cheese Katta	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	These delicately prepared noodles are thin, savory, and smothered in a delicious cheese sauce.
+food_CakeCelebration	Celebration Cake	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A celebratory cake, which may be given to friends!
+food_CheesyKelpSticks	Cheesy Kelp Sticks	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	These breadsticks contain the perfect ratio of bread, cheese and kelp. 
+food_CoinWinter	Winter Coin	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	A foil-wrapped chocolate coin, celebrating winter, that can be eaten or exchanged for rewards.
+food_CookieWinter	Winter Cookie	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A sweet snack to celebrate Zenith's survival!
+food_CupcakeLovely	Lovely Cupcake	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A lovely cupcake, which may be given to friends!
+food_DumplingsSpicy	Spicy Mushroom Dumplings	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	Spicy 'n' shroomy. "Serving size, one?" Yeah, right. Just eat all three!
+food_EmeraldCitySalad	Emerald City Salad	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This salad is green. Everything it is green. It is also very good for you.
+food_FlamingFigDrops	Haco's Flaming Fig Drops	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	These sweet fig drops also pack a bit of heat. They might not actually be on fire, but they taste like it.
+food_NoodlesBasicCarrot	Basic Carrot Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A basic bowl of noodles containing cooked carrots
+food_NoodlesBasilMushroom	Basil Mushroom Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A delicious bowl of Basil Mushroom Noodles
+food_NoodlesCilantro	Cilantro Noodles	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	Noodles with a dash of Cilantro
+food_NoodlesCilantroMushroom	Cilantro Mushroom Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A delicious noodle dish made with cilantro and mushrooms
+food_NoodlesEggplant	Nasu Nabe	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A spicy hotpot loaded with mushrooms, cabbage, and... eggplant?!
+food_NoodlesRosemary	Rosemary Noodles	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	Noodles with a dash of Rosemary
+food_NoodlesRosemaryRareMushroom	Rare Mushroom Rosemary Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	Rosemary Noodles with slices of sauted Rare Mushroom
+food_NoodlesRosemarySourCarrot	Sour Carrot Rosemary Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A slightly sour rosemary noodle dish served with carrots
+food_NoodlesRosemaryVeggieFeast	Rosemary Noodle Veggie Feast	CONSUMABLE	COMMON	True	5	0	0	0	0	0	True	An enormous buffet of rosemary noodles and vegetables. Feeds 10!
+food_NoodlesWinter	Winter Noodles	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	Warm Winter Noodles, to keep you cozy 'n' content.
+food_PineappleEssenceDrops	Pineapple Essence Drops	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	These sweet, yet tart pineapple drops glow with an inner power. Probably due to the Radiant Pinapples and Liquid Essence used in their creation.
+food_PomegranateKelpSmoothie	Pomegranate Kelp Smoothie	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	Due to the nature of pomegrantes, this smoothie sometimes has a bit of a crunch to it. The kelp adds some smoothness to the texture and a little bit of that ocean-breeze taste.
+food_RaidChips	Chips	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A snack fit for the bravest Agents. Only consumable in instanced dungeons and raids.
+food_SmoothieAppleJuice	Apple Juice Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A refreshing smoothie made of apples and sugar.
+food_SmoothieBugJuice	Bug Juice Smoothie	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	It is hard to believe that this smoothie could be so delicious. Once you get past the small wings and crunchy floating bits...
+food_SmoothieDragonFruit	A Dragonfruit Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A delicious Dragonfruit Smoothie
+food_SmoothieFlamingPineapple	Flaming Pineapple Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A fresh pineapple smoothie with a twist: It's on FIRE!
+food_SmoothieFruitOnTheBeach	Fruit-on-the-Beach Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A cool, refreshing smoothie that reminds you of that time on the beach...
+food_SmoothieGreenSmash	Green Smash Smoothie	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	For some reason, this smoothie makes you angry every time you drink it. Must be because it is so healthy and good for you.
+food_SmoothieOrangeCheesecake	Orange-Cheesecake Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	An interesting mix of fruit, this one - it tastes like an orange, with some of the consistency of a cheesecake. How odd!
+food_SmoothieOrangeCreamsicle	Orange Creamsicle Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A fantastic smoothie made from fresh squeezed (or chopped!) Oranges and a dash of creamy milk
+food_SmoothieOrangeRabbit	Orange Rabbit Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A smoothie mixing the deliciousness of a fresh orange and the healthiness of a carrot.
+food_SmoothiePeach	Peach Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	An easy-to-create and easy-to-drink smoothie with the taste of fresh peaches.
+food_SmoothieSunsetDragon	Sunset Dragon Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A delicious smoothie that reminds you of a sunset on the beach. While hanging out with a fire-breathing dragon!
+food_SmoothieTropicalSunrise	Tropical Sunrise Smoothie	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A refreshing mix of many of the fruits you have found in the world of Zenith
+food_SmoothieWinter	Winter Nog	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	Will keep you warm on the coldest winter nights.
+food_SnackCrunchyCritterSnack	Crunchy Critter Snack	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	Critters and sugar equals Candy... right?! Get a boost with this surprisingly delicious snack.
+food_SnackCrunchyDragonDrops	Crunchy Dragon Drops Snack	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This crunchy candy was made with naturally sourced critters - and some sugar! You'd think it is spicy because of it's name... but it isn't.
+food_SpicyCaterpillarRoll	Spicy Caterpillar Roll	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This fancy food dish is made from noodles, critters and some carrots.
+food_jordancookie	Sugar Cookie	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	A simple, yet delicious sugar cookie.
+food_roast_chicken	Roast Chik'n HD	CONSUMABLE	COMMON	False	0	0	0	0	0	0	True	Elevate your workflow.
+forest_elite_leveling_guarenteed_bundle_item	Rare Amarite Equipment - Level 20	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random rare Amarite equipment. 
+forest_leveling_guarenteed_bundle_item	Common Amarite Equipment - Level 15	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random common Amarite equipment.
+godstone_aether_spark	Aether Spark	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Fire piercing Aether that hits enemies for [3 % AP] damage and heal allies for [3% AP]. Can be charged up over [1.5s] increasing the power of the shot by up to [2.4X].
+godstone_airChops	Tempest Blades	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Razer sharp blades of magically imbued cyclonic air (Hold Grip and perform a slashing motion)
+godstone_airchop_cadence	Tempest Combo	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A special augment that displays sequential patterns of holographic weak points on attacked enemies, triggering effects if a sequence is completed successfully by hitting all points in the required directions. (has 5s cooldown between uses)
+godstone_amaras_radiance	Amara's Radiance	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Glow with Amara’s Radiance, increase Ability Power and Movement Speed of you and the four nearest allies within [16m radius] by [20%] for [12s]. While this is active you pulse every [3s] causing a [8m radius] light that increases foes incoming Stagger by [20%] until Staggered.
+godstone_armageddon	Armageddon	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Pull apart spacetime to unleash four Primal aether bombs. Grab with the trigger and throw them for devastating effects.
+godstone_arrow_reimagined_base	Base Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A basic arrow suitable for further enhancement. (Tap Trigger with your string hand to switch arrow types when unlocked)
+godstone_arrow_reimagined_secondary_multi	Triple Shot Arrows	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Aim assisted arrows that are great for mid to long range combat, deals 10% armor debuff that can stack up to 3 times, partially track to targets and launches a trio of arrows at once when charged. (Tap Trigger with your string hand to switch arrows)
+godstone_avengers_arc	Bloodchill Blade	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 30 Rage</color> Cleave into all enemies within an [8m arc]. Inflict [150% AP] damage instantly and [50% AP] every [2s] for the next [6s]. Slow enemies Move Speed by [40%] for the duration.
+godstone_blazing_barrier	Blazing Barrier	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 100 Mana</color> Create a [5x5m area] wall of infernal flame that lasts for [6s]. Any foe that enters is burned taking [60%] damage each [1s] over [4s]</color>
+godstone_blessed_edge	Celestial Strike	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Deal [120% AP] damage to your target then heal the lowest health ally in an [8m radius] for [60% AP]
+godstone_bloodblade	Bloodblade	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 20 Rage</color> Drive your blade into your foe dealing [120% AP] damage, healing yourself for the damage done.
+godstone_bonk	Bonk	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Ruthlessly Bash for [130% AP] damage, increasing the next Staggered duration by [10%]
+godstone_boulderdrop	Boulderdrop	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 100 Mana</color> Drop a boulder in a [3m] circle after a [1.5s] delay, dealing [200% AP] damage and [100% AP] extra stagger.
+godstone_burning_brand	Burning Brand	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 20 Rage</color> Strike for [150% AP] damage and an additional [30% AP] damage per second for [6s], and increasing incoming Stagger by [20%] until Staggered.
+godstone_champions_aura	Champion's Aura	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Inspire all allies within [10m] increasing their Armor by [10%] and Critical Strike by [5%].
+godstone_chilling_loop	Chilling Loop	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 25 Mana</color> Create a [6m radius] frozen ring around yourself, dealing [75% AP] damage and slowing enemies down by [75%] for [4s].
+godstone_cleave	Cleave	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Deal [130% AP] to all targets in a cone in front of you.
+godstone_cn_Invigorator_arrow	Invigorator Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A healing focused arrow that heals the caster for [5%HP] and deals [5%] slow (max 3 stacks) for basic arrows, and has a gravity defying piercing charged shot that deals increasing damage to enemies and increasing healing for friendles per target to a max of [6]  (Tap Trigger with your string hand to switch arrows)
+godstone_cn_backstab_sup	Forceful Strike	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Stealth based attack that deals a [100] bonus damage, heals for [35%] AP and causes a [2m] knockback lesser enemies
+godstone_cn_basicarrow_DPS	godstone_cn_basicarrow_DPS	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_cn_gadget_sup	Pulsar Bomb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A throwable gadget that pulses [5] times over [10s] once activated, healing allies and self for [15%] AP, and dealing [5%] slow to enemies caught within its [4m] radius. 
+godstone_cn_kama_cadence_sup	Sapping Slash	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A special augment that displays sequential patterns of holographic weak points on attacked enemies, triggering [20%] movement and attack speed decrease for [6s] if sequence is completed successfully by hitting all points in the required directions. (has 12s cooldown between uses)
+godstone_cn_piercing	Glacial Piercing Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Base arrows that can slow enemies and a gravity defying piercing charged shot that can pass through multiple enemies dealing increasing damage for each target hit (to a max cap of 4)
+godstone_cn_popshot_arrow	Popshot Arrows	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_cn_ranger_arrow	Ranger Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Arrows that reward skill and accuracy with bonus ammo gain through headshots, has high damage at range and a charged shot that costs 2 ammo but slows targets by 75% for 3s
+godstone_cn_seeker_arrow	Wildfire Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Aim assisted arrows that are great for mid to long range combat, deals 10% armor debuff that can stack up to 5 times, partially track to targets and launches 5 arrows at once when charged.
+godstone_cn_siphonic_arrow	Siphonic Arrows	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Basic arrows heal for [2%] HP per hit, charged arrows create a [3m] AoE that lasts for [3s] inflicts a 30% attack Speed debuff for [3s] and deals [50%] attack damage lifesteal, and [15%] AP Ally heal over 3s (1s ticks)
+godstone_cn_stacking_arrow	Stacking Arrow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	An arrow that can be stacked in an enemy and detonated by its charged shot to inflict bonus damage per arrow (to a max cap of 5)
+godstone_cn_stealth_throw	godstone_cn_stealth_throw	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_cn_vertical_ultimate_test	Grim Retribution	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A special arrow that casts a [4m wide] line that inflicts an initial [350 AP] damage, a further [400HP] damage over [6s], and [40%] slow for [6s] when loosed.
+godstone_combo	Combo	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Deal [120% AP] damage to your target and gain [20%] increased ability power for [4s]
+godstone_conjure_sword	Spectral Blades	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure magical blades that deplete Mana while active (Hold Trigger + Grip with hand facing down then twist to face up - Keep buttons held)
+godstone_consecration	Consecration	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Throw your weapon, consecrating the area where it lands creating a [6m sphere] of holy magic. Any allies in the area are immediately healed for [60% AP] and [15% AP] every second after. The field lasts for [12s].
+godstone_crimson_pool	Crimson Death	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 120 Mana</color> Invoke a [3m radius] pool of Crimson Death around yourself that grows by [25%] each second for [8s]. Enemies within take [60% AP] damage each second and have their attack lowered by [15%]. You will receive [50% AP] damage each second for [5s].
+godstone_culling_beam	Culling Beam	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Shoot a beam of death energy that deals [40% AP] damage a second, increasing up to [60% AP] over [6s].
+godstone_curse	Doom	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 30 Rage</color> Curse the target with a terrible affliction which accumulates [50%] of all damage done over [6s] or the next [6] hits, whichever happens first, then explodes for the accumulated amount in a [6m radius].
+godstone_defenders_crest	Defender's Crest	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Cleave enemies in a [6m arc] for [90% AP] damage. Gain a small amount of shield when hitting a target. 
+godstone_divine_blade	Divine Blade	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 20 Rage</color> Launch a beam of holy energy that heals all allies it passes through for [80% AP]. This effect is increased by [100%] on the first ally hit.
+godstone_double_damage	Godstone - Double Damage	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Increases the damage of the linked skill stone by 100%
+godstone_em_basiclauncher_dps	godstone_em_basiclauncher_dps	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_em_basiclauncher_sup	godstone_em_basiclauncher_sup	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_em_basiclauncher_tank	godstone_em_basiclauncher_tank	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_entropic_shield	Antimatter Shell	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 50 Mana</color> Create a barrier that absorbs [100% AP] damage. After [5s] or when the shield is depleted it explodes in a [5m radius] dealing [80% AP] damage.
+godstone_entropy_skewer	Entropy Skewer	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Channel energy into a beam of pure entropic force. For the next [6s] you deal [50% AP] every [0.5s] to enemies in a [15x3m area], draining [50%] of damage done as health and increasing their next Staggered duration by [5%] each time they are hit.
+godstone_erupting_spring	Erupting Spring	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 130 Mana</color> A spring erupts in a [7m radius] immediately healing allies for [160% AP]. The spring continues to pulse heals for [40% AP] and damages enemies for [60% AP] every [1s] for the next [6s].
+godstone_essence_drain	Scythe	GODSTONE	COMMON	False	0	0	0	0	0	0	False	 Deal [50% AP] to all targets in a cone in front of you, healing yourself for the damage done.
+godstone_ether_shift	Godstone - Ether Shift	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Deals point damage to one target at the location you aim, player teleports backwards 10 meters from the point, gain health equal to damage you did
+godstone_fast_footwork	Fast Footwork	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Dash in the direction you are currently moving. Gain [25% movespeed] for [3s] after the dash.
+godstone_fervor	Godstone - Fervor	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Strike a foe for [90% AP] and increase the potency of your Champion's Aura. For the next [5s] it increases critical hit chance by an additional [2%], this stacks [5 times].
+godstone_fireball	Magma Orb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure a ball of magma that can be thrown to explode in a [6m] radius, dealing [170% AP] damage and an additional [50% AP] in stagger damage
+godstone_firepunch	Firepunch	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure a ball of magma that can be thrown to explode in a [6m] radius, dealing [170% AP] damage and an additional [50% AP] in stagger damage
+godstone_firerain	Lightning Storm	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Call forth the power of lightning, dealing DoT while the storm is active (Hold Trigger+Grip with both hands toward the sky, then swipe down with both so hands are facing forwards
+godstone_firespark	Firespark	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Shoot small sparks of magical fire from your fingers, dealing [150% AP] damage  (Hold trigger and flick your wrist to cast)
+godstone_galeforce	Galeforce	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 50 Mana</color> Blast enemies in a [6m] cone in front of you for [125% AP damage] and knock them back [6m].
+godstone_godhands	Godhands	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Magical fists appear that allow you to parry and block attacks with ease.
+godstone_holy_fire	Holy Fire	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#39A388>Gain 5 Rage</color> Fan a wave of holy fire in front of you, igniting heathens for [30% AP] damage a second for [4s]. Each time Holy Fire deals damage gain [1 rage]. 
+godstone_inevitable_demise	Inevitable Demise	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 100 Mana</color> Pull in all enemies that are currently tethered by Spirit Burn, inflicting [180% AP] damage and [100%] additional Stagger.
+godstone_inner_flame	Godstone - Inner Flame	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Generate <color=#20c7a0>5 rage every 5 seconds</color> while out of combat.
+godstone_kama_cadence	Kama Cadence	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A special augment that displays sequential patterns of holographic weak points on attacked enemies, triggering effects if a sequence is completed successfully by hitting all points in the required directions. (has 12s cooldown between uses)
+godstone_lightning_strike	Lightning Strike	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 75 Mana</color> Call down a bolt of lightning in a [2m radius] dealing [175% AP] damage. Gain [10% Crit Chance] and [20% AP] shield for [5s].
+godstone_manabomb_hydrosplat	Hydrosplat	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure a globe of powerful aquatic energy that can be thrown to explode in a [6m] radius. Damage enemies for  [140% AP] and heal allies for [140% AP].
+godstone_marauder_dash	Ghost Step	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Dash in the direction you are currently moving. This ability has two charges. Gain [20% AP] to your Attack for [3s] stacks twice.
+godstone_massive_icicle	Massive Icicle	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 65 Mana</color> Drop a massive block of ice on your foes in a [5m] radius after a delay of [2s], dealing [150%] damage and lowering attack by [25%] for [6s]
+godstone_masterstrike_dps	Death's Dance	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Strike at your opponent's chakras. Deals single target 150% AP to 1 target, enemy takes [25% AP] every [1s] for [10s].
+godstone_masterstrike_support	Demonpurge	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Charge your sword with a bolt of holy energy dealing [200% AP] damage to all enemies in a 6M radius.
+godstone_masterstrike_tank	Rupture	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Follow up with a powerful blow that incapacitates opponents. Deals single target [150% AP] Slash Damage and slow enemy attack and movement by 30% for [4s]
+godstone_ninja_run	Ninja Run	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A swiftly silent boost of speed that lasts for 4 seconds, grants a [20%] AP boost for [3s], and heals for [10%] HP on end of activation (14s cooldown) - Does not drop you from basic stealth.
+godstone_omnistrike	Omnistrike	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Channel the fury of the Telos to destroy your foes. Do [350% AP] Damage to every enemy in a cone in front of you. Enemies affected take an additional 75% more damage when staggered.
+godstone_paladin_dash	Protector's Vow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	At the end of your dash, create a barrier that shields all allies within [6m sphere] for [100% AP] that drains over [10s].
+godstone_paladin_horizontal_slash	Godstone - Paladin Horizontal Slash	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_paladin_vertical_slash	Godstone - Paladin Vertical Slash	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Vertical Slash adds a burning rune to the enemy for 18s, and heals any champions for 20% of the dealt damage.
+godstone_perfect_parry	Godstone - Perfect Parry	GODSTONE	COMMON	False	0	0	0	0	0	0	False	This godstone grants you the Perfect Parry passive ability, which allows Tanks to completely nullify damage when blocking.
+godstone_pierce	Sunder	GODSTONE	COMMON	False	0	0	0	0	0	0	False	 Brutally strike for [130% AP] damage, increasing the Staggered damage multiplier by [10%].
+godstone_piercing_magic	Essence Spear	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A sharp projectile of pure crystalline essence capable of piercing through enemies (Hold Trigger+Grip and perform a forwards punching motion)
+godstone_pillar_of_earth	Pillar of Earth	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Create an earthen explosion that knocks back all targets in a [5m] radius, dealing [100% AP] damage. Regenerates [3%] of your mana per [1s] over 10 seconds.
+godstone_planar_traveler	Planar Traveler	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Aim a teleport arc and instantly teleport to that location. Enemies you teleport away from take [25% AP] in damage and their movement speed is slowed 10% for [3s]
+godstone_primal_conduit	Primal Conduit	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Receive passive stat boosts while in combat.
+godstone_pushing_magic	Tempest Push	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Push away your enemies with damaging tempestuous force (Hold Trigger+Grip and perform a punching motion)
+godstone_radioactive_essence_lance	Dragonslayer	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Throw your weapon to create a field of entropy that deals [70% AP] damage every second for [4s] in a [4m sphere].
+godstone_razor_disc	Foe Seeker	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Infuse your blade with lightning and drive your enemies insane. Hitting an enemy or a surface expels energy that hits up to two more nearby enemies. Each enemy hit takes [80% AP] damage and a bonus [80% AP] in threat and continues to bleed for [20% AP] damage  and [40%] threat once every [3s] for [12s]
+godstone_reaping_orb	Reaping Orb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Create an orb of entropic energythat can be thrown to explode in a [6m] radius, dealing [80% AP] damage and inflicting Spirit Burn which deals [100% AP] damage over [9s], and heals for [25%] of damage done.
+godstone_searing_shot	Searing Shot	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Blast an enemy with your projectile launcher to do damage. Gain [5%] crit for [5s] on hit.
+godstone_sentinel_dash	First in the Fray	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Dash in the direction you are currently moving. This ability has two charges. Gain 1 stamina for each enemy you hit in at [6m] radius, max of 3 stamina recovered
+godstone_sentinel_ultimate	Godstone - Sentinel Ultimate	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Grants the ultimate ability for the Sentinel Spec of Blademaster.
+godstone_shatter	Soulshatter	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 20 Rage</color> Slam downwards and deal [175% AP] damage with [100%] increased Stagger.
+godstone_skirmishers_edge	Skirmisher's Edge	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Launch your blade, dealing [160% AP] damage to enemies in a small area. If it hits an enemy reduce the cooldown on your dash by [4s].
+godstone_smokebomb	Smoke Bomb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	A special throwable gadget that explodes in a plume of smoke, removes aggro from any players in its radius of effect and puts them into stealth.
+godstone_snowball	Glacial Orb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure a throwable ball of frozen aether that grows over time. Deals [180% AP] damage, and when thrown at full size it also slows the target down by [75%] for [3s].
+godstone_staff_slam_support	Godstone - Staff Slam Support	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Slam your staff into the ground inside of an Arcane Ward to instantly <color=#20c7a0>heal</color> all allies within it.
+godstone_stickybomb	godstone_stickybomb	GODSTONE	COMMON	False	0	0	0	0	0	0	False	
+godstone_superJump	Super Jump	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Call forth the power of lightning, dealing DoT while the storm is active (Hold Trigger+Grip and punch toward the sky, then hold your hand up to continue casting)
+godstone_supernova	Godstone - Supernova	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Go to 1hp by draining all your blood in a massive explosion, dealing damage based on how much health is drained and applying 3 Spirit Burn stacks to all enemies hit. Become immune to death for 6s.
+godstone_swordChops	Light Slash	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Razer sharp blades of magically imbued cyclonic air (Hold Grip and perform a slashing motion)
+godstone_sword_taunt	Godstone - Sword Taunt	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Strike anger into the hearts of your enemies by bashing your swords together twice!
+godstone_tank_lance	Godstone - Icequake	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Reach behind your shoulder to grab an Icequake Lance. Throw it to create a field that causes massive stagger over [4s].
+godstone_tectonic_shift	Tectonic Shift	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Slam the earth with Telos’ might. Enemies in a [12x8m] area immediately take [500% AP] stagger, then for the next [4s] an effect pulses each [1s] that deals [100% AP damage]
+godstone_teleport	Divine Shift	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Aim a teleport arc and teleport instantly across the battlefield. At the end of your teleport, generate a rejuvenating blast giving [15%] mana/rage regen a second for [3s] to all within a [6m] radius
+godstone_teleport_tank	Binding Rift	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Teleports and apply Spirit Burn to all enemies within [3m]. Spirit Burn deals [100% AP] damage over [9s], and heals for [25%] of damage done.
+godstone_tenderizer	Armbreaker	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 20 Rage</color> Deal [180% AP] damage to enemies in a [12x4 Rectangle] and slow their attack speed by [30%] for [5s]
+godstone_test_addweakpoint	Backstab	GODSTONE	COMMON	False	0	0	0	0	0	0	False	An ability that deals large damage to an enemy if they are back-stabbed while you are in stealth.
+godstone_throwable_magic	Throwable Magic	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Conjure a ball of magic that deals 100% AP Damage  (Hold Trigger with your palm facing upward)
+godstone_timeslow	Timeslow	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Freeze the very air itself with a chilling blast [10m radius] around you for [10s]. All enemies inside will move and attack [75%] slower and take [60% AP] damage every [1s].
+godstone_ultimate_angelicaura	Angelic Aura	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Pulse with the power of an angelic aura, immediately heal self, replenish full Mana and gain [100% AP] bonus for [20s] upon activation. Heal both self and nearby allies by [10% HP] and [20% Mana] per pulse every [2s] for [20s] (Hold Trigger and punch toward the sky with either empty hand)
+godstone_ultimate_godlike	Godly	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Become imbued with the power of the gods for [20s], gaining a [200% AP], [150% Defense], and [100% Speed] boost. (Hold Trigger and punch toward the sky with either empty hand)
+godstone_utility_ap	Power Surge	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Increase self and ally Atack Power (AP) up to [40%] for [10s]  (Hold Trigger+Grip and punch toward the sky with either hand, then keep your hand held up to continue casting)
+godstone_utility_defense	Surge of Defense	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Increase self and ally defense up to [40%] for [10s]  (Hold Trigger+Grip and punch toward the sky with either hand, then keep your hand held up to continue casting)
+godstone_utility_heal	Healing Surge	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Heal yourself and allies up to [50%]  (Hold Trigger+Grip and punch toward the sky with either hand, then keep your hand held up to continue casting)
+godstone_vorpal_strike	Vorpal Strike	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#FEE440>Cost 15 Rage</color> Cleave through all foes in front of you, dealing [150% AP] damage, increasing to [200% AP] if the target's health is less than [50%].
+godstone_weaponEnchantment	Weapon Overdrive	GODSTONE	COMMON	False	0	0	0	0	0	0	False	Enchance your weapons with powerful magic that last for 30s (With a weapon held raise your hand to the sky) 
+godstone_windwall	Aether Tunnel	GODSTONE	COMMON	False	0	0	0	0	0	0	False	<color=#B1FFFD>Cost 100 Mana</color> Create a [5 X 5m] Current that lasts for [6s], it lowers enemy movespeed by [50%] for [3s] and speeds up allies by [25%] for [6s]
+grappling_hook	Grappling Hook	TOOL	COMMON	False	0	0	0	0	0	0	True	
+harvesting_tool	Multi-Tool	WEAPON	COMMON	False	0	0	0	0	0	0	True	It's a pick! It's an ax! It's an... Essotech grapple line? Wait. Wasn't this thing a shovel, at one p- no? OK. No shovel.
+harvesting_tool__reimagined_hookshotOnly	Hookshot	WEAPON	COMMON	False	0	0	0	0	0	0	True	A basic model multi-tool with only the Essotech grapple line attachement.
+harvesting_tool_hookshotOnly	Hookshot	WEAPON	COMMON	False	0	0	0	0	0	0	True	A basic model multi-tool with only the Essotech grapple line attachement.
+hookshot_sport_variant	Hookshot Sport Variant	TOOL	COMMON	False	0	0	0	0	0	0	True	
+hookshot_sport_variant_lefthand	Hookshot	TOOL	COMMON	False	0	0	0	0	0	0	True	
+hookshot_sport_variant_righthand	Hookshot	TOOL	COMMON	False	0	0	0	0	0	0	True	
+ingredient_Cabbage	Cabbage	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A nutricious leafy green used in cooking around the world.
+ingredient_Eggplant	Eggplant	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A spongy, absorbant fruit used in a variety of cuisines, usually cooked.
+ingredient_RadiantPineappleMarmalade	Radiant Pineapple Marmalade	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This marmalade has been crafted from rare Radiant Pineapples, combined with Liquid Essence and sweetened with Oranges.
+ingredient_RamshackleCheeseSauce	Ramshackle Cheese Sauce	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This delicious sauce-in-a-container has been meticulously crafted by hand, specially for use in your more cheesy recipes.
+ingredient_SpiceWinter	Winter Spice	CONSUMABLE	COMMON	True	50	0	0	0	0	0	False	A spice blend rich in aroma, flavor, and health-boosting properties for a warm & cozy winter.
+ingredient_TurtletopFigSpread	Turtletop Fig Spread	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	This special fig spread has been prepared by hand, with much care and love. It is typically used to sweeten cookies, cakes and some candies.
+ingredient_aged_cheese	Aged Cheese	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This slightly smelly aged cheese has mellow taste and a soft, gooey texture.
+ingredient_apple	Apple	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A tasty apple
+ingredient_blood_orange	Blood Orange	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A fresh blood orange.
+ingredient_carrot	Carrot	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	Carrots, good for your eyesight and your metabolism!
+ingredient_dragonfruit	Dragonfruit	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A dragonfruit
+ingredient_durian	Durian	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A freshly picked Dorian Fruit, used throughout the realm in recipes
+ingredient_essence_vial_common	Common Liquid Essence	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This vial contains a small amount of common essence, condensed and liquified.
+ingredient_fig_purple	Purple Fig	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	This small purple fig is a delicious component of many recipes
+ingredient_flour	Flour	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	This is a small cube of flour, used in many recipes
+ingredient_glowing_moss	Glowing Moss	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	An edible moss, harvested from the shadows of the dangerous Mausoleum.
+ingredient_herb_basil	Basil	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A sprig of basil, useful in many cooking recipes
+ingredient_herb_cilantro	Cilantro	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A stalk of cilantro, the ancients used this herb in a delicacy called a "Takkoh"
+ingredient_herb_rosemary	Rosemary	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A sprig of rosemary, used to liven up the taste-buds on many a recipe, particulary soups and stews
+ingredient_lemon	Lemon	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	This is a lemon, used in many recipes.
+ingredient_milk	Milk	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A jar of milk
+ingredient_mushroom_common	Common Mushroom	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A mushroom found in many areas of Zenith, commonly used in recipes
+ingredient_mushroom_rare	Rare Mushroom	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	This rare mushroom is only found in special, hard-to-reach places.
+ingredient_noodles_basic	Basic Noodles	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A package of basic noodles. Edible on their own, and also used in some soup recipes for a delicious bowl of Ramen
+ingredient_noodles_basil	Basil Noodles	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A slightly fancier version of Basic Noodles.
+ingredient_papaya	Papaya	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A fresh papaya, ready to be sliced and diced and added to your recipe.
+ingredient_peach	Peach	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	This is a fresh, juicy peach
+ingredient_pepperspicy	Spicy Pepper	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A berry-fruit cultivated for its pungency, which ranges from "Oh, THERE'S the heat" to "bowels-destroying masochism."
+ingredient_pineapple	Pineapple	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A freshly harvested pineapple, or superfruit as some of the Zenith Ladies like to say.
+ingredient_pineapple_radiant	Radiant Pineapple	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This pineapple glows with a blue that reminds you of raw essence. It must have soaked up residual essence and integrated into its biological structure.
+ingredient_pomegranate	Pomegranate	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A pomegranate. You're going to have to be careful when preparing this fruit, as the juice is difficult to extract
+ingredient_radiant_kelp	Radiant Kelp	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This fresh kelp has a radiant glow from it, as if it has captured the Essence from its environment.
+ingredient_salt_radiant	Radiant Salt	CONSUMABLE	COMMON	True	100	0	0	0	0	0	False	This special sea salt was painstakingly harvested from the dangerous waters of the Radiant Coast.
+ingredient_sugar	Sugar	CONSUMABLE	COMMON	True	50	0	0	0	0	0	True	A small cube of sugar, used to sweeten the pot, so to speak
+itemId	itemDisplayName	NONE	COMMON	False	0	0	0	0	0	0	False	itemDescription
+item_armor_body_cn_grimreaper_reimagined_unique	Branded Reaper's Bodywrap	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_body_pirate_reimagined_s4_unique	Pirate's Jacket	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_body_reimagined_unique_S2_cosmetic	Frozen Soul's Bodywrap - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_body_reimagined_unique_S3_cosmetic	Druidic Warrior's Bodywrap - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_body_reimagined_unique_S4_cosmetic	Pirate's Jacket - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_body_soulless_reimagined_s2_unique	Frozen Soul's Bodywrap	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_feet_cn_grimreaper_reimagined_unique	Branded Reaper's Soles	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_feet_em_desert	Demon Soles	ARMOR	COMMON	False	0	0	40	0	0	0	True	
+item_armor_feet_em_desert_DEPRECATED	Demon Soles	ARMOR	COMMON	False	0	0	50	0	0	0	True	
+item_armor_feet_em_desert_uncommon	Demon Soles	ARMOR	UNCOMMON	False	0	0	55	0	0	0	True	
+item_armor_feet_pirate_reimagined_s4_unique	Pirate's Boots	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_feet_reimagined_unique_S2_cosmetic	Frozen Soul's Soles - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_feet_reimagined_unique_S3_cosmetic	Druidic Warrior's Soles - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_feet_reimagined_unique_S4_cosmetic	Pirate's Boots - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_feet_soulless_reimagined_s2_unique	Frozen Soul's Soles	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_hands_cn_grimreaper_reimagined_unique	Branded Reaper's Grasps	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_hands_pirate_reimagined_s4_unique	Pirate's Grasps	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_hands_reimagined_unique_S2_cosmetic	Frozen Soul's Grasps - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_hands_reimagined_unique_S3_cosmetic	Druidic Warrior's Grasps - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_hands_reimagined_unique_S4_cosmetic	Pirate's Grasps - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_hands_soulless_reimagined_s2_unique	Frozen Soul's Grasps	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_head_cn_grimreaper_reimagined_unique	Branded Reaper's Helm	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_head_pirate_reimagined_s4_unique	Pirate's Hat	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_head_reimagined_unique_S2_cosmetic	Frozen Soul's Helm - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_head_reimagined_unique_S3_cosmetic	Druidic Warrior's Helm - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_head_reimagined_unique_S4_cosmetic	Pirate's Hat - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_head_soulless_reimagined_s2_unique	Frozen Soul's Helm	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_legs_cn_grimreaper_reimagined_unique	Branded Reaper's Leggings	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_legs_pirate_reimagined_s4_unique	Pirate's Pants	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_armor_legs_reimagined_unique_S2_cosmetic	Frozen Soul's Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_legs_reimagined_unique_S3_cosmetic	Druidic Warrior's Leggings - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_legs_reimagined_unique_S4_cosmetic	Pirate's Pants - Cosmetic	ARMOR	UNCOMMON	False	0	0	0	0	0	0	True	
+item_armor_legs_soulless_reimagined_s2_unique	Frozen Soul's Leggings	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_craftingMaterial_Skyland1_EssotechDust1	Essodust	CRAFTING	UNCOMMON	True	999	0	0	0	0	0	False	Fine, essence-infused particles from ancient Essotech artifacts.
+item_craftingMaterial_Skyland1_EssotechDust2	Essobit	CRAFTING	RARE	True	999	0	0	0	0	0	False	Essence-infused fragments from ancient Essotech artifacts.
+item_craftingMaterial_Skyland1_EssotechDust3	Essocube	CRAFTING	EPIC	True	999	0	0	0	0	0	False	A cube-shaped Essence-infused chunk of an ancient Essotech artifact; rearranges itself when you're not looking.
+item_craftingMaterial_Skyland1_EssotechDust4	Essogem	CRAFTING	LEGENDARY	True	999	0	0	0	0	0	False	
+item_currency_MagitekEvent	Fallen Fragment	QUEST	COMMON	True	100	0	0	0	0	0	False	
+item_currency_Skyland1	Skydew	QUEST	UNCOMMON	True	999	0	0	0	0	0	False	Droplets of a heavy, shimmering, essence-infused liquid that occasionally coalesce on the aquasphere artifacts of Skyland.
+item_currency_Skyland1_POI2	Skyseed	QUEST	RARE	True	999	0	0	0	0	0	False	Seed pods from the essence-infused trees of Skyland's forested areas.
+item_currency_Skyland1_POI2_Mix	Dewy Skyseed	QUEST	RARE	True	999	0	0	0	0	0	False	Essence-infused seed pods, drenched with the dew from Skyland's aquasphere artifacts.
+item_currency_Skyland1_POI3	Skystone	QUEST	EPIC	True	999	0	0	0	0	0	False	Uncanny, floating, essence-infused stones from the monolith-studded cliffs of Skyland.
+item_currency_Skyland1_POI3_Mix	Verdant Skystone	QUEST	EPIC	True	999	0	0	0	0	0	False	Floating, essence-infused stones from the monolith-studded cliffs of Skyland, enriched with Dewy Skyseed.
+item_currency_Skyland1_POI4	Skystar	QUEST	LEGENDARY	True	999	0	0	0	0	0	False	Glowing essence-infused gems found in the Ancient Ruins of Skyland, cool to the touch.
+item_currency_Skyland1_POI4_Mix	Cosmic Skystar	QUEST	LEGENDARY	True	999	0	0	0	0	0	False	Radiant essence-infused gems found in the Ancient Ruins of Skyland, infused with Verdant Skystone.
+item_currency_Skyland1_SocialPBC	Constructor Nugget	QUEST	UNCOMMON	True	999	0	0	0	0	0	False	A compressed chunk of raw construction materials found throughout Skyland, used as a resource at various building stations.
+item_currency_endgame_ArtifactWeaponT2	Celestial Fragment	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to upgrade Artifact Weapons.  An orb of immense power.
+item_currency_endgame_LegendaryGodstone_1.2	Ascendant Accelerant	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to upgrade certain Epic Godstones into Legendary Godstones.  A glimpse of Godly power.
+item_currency_endgame_MarkofAncients	Mark of Ancients	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to create powerful equipment.  A curious object crafted from an ancient lightweight alloy.
+item_currency_endgame_MarkofThaedris	Mark of Thaedris	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to create powerful equipment.  A remnant from the early construction of Thaedris.
+item_currency_endgame_MarkofTwilight	Mark of Twilight	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to create powerful Twilight equipment.  An unsettling coin, it feels as if it's watching you.
+item_currency_worldboss_arboruht	Evergrowing Essence of Arboruht	QUEST	COMMON	True	100	0	0	0	0	0	False	Utilized to create legendary equipment.  The essence pulses angrily to the touch, desperate to return to its master.
+item_elemental_projectilelauncher_dungeon3_epic	Catalyst of the Ancient Magician	WEAPON	EPIC	False	0	40	0	0	0	0	True	
+item_fish_mandarin	Mandarin	CONSUMABLE	COMMON	False	50	0	0	0	0	0	False	boop!
+item_item_armor_body_woodland_reimagined_s3_unique	Druidic Warrior's Bodywrap	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_item_armor_feet_woodland_reimagined_s3_unique	Druidic Warrior's Soles	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_item_armor_hands_woodland_reimagined_s3_unique	Druidic Warrior's Grasps	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_item_armor_head_woodland_reimagined_s3_unique	Druidic Warrior's Helm	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_item_armor_legs_woodland_reimagined_s3_unique	Druidic Warrior's Leggings	ARMOR	UNIQUE	False	0	0	0	0	0	0	True	
+item_resourceDrop_manaPotion	Mana Potion	CONSUMABLE	COMMON	True	15	0	0	0	0	0	True	A mildly spicy potion that provides 12s of Mana replenshing goodness
+item_resourceDrop_manaPotion_small	Small Mana Potion	CONSUMABLE	COMMON	True	15	0	0	0	0	0	True	A mildly spicy potion that fully replenshes Mana
+item_resourceDrop_staminaPotion	Stamina Potion	CONSUMABLE	COMMON	True	15	0	0	0	0	0	True	A delicious potion that provides 12s of stamina replenshing goodness
+item_resource_dirt	Fertilizer	CRAFTING	COMMON	True	500	0	0	0	0	0	False	A high grade fertilzer, great for growing all types of food crops.
+item_resource_epic_ore_skyland	Glowing Ore	CRAFTING	EPIC	True	500	0	0	0	0	0	False	A crafting material harvested from glowing ore deposits, or refined via Sparkling Ore and Essocubes.
+item_resource_epic_wood_skyland	Glowing Wood	CRAFTING	EPIC	True	0	0	0	0	0	0	False	A crafting material harvested from glowing trees, or refined via Sparkling Wood and Essocubes.
+item_resource_magitekchunk	Harvested Essotech Chunk	CRAFTING	COMMON	True	99	0	0	0	0	0	False	Some unrefined Essotech Fragments
+item_resource_ore	Ore	CRAFTING	COMMON	True	500	0	0	0	0	0	False	A crafting material harvested from ore deposits.
+item_resource_ore_pe	Mysterious Ore	CRAFTING	COMMON	True	500	0	0	0	0	0	False	A crafting material harvested from mysterious ore deposits... such as the kind used in Public Events.
+item_resource_ore_type2	Harvested Indigo Ore	CRAFTING	COMMON	True	500	0	0	0	0	0	False	A mysterious ore with a bluish hue
+item_resource_rare_ore_skyland	Sparkling Ore	CRAFTING	RARE	True	500	0	0	0	0	0	False	A crafting material harvested from sparkling ore deposits, or refined via Glinting Ore and Essobits.
+item_resource_rare_wood_skyland	Sparkling Wood	CRAFTING	RARE	True	0	0	0	0	0	0	False	A crafting material harvested from sparkling trees, or refined via Glinting Wood and Essobits.
+item_resource_uncommon_ore_skyland	Glinting Ore	CRAFTING	UNCOMMON	True	500	0	0	0	0	0	False	A crafting material harvested from glinting ore deposits, or refined via common ore and Essodust.
+item_resource_uncommon_wood_skyland	Glinting Wood	CRAFTING	UNCOMMON	True	500	0	0	0	0	0	False	A crafting material harvested from glinting trees, or refined via common wood and Essodust.
+item_resource_wood	Wood	CRAFTING	COMMON	True	500	0	0	0	0	0	False	A crafting material harvested from trees.
+item_weapon_bow_reimagined_battlepass_s3_cosmetic	Bow of the Forest - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	
+item_weapon_bow_reimagined_battlepass_s4_cosmetic	Pirate King's Bow - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	
+item_weapon_bow_reimagined_unique_s2_cosmetic	Frozen Soul's Whistle - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+item_weapon_bow_reimagined_unique_s3_cosmetic	Druidic Warrior's Greatbow - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+item_weapon_bow_reimagined_unique_s4_cosmetic	Pirate's Greatbow - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+item_weapon_sword_desert_rare	Dreadlord's Blade	WEAPON	RARE	False	0	175	0	0	0	0	True	
+item_weapon_sword_dungeon3_epic	Shadowforge Blade (Epic)	WEAPON	EPIC	False	0	230	0	0	0	0	True	
+lvl_5_weapons_bundle	Level 5 Weapons bundle	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	A perfect bundle to kickstart your adventure!
+m1_cultist_totem	Cultist Totem	QUEST	COMMON	True	50	0	0	0	0	0	False	This totem depicts the foul nature of this cultist's god
+m2_gargoyle_claw	Gargoyle's Claw	QUEST	COMMON	True	50	0	0	0	0	0	False	A gargoyle's claw, highly valued by mountain sages for use in their essence rituals.
+modifier_chicken_leg_of_rage	Chicken Leg of Rage	MODIFIER	EPIC	False	0	0	0	0	0	0	False	A great rage comes over you as you bite into the chicken. When your health is below 50% you do extra damage.
+mountain_elite_leveling_guarenteedRare_bundle_item	Rare Mountain Equipment - Level 25	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random rare Mountain equipment.
+p1_sylphid_horn	Broken Sylphid Horn	QUEST	COMMON	True	50	0	0	0	0	0	False	This is a broken sylphid horn, still leaking some essence although long removed from its host.
+p2_exiled_mask	Exiled's Broken Mask	QUEST	COMMON	True	50	0	0	0	0	0	False	This surprisingly intricate and efficient mask has parts that can be extracted by an expert for use in complicated crafting recipes.
+p3_snake_scale	Snake Scale	QUEST	COMMON	True	50	0	0	0	0	0	False	A scale recovered from your epic battle with a Naga. This scale has high value to those back in Zenith when used in armor and weapon creation.
+plains_disenchantFodder_BM	Disenchant Fodder	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Disenchant Fodder
+plains_elite_leveling_guarenteed_bundle_item	Rare Galian Equipment - Level 10	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random rare Galian equipment. 
+plains_leveling_guarenteed_bundle_item	Common Galian Equipment - Level 5	LOOTBUNDLE	COMMON	False	0	0	0	0	0	0	False	Random common Galian equipment. 
+quest_collectable_base	Pirate Booty	QUEST	COMMON	True	100	0	0	0	0	0	False	
+quest_collectable_energy	Energy Orb	QUEST	COMMON	True	50	0	0	0	0	0	False	A ball of harnesed energy, great for powering up or boosting old devices.
+quest_collectable_turtle_booty	Turtle Booty	QUEST	COMMON	True	100	0	0	0	0	0	False	
+quest_f1_trophy_bow	Rivu Headband	QUEST	COMMON	True	50	0	0	0	0	0	False	A headband that counts as a trophy that the Khiren will surely reward you for
+quest_hidden_book	Hidden Book	QUEST	COMMON	True	100	0	0	0	0	0	False	
+quest_treasure_map	Treasure Map	QUEST	COMMON	True	10	0	0	0	0	0	False	An old worn teasure map
+recipe_noodles_basic	Recipe - Basic Noodles	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	This is a quick and easy recipe for basic noodles.
+resourceDrop_healthPotion	Health Potion	CONSUMABLE	COMMON	True	10	0	0	0	0	0	True	One healthy potion.
+session_modifier_levelscaling	Affix of Strength	QUEST	EPIC	True	99	0	0	0	0	0	False	Empowers enemies with the strength of Telos.
+session_modifier_lifelimit	Limited Resurrection	QUEST	EPIC	True	99	0	0	0	0	0	False	Limits the number of times your group can die. Each stack reduces the limit more.
+session_modifier_miniboss_spawnrate	Mini Boss Rampage	QUEST	EPIC	True	99	0	0	0	0	0	False	Changes the likelihood of mini bosses spawning
+snack_Basil_Cracker	A Basil Cracker Snack	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	A lightweight snack that helps an agent recover some health during a fight.
+snack_Rosemary_Cheese_Essence_Cracker	Rosemary-Cheese Essence Cracker	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	A delicious and crunchy snack. Perfect for what ails you after a hard fought battle. Or in the middle of one!
+snack_Salted_Basil_Cracker	Salted Basil Bun Snack	CONSUMABLE	COMMON	True	100	0	0	0	0	0	True	This good-for-you bun has been salted with a very rare crystsaline substance derived directly from the Radiant Coast's salty sea waters. 
+superfruit	Super Fruit (Bannana)	CRAFTING	COMMON	False	0	0	0	0	0	0	False	Uses the Pineapple Enum (Sorry)
+teachskill_gather_glowing_moss	How to Gather Glowing Moss	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Studying this item will teach you the proper way to harvest Glowing Moss
+teachskill_gather_radiant_kelp	How to Harvest Radiant Kelp	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Studying this item will teach you how to properly harvest Radiant Sea Kelp
+throwable_presentwinter	Present	NONE	EPIC	True	999	0	0	0	0	0	True	Throw this at someone to spread the festive spirit!
+tome_default	Default Tome	NONE	COMMON	False	0	0	0	0	0	0	False	A tome used for enchanting items
+tool_torch	Torch	TOOL	COMMON	False	0	0	0	0	0	0	True	Light up the darkest caves with ease. Test
+toy_ToyWinterSnowman	Winter Snowfriend	NONE	COMMON	True	10	0	0	0	0	0	False	"But, where'd the snow come from?" Shhh~ Just place it somewhere fun.
+toy_WinterSnowball	Winter Snowball	CONSUMABLE	COMMON	True	999	0	0	0	0	0	True	Who doesn't love a snowball fight?
+vc_zennies01000_zenithtokens0100	1000 Zennies	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Buying this will add 1000 Zennies to your wallet for premium gear.
+vc_zennies02000_zenithtokens0200	2000 Zennies	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Buying this will add 2000 Zennies to your wallet for premium gear.
+vc_zennies10000_zenithtokens1000	10000 Zennies	CONSUMABLE	COMMON	False	0	0	0	0	0	0	False	Buying this will add 10000 Zennies to your wallet for premium gear.
+weapon_bow_ArtifactBow_DPS_legendary	Toxotes Crescent	WEAPON	LEGENDARY	False	0	460	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_ArtifactBow_T2_DPS_legendary	Empowered Toxotes Crescent	WEAPON	LEGENDARY	False	0	475	15	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_ArtifactBow_T3_DPS_legendary	Ascended Toxotes Crescent	WEAPON	LEGENDARY	False	0	490	15	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_Ultima_legendary	Bow of Unlimited Potential	WEAPON	LEGENDARY	False	0	445	0	0	0	0	True	The bow radiates with unknown power, in readiness to strike down its foe.
+weapon_bow_berserkmecha	Berserk Mecha Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_berserkmecha_rare	Berserk Mecha Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_berserkmecha_uncommon	Berserk Mecha Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_desertscavenger	Desert Scavenger's Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_desertscavenger_rare	Desert Scavenger's Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_desertscavenger_uncommon	Desert Scavenger's Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_grimreaper	Reaper's Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_grimreaper_legendary	Reaper's Bo-Kama	WEAPON	LEGENDARY	False	0	460	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_grimreaper_rare	Reaper's Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_grimreaper_uncommon	Reaper's Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_kaien	Kaien's Bo-Kama	WEAPON	COMMON	False	0	0	0	0	0	0	True	Kaien´s very own Bo-Kama
+weapon_bow_maisykay	Maisykay Bo-Kama	WEAPON	COMMON	False	0	0	0	0	0	0	True	Maisykay's very own Bo-Kama
+weapon_bow_mysticalmoon	Mystical Moon Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_mysticalmoon_rare	Mystical Moon Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_mysticalmoon_uncommon	Mystical Moon Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_nighthawk	Nighthawk Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_nighthawk_rare	Nighthawk Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_nighthawk_uncommon	Nighthawk Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_oni	Oni Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_oni_epic_skyland	Expedition Bo-Kama	WEAPON	EPIC	False	0	445	0	0	0	0	True	A glowing Skyland expedition bo-kama, enhanced with Tekbrid Essotech.
+weapon_bow_oni_rare	Oni Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_oni_rare_skyland	Expedition Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A sparkling Skyland expedition bo-kama, enhanced with Tekbrid Essotech.
+weapon_bow_oni_skyland	Expedition Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A bo-kama designed for Zenith's Skyland expedition scouts.
+weapon_bow_oni_uncommon	Oni Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_oni_uncommon_skyland	Expedition Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A glinting Skyland expedition bo-kama, enhanced with Essodust.
+weapon_bow_pirateoctopus	Corsair's Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_pirateoctopus_epic	Corsair's Bo-Kama	WEAPON	EPIC	False	0	445	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_pirateoctopus_rare	Corsair's Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_pirateoctopus_uncommon	Corsair's Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_reimagined_desert	Bow	WEAPON	COMMON	False	0	0	0	0	0	0	True	Bow
+weapon_bow_reimagined_desert_unique	Branded Toxotes Crescent	WEAPON	UNIQUE	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_reimagined_s2_winter_unique	Frozen Soul's Whistle	WEAPON	UNIQUE	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_reimagined_s3_forest_unique	Druidic Warrior's Greatbow	WEAPON	UNIQUE	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_reimagined_s4_pirate_unique	Pirate's Greatbow	WEAPON	UNIQUE	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_reimagined_starter	Bow	WEAPON	COMMON	False	0	21	0	0	0	0	True	Bow
+weapon_bow_reimagined_unique_s1_cosmetic	Branded Toxotes Cresent - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	A mystical bow imbued with fragments of celestial essence.
+weapon_bow_skyland1_citadel	Essotech Bow	WEAPON	EPIC	False	0	470	2	10	0	0	True	Bow crafted from the delicate Essotech machinery left inside The Citadel
+weapon_bow_soulless	Soulless Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_soulless_epic	Soulless Bo-Kama	WEAPON	EPIC	False	0	445	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_soulless_rare	Soulless Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_soulless_uncommon	Soulless Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_streetwear	Streetwear Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_streetwear_rare	Streetwear Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_streetwear_uncommon	Streetwear Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_telos_cosmetic	Telos Desert Bow - Cosmetic	WEAPON	UNCOMMON	False	0	0	0	0	0	0	True	A beautiful hand-crafted bow, forged from armor claimed from the Avatar of Telos.
+weapon_bow_toxicalchemist	Alchemist's Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_toxicalchemist_rare	Alchemist's Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_toxicalchemist_uncommon	Alchemist's Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_twilight_epic	Shadow's Embrace	WEAPON	EPIC	False	0	470	2	10	0	0	True	
+weapon_bow_viperassassin	Viper Assassin's Bo-Kama	WEAPON	COMMON	False	0	300	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_viperassassin_epic	Viper Assassin's Bo-Kama	WEAPON	EPIC	False	0	445	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_viperassassin_rare	Viper Assassin's Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_viperassassin_uncommon	Viper Assassin's Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_waveform	Waveform Bo-Kama	WEAPON	COMMON	False	0	325	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_waveform_rare	Waveform Bo-Kama	WEAPON	RARE	False	0	405	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_waveform_uncommon	Waveform Bo-Kama	WEAPON	UNCOMMON	False	0	365	0	0	0	0	True	A high-tech convertible weapon that can be used for both long range Bow combat and close ranged Kama melee.
+weapon_bow_zewinks	Zewinks Bo-Kama	WEAPON	COMMON	False	0	0	0	0	0	0	True	Zewinks very own Bo-Kama
+weapon_launcher_reimagined_desert	Launcher	WEAPON	COMMON	False	0	0	0	0	0	0	True	Launcher
+weapon_launcher_reimagined_starter	Launcher	WEAPON	COMMON	False	0	3	0	0	0	0	True	Launcher
+weapon_projectilelauncher_ArtifactLauncher_DPS_legendary	Nova Trigger	WEAPON	LEGENDARY	False	0	40	0	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_Support_legendary	Nova Trigger	WEAPON	LEGENDARY	False	0	40	0	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T2_DPS_legendary	Empowered Nova Trigger	WEAPON	LEGENDARY	False	0	45	10	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T2_Support_legendary	Empowered Nova Trigger	WEAPON	LEGENDARY	False	0	41	5	20	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T2_Tank_legendary	Empowered Nova Trigger	WEAPON	LEGENDARY	False	0	42	15	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T3_DPS_legendary	Ascended Nova Trigger	WEAPON	LEGENDARY	False	0	60	10	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T3_Support_legendary	Ascended Nova Trigger	WEAPON	LEGENDARY	False	0	56	5	25	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_T3_Tank_legendary	Ascended Nova Trigger	WEAPON	LEGENDARY	False	0	57	20	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_projectilelauncher_ArtifactLauncher_Tank_legendary	Nova Trigger	WEAPON	LEGENDARY	False	0	40	0	0	0	0	True	One catalyst can bring about the end of even the greatest empires.
+weapon_sword_ArtifactSword_DPS_legendary	The Falling Star	WEAPON	LEGENDARY	False	0	200	0	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_Support_legendary	The Falling Star	WEAPON	LEGENDARY	False	0	200	0	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T2_DPS_legendary	Empowered Falling Star	WEAPON	LEGENDARY	False	0	215	15	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T2_Support_legendary	Empowered Falling Star	WEAPON	LEGENDARY	False	0	205	5	20	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T2_Tank_legendary	Empowered Falling Star	WEAPON	LEGENDARY	False	0	210	25	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T3_DPS_legendary	Ascended Falling Star	WEAPON	LEGENDARY	False	0	230	15	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T3_Support_legendary	Ascended Falling Star	WEAPON	LEGENDARY	False	0	220	5	25	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_T3_Tank_legendary	Ascended Falling Star	WEAPON	LEGENDARY	False	0	225	30	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_ArtifactSword_Tank_legendary	The Falling Star	WEAPON	LEGENDARY	False	0	200	0	0	0	0	True	An otherworldly blade shimmering with celestial promise.
+weapon_sword_Reimagined-Conjure-01	Magical Blade Right	WEAPON	COMMON	False	0	500	0	0	0	0	False	A sword conjured from pure essence magic
+weapon_sword_Reimagined-Conjure-01-Left	Magical Blade Left	WEAPON	COMMON	False	0	500	0	0	0	0	False	A sword conjured from pure essence magic
+weapon_sword_alemi	Alemi's Steel	WEAPON	COMMON	False	0	0	0	0	0	0	True	Alemi´s very own sword
+weapon_sword_beater_cosmetic	Ntywyl's Blade	WEAPON	COMMON	False	0	0	0	0	0	0	True	The Ntywyl's Blade cosmetic for the Blade Master!
+weapon_sword_desert	Dreadlord's Blade	WEAPON	COMMON	False	0	125	0	0	0	0	True	
+weapon_sword_desert_uncommon	Dreadlord's Blade	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	
+weapon_sword_dungeon1_epic	Ancient Hero's Blade	WEAPON	EPIC	False	0	200	0	0	0	0	True	
+weapon_sword_dungeon1_rare	Ancient Hero's Blade	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_dungeon3_rare	Shadowforge Blade	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_essencesword	Essence Sword	WEAPON	LEGENDARY	False	0	16	0	0	0	0	True	The essence of the Gods has been infused into this sword, giving it magical powers.
+weapon_sword_essencesword_legendary	Blade of Ultimate Potential	WEAPON	LEGENDARY	False	0	200	0	0	0	0	True	The blade brims with untold power, a story waiting to be told.
+weapon_sword_hardenedlongsword	Hardened Blade	WEAPON	COMMON	False	0	125	0	0	0	0	True	
+weapon_sword_hardenedlongsword_rare	Hardened Blade	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_hardenedlongsword_uncommon	Hardened Blade	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	
+weapon_sword_hephaestus	Hephaestus's Steel	WEAPON	COMMON	False	0	0	0	0	0	0	True	Hephaestus´s very own sword
+weapon_sword_kunai	Kunai	WEAPON	COMMON	False	0	100	0	0	0	0	True	A basic sword for beginners.
+weapon_sword_longsword_common	Galian Steel	WEAPON	COMMON	False	0	125	0	0	0	0	True	Common variation of the longsword
+weapon_sword_longsword_magic	Tidekeeper's Sword	WEAPON	COMMON	False	0	125	0	0	0	0	True	
+weapon_sword_longsword_magic_epic	Tidekeeper's Sword	WEAPON	EPIC	False	0	200	0	0	0	0	True	
+weapon_sword_longsword_magic_rare	Tidekeeper's Sword	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_longsword_magic_uncommon	Tidekeeper's Sword	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	
+weapon_sword_longsword_rare	Galian Steel	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_longsword_uncommon	Galian Steel	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	
+weapon_sword_nostalgia_test	Nostalgia Sword	WEAPON	RARE	False	0	100	0	0	0	0	True	the netflix adaptation of pre-alpha
+weapon_sword_reimagined_desert	Sword	WEAPON	COMMON	False	0	0	0	0	0	0	True	Sword
+weapon_sword_reimagined_starter	Sword	WEAPON	COMMON	False	0	15	0	0	0	0	True	Sword
+weapon_sword_sharplongsword	Defender's Steel	WEAPON	COMMON	False	0	125	0	0	0	0	True	
+weapon_sword_sharplongsword_epic_skyland	Expedition Blade	WEAPON	EPIC	False	0	195	0	0	0	0	True	A glowing Skyland expedition sword, enhanced with Tekbrid Essotech.
+weapon_sword_sharplongsword_rare	Defender's Steel	WEAPON	RARE	False	0	175	0	0	0	0	True	
+weapon_sword_sharplongsword_rare_skyland	Expedition Blade	WEAPON	RARE	False	0	175	0	0	0	0	True	A sparkling Skyland expedition sword, enhanced with Tekbrid Essotech.
+weapon_sword_sharplongsword_skyland	Expedition Blade	WEAPON	COMMON	False	0	125	0	0	0	0	True	A longsword designed for Zenith's Skyland expedition.
+weapon_sword_sharplongsword_uncommon	Defender's Steel	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	
+weapon_sword_sharplongsword_uncommon_skyland	Expedition Blade	WEAPON	UNCOMMON	False	0	150	0	0	0	0	True	A glinting Skyland expedition sword, enhanced with Essodust.
+weapon_sword_sharpmagicsword	Sharp Magic Sword	WEAPON	EPIC	False	0	230	0	0	0	0	True	It's a sharp sword. With MAGIC.
+weapon_sword_skyland_citadel	Essotech Blade	WEAPON	EPIC	False	0	210	2	10	0	0	True	Essotech Blade forged from the vast power found within The Citadel
+weapon_sword_thesplitstreamer	The_Split_Streamer's Steel	WEAPON	COMMON	False	0	0	0	0	0	0	True	The_Split_Streamer´s very own sword
+weapon_sword_trainersword	Dull Training Sword	WEAPON	COMMON	False	0	100	0	0	0	0	True	A basic sword for beginners.
+weapon_sword_twilight_epic	Eternal Rest	WEAPON	EPIC	False	0	210	2	10	0	0	True	
+weapon_sword_waffuru	Waffuru's Steel	WEAPON	COMMON	False	0	0	0	0	0	0	True	Waffuru´s very own sword
+worlditem_AP	Tear of Telos	QUEST	COMMON	True	999	0	0	0	0	0	False	A small crystal shard, teeming with a strange power. You feel compelled to collect them, for something...
+worlditem_stamina	Amara's Tear	QUEST	COMMON	True	200	0	0	0	0	0	False	A small glistening shard that holds untold power. Historically used as an offering to the shrines of Amara found within the Fractured Plains.
+zenithclientquestitem-automaton_fuel	Automaton Essence Fuel	QUEST	COMMON	True	50	0	0	0	0	0	False	This fuel canister contains just enough essence to kick start  one automaton
+zenithclientquestitem-essence_crystal	Essence Crystal	QUEST	COMMON	True	50	0	0	0	0	0	False	This small crystal of highly concentrated essence provides power for much of Zenith's technology.
+zenithclientquestitem-essotech_sample	Essotech Sample	QUEST	COMMON	True	999	0	0	0	0	0	False	A canister containing a recovered Essotech Sample. There seems to be a dull glow coming from inside...

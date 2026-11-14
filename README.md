@@ -7,9 +7,11 @@ docs/      client analysis, protocol, HTTP APIs, server addresses, guides
   data/    tables extracted from the client (component IDs, component sets, schemas)
 shared/    Zenith.Protocol – protocol library (ops, SchemaObject, encryption, CA)
            LiteNetLib – LiteNetLib 1.0.1.1 source with the window size used by the game (512)
-server/    ZenithServer – HTTP APIs + ZenFabric runtime (C#/.NET 8)
+server/    ZenithServer – HTTP APIs + ZenFabric runtime + test world (C#/.NET 8, EF Core: MariaDB or SQLite)
 sniffer/   ZenithSniffer – capture tool (MITM proxy, passive, decoder, sanitized export)
-tools/     ZenithTestClient (protocol test) and il2cpp-analysis (Python analysis scripts)
+gamedata/  data extracted from captures: item catalog, mobs, spawn points, kills + drops, world objects
+tools/     ZenithTestClient (protocol/login test), ZenithCaptureTool (capture analysis, game data extraction),
+           il2cpp-analysis (Python analysis scripts)
 ```
 
 ## Quick start
@@ -23,6 +25,8 @@ dotnet build ZenithEmu.sln -c Release
 - **Capture now, while the original servers are still running:** [docs/05_Sniffer.md](docs/05_Sniffer.md)
 - **Share captures safely:** `ZenithSniffer export <capture-folder>` – see [docs/05_Sniffer.md](docs/05_Sniffer.md#sharing-a-capture-community)
 - **Run your own server and point the game at it:** [docs/06_Server.md](docs/06_Server.md), [docs/04_Server_Addresses.md](docs/04_Server_Addresses.md)
+- **Extract items, mobs, spawn points and drops from all captures:** `ZenithCaptureTool gamedata <captures> -o gamedata` – see [docs/06_Server.md](docs/06_Server.md#game-data-items-mobs-spawn-points-drops)
+- **Walk around in a test world built from a capture:** [docs/06_Server.md#test-world](docs/06_Server.md#test-world)
 
 ## Sniffer release
 
@@ -53,8 +57,10 @@ or on GitHub: **Actions → Sniffer release → Run workflow** and enter a versi
 | Protocol (transport, handshake, all 28 ops, SchemaObject) | reconstructed, implemented, confirmed against live captures |
 | LiteNetLib compatibility | modified window size (512) found and bundled |
 | Sniffer | proxy mode works against the live servers; MxO-style text logs, Wireshark pcaps, sanitized export |
-| Login/realm/join (HTTP) | implemented, formats from client and live captures; not yet tested with the real game against our own server |
+| Login/realm/join (HTTP) | implemented, formats from client and live captures; unknown endpoints answered with recorded responses |
+| Database | EF Core – MariaDB/MySQL or SQLite (accounts, preferences, last position) |
+| Test world | login → character list → spawn → move (walk/jump/glide, client-side) and see other players, replayed from a capture; tested with the test client, **not yet with the real game** |
 | PlayFab | basic emulation, the rest as logged stubs |
-| Game world / game logic | skeleton only (PlayerCreator) – to be rebuilt from captures |
+| Game logic (fights, quests, inventory, NPCs) | not yet – recorded answers only, to be rebuilt from captures |
 
 Language: all docs, code comments and console output are in English (only some output inside the Python analysis scripts is still German).

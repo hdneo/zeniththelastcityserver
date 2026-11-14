@@ -1,0 +1,1583 @@
+[
+  {
+    "Name": "Anarchist",
+    "Prefab": "Exiled 6",
+    "MinLevel": 6,
+    "MaxLevel": 6,
+    "MaxHealth": 2340,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "bundle_lvl_5_6"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1627
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Automaton Commander",
+    "Prefab": "EnemyBase-MausoleumGuard-Veteran",
+    "MinLevel": 36,
+    "MaxLevel": 41,
+    "MaxHealth": 20000,
+    "Seen": 33,
+    "Kills": 1,
+    "LootBundles": [
+      "desert_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert1_Veteran_MasterLootTable",
+      "Desert3_Veteran_MasterLootTable"
+    ],
+    "Drops": {
+      "armor_legs_em_desert_uncommon": 1,
+      "d1_fire_seed": 1
+    },
+    "Spawners": [
+      2191,
+      1879,
+      1820,
+      1984,
+      1881,
+      2553
+    ],
+    "SeenAt": [
+      [
+        1873.1,
+        66.7,
+        -325.2
+      ]
+    ],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Berserk Sylphid",
+    "Prefab": "Baby Sylphid 2",
+    "MinLevel": 2,
+    "MaxLevel": 4,
+    "MaxHealth": 1960,
+    "Seen": 7,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle",
+      "plains_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      3385,
+      3064,
+      3016,
+      3084
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Blazing Spirit",
+    "Prefab": "EnemyBase-FireElemental",
+    "MinLevel": 36,
+    "MaxLevel": 36,
+    "MaxHealth": 5500,
+    "Seen": 42,
+    "Kills": 3,
+    "LootBundles": [
+      "desert_leveling_veryLowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert1_MasterLootTable"
+    ],
+    "Drops": {
+      "armor_legs_em_desert": 1,
+      "d1_fire_seed": 1,
+      "armor_hands_em_desert": 1
+    },
+    "Spawners": [
+      1796,
+      2740,
+      2958,
+      1909,
+      1560,
+      25765,
+      25757,
+      25775,
+      25762,
+      25753,
+      25754
+    ],
+    "SeenAt": [
+      [
+        2343.8,
+        6.5,
+        267.8
+      ],
+      [
+        2437.4,
+        5.4,
+        191.9
+      ]
+    ],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Chimera",
+    "Prefab": "EnemyBase-Chimera",
+    "MinLevel": 2,
+    "MaxLevel": 3,
+    "MaxHealth": 523,
+    "Seen": 6,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      8352,
+      2009
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Chimerat",
+    "Prefab": "EnemyBase-Chimera-Horde",
+    "MinLevel": 1,
+    "MaxLevel": 2,
+    "MaxHealth": 160,
+    "Seen": 82,
+    "Kills": 22,
+    "LootBundles": [
+      "plains_leveling_veryLowChance_bundle"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1523,
+      1144,
+      8352,
+      2009,
+      17259
+    ],
+    "SeenAt": [
+      [
+        -1097.4,
+        4.9,
+        -154.8
+      ],
+      [
+        -1085.2,
+        4.9,
+        -143.2
+      ],
+      [
+        -1092.6,
+        12.1,
+        -64.2
+      ],
+      [
+        -1064.9,
+        5,
+        -98.9
+      ],
+      [
+        -1075.8,
+        9.7,
+        -34.2
+      ],
+      [
+        -1107,
+        12.1,
+        -59
+      ],
+      [
+        -1082.1,
+        9.7,
+        -43.5
+      ],
+      [
+        -1077.2,
+        20.4,
+        -70
+      ],
+      [
+        -1073,
+        20.4,
+        -80.6
+      ],
+      [
+        -1128.3,
+        24.4,
+        -58.1
+      ],
+      [
+        -1130.6,
+        24.4,
+        -71
+      ],
+      [
+        -1096.2,
+        4.9,
+        -156
+      ],
+      [
+        -1094.3,
+        12.1,
+        -68.4
+      ],
+      [
+        -1076.1,
+        20.4,
+        -71.9
+      ],
+      [
+        -1072.8,
+        20.4,
+        -81
+      ],
+      [
+        -1084.7,
+        4.9,
+        -143.6
+      ],
+      [
+        -1127,
+        24.4,
+        -70.4
+      ],
+      [
+        -1116.7,
+        4.9,
+        -146.5
+      ],
+      [
+        -1128.6,
+        24.4,
+        -61.6
+      ],
+      [
+        -1066.2,
+        5,
+        -98.2
+      ],
+      [
+        -1086.6,
+        4.9,
+        -143
+      ],
+      [
+        -1078.9,
+        9.7,
+        -35.4
+      ],
+      [
+        -1081,
+        9.7,
+        -40.4
+      ],
+      [
+        -1096.2,
+        4.9,
+        -157
+      ],
+      [
+        -1065.5,
+        5,
+        -98.6
+      ],
+      [
+        -1101.8,
+        12.1,
+        -56.9
+      ]
+    ],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Darian",
+    "Prefab": "EnemyBase-Cultist-Boss-Reliquary",
+    "MinLevel": 41,
+    "MaxLevel": 41,
+    "MaxHealth": 95000,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "desert_elite_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Desert3_Boss_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1696
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Name": "Devout",
+    "Prefab": "EnemyBase-Cultist",
+    "MinLevel": 20,
+    "MaxLevel": 41,
+    "MaxHealth": 7500,
+    "Seen": 10,
+    "Kills": 0,
+    "LootBundles": [
+      "desert_leveling_veryLowChance_bundle",
+      "mountains_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert3_MasterLootTable",
+      "Mountain1_ZoneDropLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      3165,
+      1696,
+      3019,
+      3093
+    ],
+    "SeenAt": [
+      [
+        1934.5,
+        23.7,
+        -330.1
+      ],
+      [
+        1930,
+        23.6,
+        -330.1
+      ]
+    ],
+    "Sources": [
+      "20261108-214246-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Enforcer",
+    "Prefab": "Exiled 5",
+    "MinLevel": 5,
+    "MaxLevel": 9,
+    "MaxHealth": 1760,
+    "Seen": 108,
+    "Kills": 4,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle",
+      "plains_leveling_veryLowChance_bundle",
+      "plains_leveling_lowchance_enemy_bundle",
+      "plains_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_MasterLootTable",
+      "Plains2_MasterLootTable",
+      "Plains2_Veteran_MasterLootTable"
+    ],
+    "Drops": {
+      "p1_sylphid_horn": 1,
+      "p2_exiled_mask": 3
+    },
+    "Spawners": [
+      3078,
+      2125,
+      2974,
+      2475,
+      2797,
+      2180,
+      1461,
+      1960,
+      2618,
+      2645,
+      2708,
+      1141,
+      1627,
+      18037,
+      18069,
+      2864,
+      2910,
+      1743,
+      18143,
+      2934,
+      1445,
+      1845,
+      1691,
+      3417,
+      2880,
+      2883,
+      2953,
+      2903,
+      2868,
+      2946,
+      2952,
+      2885,
+      2897,
+      2800,
+      2327,
+      2875,
+      2924,
+      2785,
+      2723,
+      2899,
+      3208,
+      2040,
+      2583,
+      3308,
+      1478,
+      2648,
+      3372,
+      1943,
+      2984,
+      2655,
+      2774,
+      2124,
+      1409,
+      1760,
+      2598,
+      2980,
+      1160,
+      3337,
+      2272,
+      2563,
+      1549,
+      3196,
+      2103,
+      2208,
+      2904,
+      2955,
+      3340,
+      1448,
+      2427
+    ],
+    "SeenAt": [
+      [
+        -192.3,
+        -4.6,
+        -266.4
+      ],
+      [
+        -170.5,
+        -13.9,
+        -150.5
+      ],
+      [
+        -170.8,
+        -13.9,
+        -151.6
+      ],
+      [
+        -169,
+        -13.9,
+        -151.8
+      ],
+      [
+        -170.4,
+        -13.9,
+        -149.9
+      ],
+      [
+        -180.5,
+        -13.2,
+        -160.2
+      ]
+    ],
+    "Sources": [
+      "20261105-212727-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Name": "Ent",
+    "Prefab": "EnemyBase-Ent",
+    "MinLevel": 11,
+    "MaxLevel": 17,
+    "MaxHealth": 7632,
+    "Seen": 7,
+    "Kills": 0,
+    "LootBundles": [
+      "forest_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Forest1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2324,
+      3205,
+      2512,
+      2762,
+      3172,
+      2510,
+      1994
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Essence Wolf",
+    "Prefab": "EnemyBase-EssenceWolf",
+    "MinLevel": 11,
+    "MaxLevel": 18,
+    "MaxHealth": 1680,
+    "Seen": 27,
+    "Kills": 2,
+    "LootBundles": [
+      "forest_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Vanilla_Normal_GodstoneLootTable",
+      "Forest2_MasterLootTable",
+      "Forest3_MasterLootTable"
+    ],
+    "Drops": {
+      "f2_wolf_fang": 2
+    },
+    "Spawners": [
+      2433,
+      2080,
+      2613,
+      3089,
+      2244,
+      2305,
+      1377,
+      2971,
+      2450,
+      1394,
+      2802,
+      2381,
+      2332,
+      2056,
+      3295,
+      2384,
+      2340,
+      2233,
+      2490
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Brute",
+    "Prefab": "Brute",
+    "MinLevel": 2,
+    "MaxLevel": 2,
+    "MaxHealth": 1600,
+    "Seen": 2,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1580
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-212727-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Dueler",
+    "Prefab": "EnemyBase-MeleeExiled-Skyland",
+    "MinLevel": 1,
+    "MaxLevel": 3,
+    "MaxHealth": 605,
+    "Seen": 7,
+    "Kills": 2,
+    "LootBundles": [
+      "bundle_lvl_5_6"
+    ],
+    "LootTables": [
+      "Skyland1_POI1_MasterLootTable"
+    ],
+    "Drops": {
+      "item_resource_dirt": 1,
+      "item_resource_ore": 1,
+      "item_craftingMaterial_Skyland1_EssotechDust1": 1,
+      "item_currency_Skyland1_SocialPBC": 1,
+      "armor_hands_cn_oni_skyland": 1
+    },
+    "Spawners": [
+      1804,
+      1805,
+      1436,
+      2806,
+      1556,
+      1058
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Grenadier",
+    "Prefab": "EnemyBase-GrenadierExiled-Skyland",
+    "MinLevel": 2,
+    "MaxLevel": 6,
+    "MaxHealth": 1260,
+    "Seen": 4,
+    "Kills": 0,
+    "LootBundles": [
+      "Skyland1_POI1_MasterLootTable"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1436,
+      2015,
+      1838,
+      2123
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Gunner",
+    "Prefab": "EnemyBase-RangedExiled",
+    "MinLevel": 3,
+    "MaxLevel": 9,
+    "MaxHealth": 1073,
+    "Seen": 31,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle",
+      "plains_leveling_veryLowChance_bundle",
+      "plains_leveling_lowchance_enemy_bundle"
+    ],
+    "LootTables": [
+      "Plains1_MasterLootTable",
+      "Plains2_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1714,
+      2557,
+      18144,
+      18036,
+      2288,
+      2714,
+      3230,
+      1726,
+      3208,
+      3297,
+      2530,
+      1943,
+      2599,
+      1052,
+      1763,
+      2341,
+      1212,
+      2711,
+      2813,
+      2547,
+      2561,
+      1651,
+      2955
+    ],
+    "SeenAt": [
+      [
+        -1067.3,
+        56.5,
+        9.1
+      ],
+      [
+        -988.8,
+        43.7,
+        10.6
+      ]
+    ],
+    "Sources": [
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export",
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Leader",
+    "Prefab": "Exiled 6",
+    "MinLevel": 8,
+    "MaxLevel": 8,
+    "MaxHealth": 3380,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "bundle_lvl_5_6"
+    ],
+    "LootTables": [
+      "Plains2_Boss_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2432
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Name": "Exiled Sharpshooter",
+    "Prefab": "EnemyBase-RangedExiled-Veteran",
+    "MinLevel": 6,
+    "MaxLevel": 8,
+    "MaxHealth": 5200,
+    "Seen": 4,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_veryLowChance_bundle",
+      "plains_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Plains2_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1141,
+      18068,
+      1758
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261113-110534-proxy-export"
+    ]
+  },
+  {
+    "Name": "Ezrel the Betrayed",
+    "Prefab": "Exiled 6",
+    "MinLevel": 6,
+    "MaxLevel": 6,
+    "MaxHealth": 2600,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "bundle_lvl_5_6"
+    ],
+    "LootTables": [
+      "Plains1_Boss_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2934
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Fallen Foe",
+    "Prefab": "EnemyBase-FallenFoe",
+    "MinLevel": 9,
+    "MaxLevel": 9,
+    "MaxHealth": 4350,
+    "Seen": 30,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_veryLowChance_bundle"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      7861,
+      2672
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Golden Guardian",
+    "Prefab": "EnemyBase-MausoleumGuard",
+    "MinLevel": 36,
+    "MaxLevel": 41,
+    "MaxHealth": 7000,
+    "Seen": 57,
+    "Kills": 7,
+    "LootBundles": [
+      "desert_leveling_veryLowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert1_MasterLootTable",
+      "Desert3_MasterLootTable"
+    ],
+    "Drops": {
+      "d1_fire_seed": 1
+    },
+    "Spawners": [
+      1769,
+      2191,
+      1879,
+      1881,
+      2771,
+      3046,
+      3052,
+      3165,
+      1668,
+      3431,
+      16712
+    ],
+    "SeenAt": [
+      [
+        2347.5,
+        7.1,
+        162.3
+      ]
+    ],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Ixxil the Devourer",
+    "Prefab": "NagaMelee-Boss",
+    "MinLevel": 6,
+    "MaxLevel": 6,
+    "MaxHealth": 12000,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_Boss_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1544
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Naga",
+    "Prefab": "NagaMelee",
+    "MinLevel": 35,
+    "MaxLevel": 35,
+    "MaxHealth": 6848,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "Plains3_MasterLootTable"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [],
+    "SeenAt": [
+      [
+        2064.6,
+        8.3,
+        131.2
+      ]
+    ],
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Name": "Naga",
+    "Prefab": "NagaMelee-NormalElite",
+    "MinLevel": 6,
+    "MaxLevel": 6,
+    "MaxHealth": 4800,
+    "Seen": 19,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      3123,
+      2287,
+      1706,
+      1572,
+      1490,
+      2528,
+      3011,
+      3077,
+      1099,
+      2150,
+      2258,
+      3069
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261111-214038-proxy-export",
+      "20261112-214808-proxy-export"
+    ]
+  },
+  {
+    "Name": "Naga Warden",
+    "Prefab": "NagaMelee-NormalElite",
+    "MinLevel": 35,
+    "MaxLevel": 35,
+    "MaxHealth": 25680,
+    "Seen": 2,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Plains3_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1935,
+      2026
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261108-214246-proxy-export"
+    ]
+  },
+  {
+    "Name": "Nightshade",
+    "Prefab": "Amarite Ranged",
+    "MinLevel": 11,
+    "MaxLevel": 17,
+    "MaxHealth": 1908,
+    "Seen": 10,
+    "Kills": 1,
+    "LootBundles": [
+      "forest_leveling_lowChance_bundle",
+      "forest_weapon_armor_leveling_bundle"
+    ],
+    "LootTables": [
+      "Forest1_MasterLootTable",
+      "Forest2_MasterLootTable",
+      "Forest3_MasterLootTable"
+    ],
+    "Drops": {
+      "ingredient_noodles_basil": 1,
+      "f3_ent_leaf": 1
+    },
+    "Spawners": [
+      2480,
+      3425,
+      2558,
+      2973,
+      1902,
+      2831,
+      2917,
+      2076,
+      3193
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Outcast Ranger",
+    "Prefab": "EnemyBase-RangedExiled-Skyland",
+    "MinLevel": 1,
+    "MaxLevel": 5,
+    "MaxHealth": 352,
+    "Seen": 5,
+    "Kills": 1,
+    "LootBundles": [
+      "Skyland1_POI1_MasterLootTable"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1806,
+      1803,
+      2377,
+      2171,
+      1748
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261104-210818-proxy-export"
+    ]
+  },
+  {
+    "Name": "Pirate Bandit",
+    "Prefab": "EnemyBase-PirateBandit",
+    "MinLevel": 24,
+    "MaxLevel": 26,
+    "MaxHealth": 4540,
+    "Seen": 47,
+    "Kills": 2,
+    "LootBundles": [
+      "beach_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Beach1_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      3049,
+      2634,
+      2987,
+      2949,
+      3094,
+      2752,
+      1899,
+      3312,
+      1119,
+      2479
+    ],
+    "SeenAt": [
+      [
+        -59.3,
+        -4.6,
+        443.2
+      ],
+      [
+        -48.4,
+        -3.4,
+        452.7
+      ],
+      [
+        -48.4,
+        -3.4,
+        452.7
+      ],
+      [
+        -164.9,
+        -0.3,
+        459.2
+      ]
+    ],
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Pirate Cutthroat",
+    "Prefab": "EnemyBase-PirateBandit-Veteran",
+    "MinLevel": 24,
+    "MaxLevel": 26,
+    "MaxHealth": 14540,
+    "Seen": 26,
+    "Kills": 1,
+    "LootBundles": [
+      "beach_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Beach1_Veteran_MasterLootTable"
+    ],
+    "Drops": {
+      "food_NoodlesRosemary": 1,
+      "b1_shark_tooth": 1
+    },
+    "Spawners": [
+      2987,
+      1899,
+      2227,
+      2724,
+      3094,
+      1841,
+      2479,
+      2752
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261106-073440-proxy-export",
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Rivu Ranger",
+    "Prefab": "Amarite Hybrid",
+    "MinLevel": 10,
+    "MaxLevel": 18,
+    "MaxHealth": 2464,
+    "Seen": 81,
+    "Kills": 6,
+    "LootBundles": [
+      "forest_leveling_lowChance_bundle",
+      "plains_leveling_lowchance_enemy_bundle",
+      "forest_weapon_armor_leveling_bundle"
+    ],
+    "LootTables": [
+      "Forest1_MasterLootTable",
+      "Plains2_MasterLootTable",
+      "Forest2_MasterLootTable",
+      "Forest3_MasterLootTable"
+    ],
+    "Drops": {
+      "f2_wolf_fang": 1,
+      "armor_feet_em_enchanted": 1,
+      "f3_ent_leaf": 1
+    },
+    "Spawners": [
+      2078,
+      3117,
+      2080,
+      2613,
+      3209,
+      2950,
+      1184,
+      3132,
+      2549,
+      2720,
+      2474,
+      3224,
+      2447,
+      1709,
+      2329,
+      2836,
+      3073,
+      1890,
+      2221,
+      2699,
+      2676,
+      1206,
+      1826,
+      3352,
+      1690,
+      1878,
+      1411,
+      2069,
+      3148,
+      1125,
+      2121,
+      2211,
+      3339,
+      1650,
+      2729,
+      1792,
+      2363,
+      1467,
+      2587,
+      1417,
+      3082,
+      2179,
+      3215,
+      2767,
+      1875,
+      2966,
+      1986,
+      2892,
+      1793,
+      3038,
+      1988,
+      2871,
+      2891,
+      1784,
+      2567,
+      2887,
+      3448
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261113-082258-proxy-export",
+      "20261113-110534-proxy-export",
+      "20261113-183006-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Rivu Shadowdancer",
+    "Prefab": "Amarite Hybrid-Veteran",
+    "MinLevel": 14,
+    "MaxLevel": 18,
+    "MaxHealth": 6720,
+    "Seen": 12,
+    "Kills": 0,
+    "LootBundles": [
+      "forest_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Forest2_Veteran_MasterLootTable",
+      "Forest3_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2799,
+      2796,
+      2060,
+      3163,
+      3389,
+      2659,
+      2449,
+      1875,
+      2793,
+      2535,
+      2199
+    ],
+    "SeenAt": [
+      [
+        69.4,
+        4.4,
+        -909.6
+      ]
+    ],
+    "Sources": [
+      "20261113-110534-proxy-export",
+      "20261114-201156-proxy-export"
+    ]
+  },
+  {
+    "Name": "Shark Pirate",
+    "Prefab": "EnemyBase-SharkPirate-Boss",
+    "MinLevel": 24,
+    "MaxLevel": 26,
+    "MaxHealth": 56000,
+    "Seen": 4,
+    "Kills": 0,
+    "LootBundles": [
+      "beach_elite_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Beach1_Boss_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2619,
+      2317
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export",
+      "20261106-073440-proxy-export"
+    ]
+  },
+  {
+    "Name": "Soul Siphoner",
+    "Prefab": "EnemyBase-Banshee-Veteran",
+    "MinLevel": 25,
+    "MaxLevel": 25,
+    "MaxHealth": 18480,
+    "Seen": 4,
+    "Kills": 0,
+    "LootBundles": [
+      "beach_elite_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Beach1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1497,
+      2619,
+      2670
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Sylphid",
+    "Prefab": "Baby Sylphid 1",
+    "MinLevel": 2,
+    "MaxLevel": 5,
+    "MaxHealth": 748,
+    "Seen": 113,
+    "Kills": 11,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle",
+      "plains_leveling_highChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_MasterLootTable",
+      "Plains1_Veteran_MasterLootTable"
+    ],
+    "Drops": {
+      "p1_sylphid_horn": 6,
+      "ingredient_noodles_basic": 1
+    },
+    "Spawners": [
+      2913,
+      2923,
+      2071,
+      2219,
+      1397,
+      2689,
+      2873,
+      1413,
+      7658,
+      1867,
+      2145,
+      1493,
+      2943,
+      1154,
+      2117,
+      3315,
+      3066,
+      2807,
+      3150,
+      1474,
+      2863,
+      2947,
+      3141,
+      2912,
+      2840,
+      1376,
+      1835,
+      2931,
+      2866
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Trickster",
+    "Prefab": "Ranged Sylphid 1",
+    "MinLevel": 2,
+    "MaxLevel": 3,
+    "MaxHealth": 418,
+    "Seen": 37,
+    "Kills": 2,
+    "LootBundles": [
+      "plains_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Plains1_MasterLootTable"
+    ],
+    "Drops": {
+      "p1_sylphid_horn": 1
+    },
+    "Spawners": [
+      1867,
+      2940,
+      2689,
+      2318,
+      1959,
+      2943,
+      1835,
+      2840,
+      2099,
+      3079,
+      3066,
+      3432,
+      2067
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261105-212727-proxy-export",
+      "20261106-073440-proxy-export",
+      "20261111-214038-proxy-export"
+    ]
+  },
+  {
+    "Name": "Tyrant",
+    "Prefab": "NagaMelee-Boss",
+    "MinLevel": 6,
+    "MaxLevel": 6,
+    "MaxHealth": 12000,
+    "Seen": 1,
+    "Kills": 0,
+    "LootBundles": [
+      "plains_leveling_lowchance_enemy_bundle"
+    ],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1398
+    ],
+    "SeenAt": [],
+    "Sources": [
+      "20261105-212727-proxy-export"
+    ]
+  },
+  {
+    "Name": "Underside Exile",
+    "Prefab": "Exiled 5-Underside",
+    "MinLevel": 3,
+    "MaxLevel": 3,
+    "MaxHealth": 308,
+    "Seen": 12,
+    "Kills": 0,
+    "LootBundles": [],
+    "LootTables": [],
+    "Drops": {},
+    "Spawners": [
+      1889,
+      1714
+    ],
+    "SeenAt": [
+      [
+        -1059.5,
+        56.5,
+        0.2
+      ],
+      [
+        -1078.8,
+        56.5,
+        -0.2
+      ],
+      [
+        -1044.7,
+        56.5,
+        4.8
+      ],
+      [
+        -1059.4,
+        56.5,
+        8.7
+      ],
+      [
+        -1059.5,
+        56.5,
+        0.2
+      ],
+      [
+        -1078.8,
+        56.5,
+        -0.2
+      ],
+      [
+        -969.3,
+        43.6,
+        14.9
+      ],
+      [
+        -974.6,
+        43.7,
+        -8
+      ],
+      [
+        -968.7,
+        43.6,
+        0.7
+      ]
+    ],
+    "Sources": [
+      "20261105-090105-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Unhinged Essomancer",
+    "Prefab": "EnemyBase-RangedExiled-Cultist-Veteran",
+    "MinLevel": 37,
+    "MaxLevel": 37,
+    "MaxHealth": 16950,
+    "Seen": 13,
+    "Kills": 0,
+    "LootBundles": [
+      "desert_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      2209,
+      2771,
+      25528,
+      25531,
+      16031
+    ],
+    "SeenAt": [
+      [
+        2421.8,
+        4.5,
+        34.3
+      ]
+    ],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  },
+  {
+    "Name": "Unleashed Pyromancer",
+    "Prefab": "EnemyBase-FireElemental-Veteran",
+    "MinLevel": 36,
+    "MaxLevel": 36,
+    "MaxHealth": 16500,
+    "Seen": 8,
+    "Kills": 1,
+    "LootBundles": [
+      "desert_elite_leveling_lowChance_bundle"
+    ],
+    "LootTables": [
+      "Desert1_Veteran_MasterLootTable"
+    ],
+    "Drops": {},
+    "Spawners": [
+      1909,
+      25762,
+      3431,
+      16712
+    ],
+    "SeenAt": [
+      [
+        2371.8,
+        7.6,
+        274.8
+      ]
+    ],
+    "Sources": [
+      "20261107-212749-proxy-export",
+      "20261108-214246-proxy-export",
+      "20261111-211713-proxy-export"
+    ]
+  }
+]

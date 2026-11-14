@@ -6,6 +6,7 @@ using LiteNetLib;
 using Zenith.Protocol.Components;
 using Zenith.Protocol.ZenFabric;
 using ZenithServer.Accounts;
+using ZenithServer.World;
 
 namespace ZenithServer.ZenFabric;
 
@@ -24,6 +25,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     private readonly ServerOptions _opts;
     private readonly AccountStore _accounts;
     private readonly IGameLogic _logic;
+    private readonly TemplateWorld _template;
     private readonly ILogger<ZenFabricRuntime> _log;
     private readonly ConcurrentQueue<Action> _queue = new();
     private readonly Dictionary<int, WorkerConnection> _workers = new();
@@ -38,11 +40,12 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     public IEnumerable<WorkerConnection> Workers => _workers.Values;
     public IEnumerable<WorkerConnection> ReadyWorkers => _workers.Values.Where(w => w.State == WorkerState.Ready);
 
-    public ZenFabricRuntime(ServerOptions opts, AccountStore accounts, IGameLogic logic, ILogger<ZenFabricRuntime> log)
+    public ZenFabricRuntime(ServerOptions opts, AccountStore accounts, IGameLogic logic, TemplateWorld template, ILogger<ZenFabricRuntime> log)
     {
         _opts = opts;
         _accounts = accounts;
         _logic = logic;
+        _template = template;
         _log = log;
         _rsa = ZfCodec.LoadOrCreateRsa(Path.Combine(opts.DataDirectory, "zenfabric_rsa.pem"));
         _worldPath = Path.Combine(opts.DataDirectory, "world.json");
@@ -87,6 +90,8 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             {
                 lastTick = now;
                 try { _logic.Tick(this); } catch (Exception ex) { _log.LogError(ex, "Error in GameLogic.Tick"); }
+                if (_template.Enabled)
+                    try { _template.Tick(this); } catch (Exception ex) { _log.LogError(ex, "Error in TemplateWorld.Tick"); }
             }
             if (now - lastSave > TimeSpan.FromSeconds(30))
             {
@@ -107,16 +112,25 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     }
 
     // =====================================================================
-    //  Senden
+    //  Sending
     // =====================================================================
 
-    public void Send(WorkerConnection w, ZfOp op)
+    /// <param name="quiet">true = not printed even with VerboseOps (frequent messages).</param>
+    public void Send(WorkerConnection w, ZfOp op, bool quiet = false)
     {
         if (w.State == WorkerState.Closed) return;
         var payload = op.Serialize();
         _capture?.Write(Direction.ServerToClient, w.Id, payload);
-        if (_opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Pong or OpCode.Ping))
+        if (!quiet && _opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Pong or OpCode.Ping))
             _log.LogInformation("  -> {Worker}: {Op}", w.Id, OpDescriber.Summary(op));
+        w.Peer.Send(ZfCodec.FramePayload(payload, w.Key), DeliveryMethod.ReliableOrdered);
+    }
+
+    /// <summary>Sends an already serialized op ([int32 opcode][body]) – used for recorded data. Never printed.</summary>
+    public void SendRaw(WorkerConnection w, byte[] payload)
+    {
+        if (w.State == WorkerState.Closed) return;
+        _capture?.Write(Direction.ServerToClient, w.Id, payload);
         w.Peer.Send(ZfCodec.FramePayload(payload, w.Key), DeliveryMethod.ReliableOrdered);
     }
 
@@ -156,6 +170,11 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         var wasReady = w.State == WorkerState.Ready;
         w.State = WorkerState.Closed;
         _log.LogInformation("ZenFabric: {Worker} disconnected ({Reason})", w.Display, info.Reason);
+        if (wasReady && _template.Enabled && w.WorkerType == "UnityClient")
+        {
+            try { _template.OnDisconnected(this, w); } catch (Exception ex) { _log.LogError(ex, "TemplateWorld.OnDisconnected"); }
+            return;
+        }
         if (wasReady)
         {
             try { _logic.OnWorkerDisconnected(this, w); } catch (Exception ex) { _log.LogError(ex, "OnWorkerDisconnected"); }
@@ -195,7 +214,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             return;
         }
 
-        if (_opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Ping or OpCode.Pong))
+        if (_opts.ZenFabric.VerboseOps && !IsFrequent(op))
             _log.LogInformation("  <- {Worker}: {Op}", w.Id, OpDescriber.Summary(op));
 
         try { Dispatch(w, op); }
@@ -215,9 +234,11 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             return;
         }
 
+        if (op is PingOp ping) { Send(w, new PongOp { RequestId = ping.RequestId }); return; }
+        if (_template.Enabled && w.WorkerType == "UnityClient" && _template.Handle(this, w, op)) return;
+
         switch (op)
         {
-            case PingOp p: Send(w, new PongOp { RequestId = p.RequestId }); break;
             case LogOp l: _log.LogInformation("[Worker {Id} {Level}] {Logger}: {Msg}", w.Id, l.Level, l.LoggerName, l.Message); break;
             case ReserveEntityIdsRequestOp r:
                 Send(w, new ReserveEntityIdsResponseOp { RequestId = r.RequestId, FirstEntityId = Entities.Reserve((int)r.NumberOfEntityIds), NumberOfEntityIds = (int)r.NumberOfEntityIds });
@@ -269,9 +290,16 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             }
         }
 
+        w.State = WorkerState.Ready;
+        if (_template.Enabled && w.WorkerType == "UnityClient")
+        {
+            _template.OnAuthenticated(this, w);
+            _log.LogInformation("ZenFabric: worker authenticated: {Worker} (key {Len} bytes)", w.Display, w.Key.Length);
+            return;
+        }
+
         w.WorkerEntityId = Entities.Allocate();
         w.WorkerId = $"{w.WorkerType}{w.WorkerEntityId}";
-        w.State = WorkerState.Ready;
         _log.LogInformation("ZenFabric: worker authenticated: {Worker} (key {Len} bytes)", w.Display, w.Key.Length);
 
         Send(w, new InitWorkerOp { WorkerEntityId = w.WorkerEntityId });
@@ -474,6 +502,16 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             RequestId = req.RequestId, EntityId = req.EntityId, Status = status, Message = message,
             ComponentId = req.ComponentId, CommandIndex = req.CommandIndex,
         });
+
+    /// <summary>Messages that arrive many times per second (movement, clock) – not printed.</summary>
+    private static bool IsFrequent(ZfOp op) => op switch
+    {
+        PingOp or PongOp => true,
+        ComponentUpdateOp u => u.ComponentId is 54 or 4004 or 2015 or 1006,
+        CommandRequestOp c => c.ComponentId == 5011,
+        CommandResponseOp r => r.ComponentId == 13001,
+        _ => false,
+    };
 
     private static string Short(string s) => s.Length <= 10 ? s : s[..10] + "…";
 }

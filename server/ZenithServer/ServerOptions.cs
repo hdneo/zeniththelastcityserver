@@ -8,9 +8,17 @@ public sealed class ServerOptions
     /// <summary>Working directory for accounts, world snapshot, logs, certificates.</summary>
     public string DataDirectory { get; set; } = "data";
 
+    /// <summary>
+    /// Folder of the local certificate authority (zenith-local-ca.pfx). Empty = data/certs.
+    /// Point it at the sniffer's "certs" folder to reuse the CA you already imported for the sniffer.
+    /// </summary>
+    public string CertificateDirectory { get; set; } = "";
+
     public HttpOptions Http { get; set; } = new();
     public ZenFabricOptions ZenFabric { get; set; } = new();
     public AuthOptions Auth { get; set; } = new();
+    public DatabaseOptions Database { get; set; } = new();
+    public WorldOptions World { get; set; } = new();
     public List<RealmOptions> Realms { get; set; } = [new()];
 
     /// <summary>PlayFab title ID of the client (production = 4BB7B).</summary>
@@ -66,4 +74,39 @@ public sealed class RealmOptions
     /// <summary>Empty = use PublicHost / ZenFabric.Port.</summary>
     public string? WorkerHost { get; set; }
     public int? WorkerPort { get; set; }
+    /// <summary>Shard tag the client filters for (live: "prod-build40").</summary>
+    public string Tag { get; set; } = "prod-build40";
+    /// <summary>Server version string shown to the client (live: "cs-56555--develop").</summary>
+    public string Version { get; set; } = "cs-56555--develop";
+}
+
+public sealed class DatabaseOptions
+{
+    /// <summary>"Sqlite" (default, data/zenith.db) or "MySql" (MariaDB / MySQL).</summary>
+    public string Provider { get; set; } = "Sqlite";
+    /// <summary>Empty with Sqlite = data/zenith.db. MariaDB example: Server=localhost;Database=zenith;User=...;Password=...</summary>
+    public string ConnectionString { get; set; } = "";
+    /// <summary>MariaDB/MySQL only, e.g. "10.11-mariadb". Empty = detect on startup.</summary>
+    public string ServerVersion { get; set; } = "";
+}
+
+/// <summary>
+/// Test world built from a sniffer capture (see docs/06_Server.md, "Test world").
+/// The server replays what the original server sent to the recording client: system entities, the
+/// character list, the player entities and the world around the spawn point.
+/// </summary>
+public sealed class WorldOptions
+{
+    /// <summary>Capture folder (an exported sniffer capture with zenfabric.zfcap + http.jsonl). Empty = test world off.</summary>
+    public string TemplateCapture { get; set; } = "";
+    /// <summary>Session number inside the capture (1 = first connection).</summary>
+    public int TemplateSession { get; set; } = 1;
+    /// <summary>How many seconds of world traffic after the character spawn are replayed (NPCs, objects, ...).</summary>
+    public int WorldSeconds { get; set; } = 20;
+    /// <summary>Spawn at the last saved position instead of the recorded spawn point (experimental).</summary>
+    public bool RestorePosition { get; set; } = false;
+    /// <summary>Show other connected players to each other (experimental; everyone uses the recorded character).</summary>
+    public bool ShowOtherPlayers { get; set; } = true;
+    /// <summary>Answer unimplemented web requests with the responses recorded in the capture's http.jsonl.</summary>
+    public bool ReplayHttp { get; set; } = true;
 }
