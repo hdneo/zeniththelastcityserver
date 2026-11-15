@@ -20,7 +20,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 1000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase-Reimagined-Desert-Gnasher-Melee",
@@ -104,7 +104,9 @@
             ]
           }
         ],
-        "navigationId": "finale-2-threshold"
+        "navigationId": "finale-2-threshold",
+        "preamble": 1,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -124,7 +126,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -134,7 +136,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-2-pinnacle"
+        "navigationId": "finale-2-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [591.6917, 110.3303, 75.1882],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [591.7235, 110.3703, 75.1992],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [805.615, 140.4392, 20.1947],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [805.615, 140.4562, 20.1947],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [805.615, 140.3502, 20.1947],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [805.615, 140.4512, 20.1947],
+        "levelOffset": 2
       }
     ]
   },
@@ -166,7 +205,9 @@
             [358.6556, 59.6603, -114.894],
             [351.6923, 59.6603, -115.2614]
           ]
-        }
+        },
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Threshold Soul Collection",
@@ -190,7 +231,9 @@
             [403.7991, 63.3144, -143.8166],
             [371.493, 59.7023, -108.6737]
           ]
-        }
+        },
+        "preamble": 2,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -210,7 +253,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -220,7 +263,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-4-pinnacle"
+        "navigationId": "finale-4-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [429.202, 58.2903, -105.4859],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [429.202, 58.2903, -105.4859],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [560.4131, 107.6203, -64.4377],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [560.4131, 107.6723, -64.4377],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [560.4131, 107.5393, -64.4377],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [560.4131, 107.6683, -64.4377],
+        "levelOffset": 2
       }
     ]
   },
@@ -252,7 +332,9 @@
             [756.243, 85.8184, -333.0948],
             [749.8414, 85.8184, -330.3303]
           ]
-        }
+        },
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Threshold Soul Collection",
@@ -276,7 +358,9 @@
             [783.837, 89.4725, -379.0625],
             [770.5075, 85.8604, -333.2255]
           ]
-        }
+        },
+        "preamble": 2,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -296,7 +380,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -306,7 +390,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-5-pinnacle"
+        "navigationId": "finale-5-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [823.6246, 84.4484, -356.0084],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [823.6246, 84.4484, -356.0084],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [906.0665, 124.3485, -450.526],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [906.0665, 124.4005, -450.526],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [906.0665, 124.2675, -450.526],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [906.0665, 124.3965, -450.526],
+        "levelOffset": 2
       }
     ]
   },
@@ -338,7 +459,9 @@
             [610.4463, 99.2782, -233.4705],
             [603.6883, 99.2782, -231.7524]
           ]
-        }
+        },
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Threshold Soul Collection",
@@ -362,7 +485,9 @@
             [644.9584, 102.9322, -274.4995],
             [624.5522, 99.3202, -231.3451]
           ]
-        }
+        },
+        "preamble": 2,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -382,7 +507,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -392,7 +517,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-9-pinnacle"
+        "navigationId": "finale-9-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [680.6024, 97.9082, -245.4469],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [680.6024, 97.9082, -245.4469],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [854.0157, 137.8081, -312.4375],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [854.0156, 137.8601, -312.4375],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [854.0156, 137.7271, -312.4375],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [854.0156, 137.8561, -312.4375],
+        "levelOffset": 2
       }
     ]
   },
@@ -417,7 +579,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 3000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase-Reimagined-SylphidMelee",
@@ -502,7 +664,9 @@
             ]
           }
         ],
-        "navigationId": "finale-14-threshold"
+        "navigationId": "finale-14-threshold",
+        "preamble": 3,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -522,7 +686,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -532,7 +696,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-14-pinnacle"
+        "navigationId": "finale-14-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [613.653, 89.1619, -225.1406],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [613.6865, 89.2019, -225.1439],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [736.5616, 112.9217, -341.2223],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [736.5615, 112.9737, -341.2223],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [736.5615, 112.8407, -341.2223],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [736.5615, 112.9697, -341.2223],
+        "levelOffset": 2
       }
     ]
   },
@@ -557,7 +758,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 3000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase-Reimagined-SylphidMelee",
@@ -642,7 +843,9 @@
             ]
           }
         ],
-        "navigationId": "finale-16-threshold"
+        "navigationId": "finale-16-threshold",
+        "preamble": 3,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -662,7 +865,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -672,7 +875,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-16-pinnacle"
+        "navigationId": "finale-16-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [379.8803, 57.9622, -494.3222],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [379.9121, 58.0022, -494.333],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [502.8347, 83.4912, -610.4383],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [502.8346, 83.5082, -610.4383],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [502.8346, 83.4022, -610.4383],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [502.8346, 83.5032, -610.4383],
+        "levelOffset": 2
       }
     ]
   },
@@ -697,7 +937,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 1000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase-Reimagined-Desert-Gnasher-Melee",
@@ -781,7 +1021,9 @@
             ]
           }
         ],
-        "navigationId": "finale-18-threshold"
+        "navigationId": "finale-18-threshold",
+        "preamble": 1,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -801,7 +1043,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -811,7 +1053,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-18-pinnacle"
+        "navigationId": "finale-18-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [788.1189, 93.1904, -189.325],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [788.1488, 93.2304, -189.3097],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [1002.2368, 121.5303, -229.6164],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [1002.2368, 121.5823, -229.6164],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [1002.2368, 121.4493, -229.6164],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [1002.2368, 121.5783, -229.6164],
+        "levelOffset": 2
       }
     ]
   },
@@ -843,7 +1122,9 @@
             [460.9023, 44.3446, 8.9882],
             [454.008, 44.3446, 10.0327]
           ]
-        }
+        },
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Threshold Soul Collection",
@@ -867,7 +1148,9 @@
             [499.2848, 47.9986, -28.445],
             [474.7305, 44.3866, 12.4914]
           ]
-        }
+        },
+        "preamble": 2,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -887,7 +1170,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -897,7 +1180,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-21-pinnacle"
+        "navigationId": "finale-21-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [531.8965, 42.9746, 3.9745],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [531.8965, 42.9746, 3.9745],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [664.6335, 92.3046, 22.9603],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [664.6335, 92.3566, 22.9603],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [664.6335, 92.2236, 22.9603],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [664.6335, 92.3526, 22.9603],
+        "levelOffset": 2
       }
     ]
   },
@@ -922,7 +1242,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 3000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase-Reimagined-SylphidMelee",
@@ -1007,7 +1327,9 @@
             ]
           }
         ],
-        "navigationId": "finale-22-threshold"
+        "navigationId": "finale-22-threshold",
+        "preamble": 3,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -1027,7 +1349,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -1037,7 +1359,44 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-22-pinnacle"
+        "navigationId": "finale-22-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 10,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [391.2244, 31.505, -3.5457],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [391.2466, 31.545, -3.5204],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [592.746, 66.4434, 3.794],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [592.746, 66.4954, 3.794],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [592.746, 66.3624, 3.794],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [592.746, 66.4914, 3.794],
+        "levelOffset": 2
       }
     ]
   },
@@ -1069,7 +1428,9 @@
             [-467.3231, 76.1021, 23.7294],
             [-461.0957, 76.1021, 26.8666]
           ]
-        }
+        },
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Threshold Soul Collection",
@@ -1093,7 +1454,9 @@
             [-520.2874, 79.7561, 32.051],
             [-476.5743, 76.1441, 12.8709]
           ]
-        }
+        },
+        "preamble": 2,
+        "duration": 120
       },
       {
         "name": "Pinnacle Skirmish",
@@ -1112,7 +1475,7 @@
         "clearSignal": null,
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "signal": "ActivateWave1Portals",
             "endSignal": "DeactivateWave1Portals",
             "spawns": [
@@ -1204,7 +1567,9 @@
             ]
           }
         ],
-        "navigationId": "finale-grove-pinnacle"
+        "navigationId": "finale-grove-pinnacle",
+        "preamble": 5,
+        "duration": 120
       },
       {
         "name": "Pinnacle — Avatar of Telos",
@@ -1223,7 +1588,7 @@
         "clearSignal": "BossKilled",
         "waves": [
           {
-            "delayMs": 5000,
+            "delayMs": 0,
             "spawns": [
               {
                 "prefab": "EnemyBase_AvatarOfTelos_Desert_A",
@@ -1233,7 +1598,45 @@
           }
         ],
         "boss": true,
-        "navigationId": "finale-grove-pinnacle"
+        "navigationId": "finale-grove-pinnacle",
+        "preamble": 5,
+        "duration": 120
+      }
+    ],
+    "shardsPerTier": 60,
+    "shardsPerDrop": 5,
+    "thresholdChests": [
+      {
+        "prefab": "loot_chest_reimagined",
+        "position": [-528.1268, 74.7321, -13.2601],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [-528.1268, 74.7321, -13.2601],
+        "levelOffset": 2
+      }
+    ],
+    "pinnacleChests": [
+      {
+        "prefab": "loot_chest_boss_pinnacle_reimagined",
+        "position": [-633.3468, 124.2691, -100.0353],
+        "levelOffset": 0
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_2_reimagined",
+        "position": [-633.3468, 124.2691, -100.0353],
+        "levelOffset": 1
+      },
+      {
+        "prefab": "loot_chest_boss_pinnacle_3_reimagined",
+        "position": [-633.3468, 124.2691, -100.0353],
+        "levelOffset": 2
+      },
+      {
+        "prefab": "loot_chest_threshold_01_reimagined",
+        "position": [-633.3468, 124.2691, -100.0353],
+        "levelOffset": 2
       }
     ]
   }

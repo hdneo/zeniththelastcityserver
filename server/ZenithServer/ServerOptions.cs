@@ -62,10 +62,14 @@ public sealed class ZenFabricOptions
     public float[] CharacterSpawn { get; set; } = [];
     /// <summary>Base chance (0 to 1) for a cleared combat island to spawn an optional miniboss.</summary>
     public double IslandMinibossChance { get; set; } = 0.2;
+    /// <summary>Pins a supported Shifting Isles layout for repeatable runs.</summary>
+    public int? ShiftingIslesLayout { get; set; }
 }
 
 public sealed class AuthOptions
 {
+    /// <summary>Require launcher authentication for game traffic over the existing HTTPS listener.</summary>
+    public bool RequireLauncherSignIn { get; set; }
     /// <summary>Create unknown platform users / logins automatically.</summary>
     public bool AutoRegister { get; set; } = true;
     /// <summary>Still allow ZenFabric connections with an unknown identity token (development).</summary>

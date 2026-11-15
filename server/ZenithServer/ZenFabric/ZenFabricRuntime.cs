@@ -55,6 +55,19 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     /// <summary>Runs an action on the runtime thread.</summary>
     public void Post(Action a) => _queue.Enqueue(a);
 
+    internal void DisconnectBannedAccount(string accountId)
+    {
+        if (!_accounts.IsBanned(accountId)) return;
+        foreach (var worker in ReadyWorkers.Where(w => w.Session?.PlayFabId == accountId).ToArray())
+            DisconnectBannedWorker(worker);
+    }
+
+    private void DisconnectBannedWorker(WorkerConnection worker)
+    {
+        Send(worker, new DisconnectOp { ConnectionStatusCode = 1, Reason = "Account is banned" });
+        worker.Peer.Disconnect();
+    }
+
     protected override Task ExecuteAsync(CancellationToken stoppingToken) =>
         Task.Factory.StartNew(() => Loop(stoppingToken), stoppingToken, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
@@ -264,6 +277,11 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         else
         {
             w.Session = _accounts.ByIdentityToken(auth.IdentityToken);
+            if (w.Session is { } session && _accounts.IsBanned(session.PlayFabId))
+            {
+                DisconnectBannedWorker(w);
+                return;
+            }
             if (w.Session is null && !_opts.Auth.AllowUnknownIdentityTokens)
             {
                 _log.LogWarning("AuthWorker: unknown identity token from {Remote}", w.Remote);
@@ -507,9 +525,12 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             SendCommandResponse(caller, req, []);
             return;
         }
-        var canGrabSoul = req is { ComponentId: StarterWeapons.Grabbable or EnemyLoot.Ownership, CommandIndex: 1 } &&
-            e is { IsAreaOwned: true, EntityType: FinaleSoulCollection.OrbPrefab } && IsVisibleTo(e, caller);
-        if (e is null || !HasOwnerAccess(e, caller) && !canGrabSoul)
+        var canInteract = e is { IsAreaOwned: true } && IsVisibleTo(e, caller) &&
+            (req is { ComponentId: StarterWeapons.Grabbable or EnemyLoot.Ownership, CommandIndex: 1 } &&
+                e.EntityType == FinaleSoulCollection.OrbPrefab ||
+             req is { ComponentId: FinaleRewardChest.Component, CommandIndex: FinaleRewardChest.OpenCommand } &&
+                e.EntityType?.StartsWith("loot_chest_", StringComparison.Ordinal) == true);
+        if (e is null || !HasOwnerAccess(e, caller) && !canInteract)
         {
             SendCommandFailure(caller, req, StatusCode.NotFound, $"Entity {req.EntityId} not found");
             return;

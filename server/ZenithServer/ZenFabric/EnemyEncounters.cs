@@ -11,12 +11,11 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     private const uint Animation = 1002;
     private const uint Lootable = 2011;
     private const int UpdateIntervalMs = 100;
-    private const int StaggerSeconds = 2;
-    private const float MaxStaggerSeconds = 4;
+    private const float InitialStaggerScalar = 2;
 
     private sealed class Encounter(Definition definition, EncounterNavigation? navigation)
     {
-        public Definition Definition { get; } = definition;
+        public Definition Definition { get; set; } = definition;
         public EncounterNavigation? Navigation { get; } = navigation;
         public PriorityQueue<SpawnPoint, long> Replacements { get; } = new();
         public int WaveIndex { get; set; } = -1;
@@ -32,6 +31,9 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public bool Alerted { get; set; }
         public long NextHealAt { get; set; }
         public int Defeated { get; set; }
+        public int MostDefeated { get; set; }
+        public long NextClockUpdate { get; set; }
+        public long SelectBossAt { get; set; }
     }
 
     private sealed class AreaRun(IReadOnlyList<Definition> definitions, IslandFinales.Route? finale,
@@ -46,6 +48,11 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public List<Enemy> Enemies { get; } = new();
         public List<EnemyProjectile> Shots { get; } = new();
         public int IslandsCleared { get; set; }
+        public int Shards { get; set; }
+        public int BossTier { get; set; }
+        public int ThresholdFailures { get; set; }
+        public bool FinaleFinished { get; set; }
+        public Dictionary<long, FinaleRewardChest> Chests { get; } = [];
         public (StoredEntity Entity, int RequiredIslands)? Threshold { get; set; }
     }
 
@@ -61,8 +68,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public Queue<int> Route { get; set; } = [];
         public long PlanRouteAt { get; set; }
         public int Health { get; set; } = spawn.Kind.Health;
-        public int MaxVulnerability { get; } = spawn.Kind.Health * 3 / 4;
-        public int Vulnerability { get; set; } = spawn.Kind.Health * 3 / 4;
+        public int Vulnerability { get; set; } = spawn.Kind.MaxVulnerability;
         public long? StaggerStartedAt { get; set; }
         public HashSet<long> Contributors { get; } = [];
         public long Target { get; set; }
@@ -124,6 +130,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         defeat = null;
         if (worker.SharedSpace is not { } space || !_byId.TryGetValue(target, out var enemy) ||
             enemy.Entity is not { } entity || entity.SharedSpace != space || enemy.Health <= 0 ||
+            enemy.Encounter.PublicEvent is { } timed && now >= timed.EndsAt ||
             DistanceSquared(impact, enemy.Position) > enemy.Spawn.Kind.HitRadius * enemy.Spawn.Kind.HitRadius ||
             DistanceSquared(origin, enemy.Position) > range * range)
             return false;
@@ -156,8 +163,22 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                 enemy.Encounter.Definition.Finale?.Boss == true;
             var dropsLoot = boss || (regularDropEvery > 0 && enemy.Encounter.Defeated % regularDropEvery == 0);
             enemy.Encounter.Defeated++;
-            enemy.Encounter.PublicEvent?.Publish(rt, enemy.Encounter.Defeated);
-            defeat = new(entity.Id, enemy.Position, enemy.Spawn.Kind.Health * 2, dropsLoot, boss, enemy.Contributors);
+            enemy.Encounter.PublicEvent?.Publish(rt, now, enemy.Encounter.Defeated);
+            var run = _areas[space];
+            // Retrying a timed-out wave does not roll shards again for the same objective progress.
+            if (!boss && enemy.Encounter.Defeated > enemy.Encounter.MostDefeated &&
+                run.Finale is { } route && run.Encounters[^1].WaveIndex < 0 &&
+                run.Shards < route.ShardsPerTier * 3 &&
+                Random.Shared.Next(100) <= 50)
+            {
+                run.Shards = Math.Min(run.Shards + route.ShardsPerDrop, route.ShardsPerTier * 3);
+                var pinnacle = run.Encounters[^1].SignalEntity!;
+                EncounterSignals.SetShardProgress(rt, pinnacle, run.Shards, enemy.Position);
+            }
+            enemy.Encounter.MostDefeated = Math.Max(enemy.Encounter.MostDefeated, enemy.Encounter.Defeated);
+            // The finale chest supplies the Pinnacle loot. Preserve direct drops for other bosses.
+            defeat = new(entity.Id, enemy.Position, enemy.Spawn.Kind.Experience,
+                dropsLoot && enemy.Encounter.Definition.Finale?.Boss != true, boss, enemy.Contributors);
             if (enemy.CountsForWave) EnemyDefeated(enemy.Encounter, enemy.Spawn, now);
         }
         return true;
@@ -177,6 +198,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                 foreach (var enemy in run.Enemies) Remove(rt, enemy);
                 foreach (var shot in run.Shots) rt.DeleteEntity(shot.Entity.Id, null);
                 foreach (var signal in run.Signals.Values) rt.DeleteEntity(signal.Id, null);
+                foreach (var chest in run.Chests.Values) rt.DeleteEntity(chest.Entity.Id, null);
                 foreach (var encounter in run.Encounters)
                 {
                     if (encounter.PublicEvent is { } active) rt.DeleteEntity(active.Entity.Id, null);
@@ -230,7 +252,10 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
 
     public bool IsFinaleExit(WorkerConnection worker, (double X, double Y, double Z) position) =>
         worker.SharedSpace is { } space && _areas.TryGetValue(space, out var run) && run.Finale is { } route &&
-        run.FinaleCleared == route.Encounters.Length && DistanceSquared(position, route.Exit) <= 25;
+        run.FinaleFinished && DistanceSquared(position, route.Exit) <= 25;
+
+    public FinaleRewardChest? FindChest(WorkerConnection worker, long id) =>
+        worker.SharedSpace is { } space && _areas.TryGetValue(space, out var run) ? run.Chests.GetValueOrDefault(id) : null;
 
     public FinaleSoulCollection? FindSouls(WorkerConnection worker, long id) =>
         worker.SharedSpace is { } space && _areas.TryGetValue(space, out var run)
@@ -290,7 +315,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             enemy.Health += healed;
             if (enemy.Health == maximum) enemy.Contributors.Clear();
             if (enemy.StaggerStartedAt is null)
-                enemy.Vulnerability = Math.Min(enemy.MaxVulnerability, enemy.Vulnerability + healed);
+                enemy.Vulnerability = Math.Min(enemy.Spawn.Kind.MaxVulnerability, enemy.Vulnerability + healed);
             var update = HealthUpdate(enemy.Health, vulnerability: enemy.Vulnerability);
             update.AddObject(1003, heal =>
             {
@@ -319,13 +344,13 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         UpdateTarget(rt, enemy, target?.CharacterId ?? 0, now);
         if (enemy.StaggerStartedAt is { } stagger)
         {
-            if (now - stagger < StaggerSeconds * 1000) return;
+            if (now - stagger < kind.StaggerSeconds * 1000) return;
             SetStagger(rt, enemy, null);
-            enemy.Vulnerability = enemy.MaxVulnerability;
+            enemy.Vulnerability = kind.MaxVulnerability;
             var update = new SchemaWriter();
             update.AddInt32(18, enemy.Vulnerability);
-            update.AddFloat(21, StaggerSeconds);
-            update.AddFloat(22, StaggerSeconds);
+            update.AddFloat(21, kind.StaggerSeconds);
+            update.AddFloat(22, InitialStaggerScalar);
             rt.ReplaceComponentSnapshot(enemy.Entity!, CharacterEntities.PublicActorStats, Stats(enemy), update.ToArray());
             enemy.NextAttack = Math.Max(enemy.NextAttack, now + 900);
         }
@@ -392,23 +417,57 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         if (encounter.WaveIndex < 0)
         {
             var finale = definition.Finale;
-            if (finale is not null && (run.FinaleCleared != finale.Order || now < run.NextFinaleAt ||
+            if (finale is not null && (run.FinaleFinished || run.FinaleCleared != finale.Order || now < run.NextFinaleAt ||
                 run.Threshold is { } threshold && run.IslandsCleared < threshold.RequiredIslands)) return;
             var trigger = finale?.Trigger ?? definition.Center;
             var radius = finale?.TriggerRadius ?? definition.StartRadius;
-            if (!workers.Any(worker => getPlayer(worker) is { } player &&
-                DistanceSquared(player.Position, trigger) <= radius * radius)) return;
+            if (encounter.SelectBossAt == 0 && !workers.Any(worker => getPlayer(worker) is { } player &&
+                    DistanceSquared(player.Position, trigger) <= radius * radius)) return;
+            if (finale?.Boss == true)
+            {
+                if (encounter.SelectBossAt == 0)
+                {
+                    foreach (var signal in finale.StartSignals.Where(signal => signal == "StartPinnacleEvent"))
+                        EncounterSignals.SendEvent(rt, encounter.SignalEntity!, signal);
+                    EncounterSignals.SendEvent(rt, encounter.SignalEntity!, "LowerColumns");
+                    EncounterSignals.SendEvent(rt, encounter.SignalEntity!, "StartCollector");
+                    encounter.SelectBossAt = now + 20_000;
+                    return;
+                }
+                if (now < encounter.SelectBossAt) return;
+                run.BossTier = Math.Min(run.Shards / run.Finale!.ShardsPerTier, 2);
+                encounter.Definition = definition = IslandFinales.SelectBoss(definition, run.BossTier);
+                finale = definition.Finale!;
+            }
             encounter.WaveIndex = 0;
             if (finale is not null)
             {
                 encounter.PublicEvent = new IslandPublicEvent(rt, space, definition, finale, now);
+                encounter.NextClockUpdate = encounter.PublicEvent.StartsAt + 1000;
                 if (encounter.SignalEntity is { } signal)
-                    foreach (var message in finale.StartSignals) EncounterSignals.SendEvent(rt, signal, message);
-                if (finale.Collect is { } collection)
-                    encounter.Souls = new FinaleSoulCollection(rt, space, collection, now);
+                    foreach (var message in finale.StartSignals.Where(message => !finale.Boss || message != "StartPinnacleEvent"))
+                        EncounterSignals.SendEvent(rt, signal, message);
+                if (finale.Boss) EncounterSignals.SendEvent(rt, encounter.SignalEntity!, "UpdateHUD");
             }
-            if (encounter.Souls is null) ScheduleWave(rt, encounter, now);
+            if (finale?.Collect is null) ScheduleWave(rt, encounter, encounter.PublicEvent?.StartsAt ?? now);
             log.LogInformation("Encounter started in {Realm}: {Encounter}", space.Realm, definition.Name);
+        }
+
+        if (encounter.PublicEvent is { RemoveAt: 0 } active)
+        {
+            if (now < active.StartsAt) return;
+            if (now >= active.EndsAt && !ObjectivesMet(encounter))
+            {
+                FinishTimedOut(rt, space, run, encounter, now);
+                return;
+            }
+            if (now >= encounter.NextClockUpdate)
+            {
+                active.Publish(rt, now);
+                encounter.NextClockUpdate = now + 1000;
+            }
+            if (definition.Finale?.Collect is { } collection && encounter.Souls is null)
+                encounter.Souls = new FinaleSoulCollection(rt, space, collection, now);
         }
 
         if (encounter.Souls is { } souls)
@@ -422,7 +481,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             else if (souls.Collected != encounter.PublishedSouls)
             {
                 encounter.PublishedSouls = souls.Collected;
-                encounter.PublicEvent?.Publish(rt, souls.Collected);
+                encounter.PublicEvent?.Publish(rt, now, souls.Collected);
             }
             return;
         }
@@ -433,6 +492,13 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             {
                 rt.DeleteEntity(completed.Entity.Id, null);
                 encounter.PublicEvent = null;
+                if (definition.Finale is { Boss: false } finale && run.FinaleCleared == finale.Order)
+                {
+                    encounter.WaveIndex = -1;
+                    encounter.Defeated = encounter.Alive = encounter.RemainingReplacements = encounter.PublishedSouls = 0;
+                    encounter.Alerted = false;
+                    return;
+                }
             }
             if (encounter.SpawnMinibossAt != 0 && now >= encounter.SpawnMinibossAt && definition.Miniboss is { } miniboss)
             {
@@ -487,16 +553,26 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     {
         var definition = encounter.Definition;
         log.LogInformation("Encounter cleared in {Realm}: {Encounter}", space.Realm, definition.Name);
-        encounter.PublicEvent?.Publish(rt, progress, complete: true);
+        encounter.PublicEvent?.Publish(rt, now, progress, IslandPublicEvent.Status.Complete);
         if (encounter.SignalEntity is { } cleared)
         {
             if (definition.ClearEvent is { } message) EncounterSignals.SendEvent(rt, cleared, message);
             if (definition.Finale is null || definition.Finale.Boss) EncounterSignals.SetActive(rt, cleared);
         }
-        if (definition.Finale is not null)
+        if (definition.Finale is { } stage)
         {
             run.FinaleCleared++;
             run.NextFinaleAt = encounter.PublicEvent?.RemoveAt ?? now;
+            if (stage.Boss)
+            {
+                SpawnChest(rt, space, run, run.Finale!.PinnacleChests[run.BossTier], boss: true);
+                run.FinaleFinished = true;
+            }
+            else if (stage.Order == run.Finale!.LastThresholdStage)
+            {
+                // The second collector or the final skirmish unlocks the Threshold chest.
+                SpawnChest(rt, space, run, run.Finale.ThresholdChests[run.ThresholdFailures == 0 ? 1 : 0], boss: false);
+            }
         }
         if (definition.CountsTowardClear && run.Threshold is { } threshold)
         {
@@ -505,6 +581,51 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         }
         if (definition.Miniboss is not null && Random.Shared.NextDouble() < minibossChance)
             encounter.SpawnMinibossAt = now + 3000;
+    }
+
+    private void FinishTimedOut(ZenFabricRuntime rt, (string Realm, string Area) space, AreaRun run,
+        Encounter encounter, long now)
+    {
+        var stage = encounter.Definition.Finale!;
+        encounter.PublicEvent!.Publish(rt, now, status: IslandPublicEvent.Status.Failed);
+        encounter.Souls?.Remove(rt);
+        encounter.Souls = null;
+        encounter.Replacements.Clear();
+        encounter.StartWaveAt = encounter.EnableBossPortalsAt = 0;
+        encounter.WaveIndex = encounter.Definition.Waves.Length;
+        var removed = new HashSet<long>();
+        foreach (var enemy in run.Enemies.Where(enemy => enemy.Encounter == encounter).ToArray())
+        {
+            if (enemy.Entity is { } entity) removed.Add(entity.Id);
+            Remove(rt, enemy);
+            run.Enemies.Remove(enemy);
+        }
+        foreach (var shot in run.Shots.Where(shot => removed.Contains(shot.Shooter)).ToArray())
+        {
+            rt.DeleteEntity(shot.Entity.Id, null);
+            run.Shots.Remove(shot);
+        }
+        if (stage.Boss)
+        {
+            var signal = encounter.SignalEntity!;
+            EncounterSignals.SendEvent(rt, signal, "Failed");
+            EncounterSignals.SetActive(rt, signal);
+            SpawnChest(rt, space, run, run.Finale!.PinnacleChests[3], boss: false);
+            run.FinaleFinished = true;
+        }
+        else if (stage.Order <= run.Finale!.LastThresholdStage) run.ThresholdFailures++;
+        log.LogInformation("Encounter timed out in {Realm}: {Encounter}", space.Realm, encounter.Definition.Name);
+    }
+
+    private static bool ObjectivesMet(Encounter encounter) =>
+        encounter.Souls?.Complete == true || encounter.Definition.Finale?.Collect is null &&
+        encounter.Defeated == encounter.Definition.Waves.Sum(wave => wave.Spawns.Length);
+
+    private static void SpawnChest(ZenFabricRuntime rt, (string Realm, string Area) space, AreaRun run,
+        IslandFinales.Chest definition, bool boss)
+    {
+        var chest = new FinaleRewardChest(rt, space, definition, boss);
+        run.Chests.Add(chest.Entity.Id, chest);
     }
 
     private static void ScheduleWave(ZenFabricRuntime rt, Encounter encounter, long now)
@@ -587,7 +708,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     }
 
     private static (float Duration, double Start)? CombatVulnerability(Enemy enemy) =>
-        enemy.StaggerStartedAt is { } start ? (StaggerSeconds, start / 1000d) : null;
+        enemy.StaggerStartedAt is { } start ? (enemy.Spawn.Kind.StaggerSeconds, start / 1000d) : null;
 
     private static bool CanReachForMelee(Enemy enemy, (double X, double Y, double Z) target) =>
         enemy.Encounter.Navigation is { } navigation && enemy.NavigationCell is { } from &&
@@ -755,8 +876,8 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
 
     private static byte[] Stats(Enemy enemy) =>
         CharacterEntities.PublicStatsSnapshot(role: 0, enemy.Health, enemy.Spawn.Kind.Health,
-            enemy.Spawn.Kind.Damage, enemy.Spawn.Kind.Damage, enemy.Vulnerability, enemy.MaxVulnerability,
-            StaggerSeconds, MaxStaggerSeconds);
+            enemy.Spawn.Kind.Damage, enemy.Spawn.Kind.Damage, enemy.Vulnerability, enemy.Spawn.Kind.MaxVulnerability,
+            enemy.Spawn.Kind.StaggerSeconds, enemy.Spawn.Kind.StaggerSeconds * 2, level: 200, staggerScalar: InitialStaggerScalar);
 
     internal static SchemaWriter HealthUpdate(int health, int damage = 0, long attacker = 0, long victim = 0,
         int? vulnerability = null)

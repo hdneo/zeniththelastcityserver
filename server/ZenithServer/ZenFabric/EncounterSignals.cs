@@ -1,3 +1,4 @@
+using System.Globalization;
 using Zenith.Protocol.Components;
 using Zenith.Protocol.Schema;
 using Zenith.Protocol.ZenFabric;
@@ -100,6 +101,19 @@ internal static class EncounterSignals
     public static void SetProgress(ZenFabricRuntime rt, StoredEntity entity, int cleared, int required)
     {
         PublishCounters(rt, entity, [Counter("islandsCleared", cleared), Counter("requiredNumIslands", required)]);
+    }
+
+    public static void SetShardProgress(ZenFabricRuntime rt, StoredEntity entity, int count,
+        (float X, float Y, float Z) position)
+    {
+        var coordinates = new SchemaWriter();
+        coordinates.AddString(1, string.Create(CultureInfo.InvariantCulture, $"({position.X:F3}, {position.Y:F3}, {position.Z:F3})"));
+        var location = coordinates.ToArray();
+        rt.ReplaceComponentSnapshot(entity, 4042, location, location);
+        var progress = new SchemaWriter();
+        progress.AddFloat(1, count);
+        var data = progress.ToArray();
+        rt.ReplaceComponentSnapshot(entity, 4024, data, data);
     }
 
     public static void SetBossRushWave(ZenFabricRuntime rt, StoredEntity entity, int waveIndex, IReadOnlyList<int> counts)

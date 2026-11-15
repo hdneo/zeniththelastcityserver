@@ -3,11 +3,11 @@ using Zenith.Protocol.Components;
 using Zenith.Protocol.Schema;
 using Zenith.Protocol.ZenFabric;
 
-internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
+internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool stopAfterFirstFinale = false)
 {
     private sealed record Area(string Id, string Prefab);
     private sealed record Route(Area Area, (double X, double Y, double Z) Gate, (double X, double Y, double Z) Exit);
-    private enum PendingTeleport { None, AdventureRecovery, ReturnToCity }
+    private enum PendingTeleport { None, AdventureRecovery, ReturnToCity, FinaleReturn }
 
     private static readonly Area Hub = new("6484fa5c-ad17-4b11-9412-f912afd75c14",
         "079955399a35be944956b3b059e0c5a7");
@@ -30,9 +30,11 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
 
     public const int MapCount = 4;
     public int RouteIndex => _route;
+    public string CurrentPrefab => _current.Prefab;
     public EncounterScenario.Stop[]? DailyStops { get; private set; }
     public bool StartEncounter => _expected != Hub && !_walkedBackFromBossRush;
     public bool InChallengeArea => _current != Hub;
+    public bool ReturningFromFinale => _pendingTeleport == PendingTeleport.FinaleReturn;
 
     public void RecordPrefab(AddComponentOp prefab)
     {
@@ -69,7 +71,7 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
             _routes.All(gate => _prefabs.ContainsValue(gate.Area.Prefab)), "all gate maps published before world entry");
     }
 
-    private static (double X, double Y, double Z) ReadPosition(JsonElement value) =>
+    internal static (double X, double Y, double Z) ReadPosition(JsonElement value) =>
         (value[0].GetDouble(), value[1].GetDouble(), value[2].GetDouble());
 
     public void CheckRemoval(long entityId)
@@ -122,7 +124,8 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
 
     public void CheckTeleport(ReadOnlySpan<byte> data, bool recovering)
     {
-        Require(_pendingTeleport == (recovering ? PendingTeleport.AdventureRecovery : PendingTeleport.ReturnToCity),
+        Require(recovering ? _pendingTeleport == PendingTeleport.AdventureRecovery :
+            _pendingTeleport is PendingTeleport.ReturnToCity or PendingTeleport.FinaleReturn,
             "gate crossing does not start a teleport");
         var (x, y, z) = recovering ? (-395.8289, 36.9117, 65.9843) : (26.538, 6.797, 26.493);
         var teleport = new SchemaReader(data);
@@ -137,7 +140,7 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
     {
         if (_expected == Hub)
         {
-            if (_pendingTeleport == PendingTeleport.ReturnToCity) return null;
+            if (_pendingTeleport is PendingTeleport.ReturnToCity or PendingTeleport.FinaleReturn) return null;
             if (_route == _routes.Length - 1) _walkedBackFromBossRush = true;
             else _route++;
             _expected = _routes[_route].Area;
@@ -164,11 +167,26 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0)
     public ZfOp? FinishTeleport(long avatarId)
     {
         Require(_pendingTeleport != PendingTeleport.None, "expected a recovery or an explicit return");
-        var recovering = _pendingTeleport == PendingTeleport.AdventureRecovery;
+        var finished = _pendingTeleport;
         _pendingTeleport = PendingTeleport.None;
-        if (!recovering) return null;
+        if (finished == PendingTeleport.FinaleReturn)
+        {
+            Require(_current == Hub, "finale portal returns to Neo City");
+            Console.WriteLine("   [OK] Pinnacle return portal arrived in Neo City");
+            if (_route == 1 || stopAfterFirstFinale) return null;
+            _expected = _routes[++_route].Area;
+            return Move(avatarId, _routes[_route].Gate);
+        }
+        if (finished != PendingTeleport.AdventureRecovery) return null;
         Console.WriteLine("   [OK] Adventure recovery checkpoint");
         return WalkBack(avatarId);
+    }
+
+    public ComponentUpdateOp EnterFinalePortal(long avatarId, (double X, double Y, double Z) exit)
+    {
+        _expected = Hub;
+        _pendingTeleport = PendingTeleport.FinaleReturn;
+        return Move(avatarId, exit);
     }
 
     private ComponentUpdateOp WalkBack(long avatarId)

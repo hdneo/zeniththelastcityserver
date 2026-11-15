@@ -24,9 +24,10 @@ Settings in `server/ZenithServer/appsettings.json` (section `Zenith`) or via env
 | `ZenFabric.CharacterSpawn` | optional three coordinates that override the Neo City or Classic starter position |
 | `ZenFabric.GameLogicWorkerToken` | token an external logic worker can use to log in |
 | `Auth.AutoRegister` | create accounts automatically |
+| `OperatorToken` | optional bearer token for the HTTPS operator API |
 | `Realms` | realm entries with `Tags` for filtered lookups and optional `WorkerHost`/`WorkerPort` |
 
-Data in `data/`: `accounts.json`, `world.json` (entities with the Persistence component), `zenfabric_rsa.pem`, `titledata.json` (optional), `logs/http.jsonl` (every request; unimplemented ones are marked with `"handled": false`).
+The JSON backend keeps accounts in `data/accounts.json`, persistent entities in `data/world.json`, and announcements in `data/news.json`. The data directory also holds `zenfabric_rsa.pem`, optional `titledata.json`, and `logs/http.jsonl`.
 
 Connecting the game: [04_Server_Addresses.md](04_Server_Addresses.md).
 
@@ -34,7 +35,7 @@ Connecting the game: [04_Server_Addresses.md](04_Server_Addresses.md).
 
 Zenith uses JSON storage when `ConnectionStrings:ZenithMySql` is blank or unset.
 
-Create the MySQL database and give the Zenith login `CREATE`, `SELECT`, `INSERT`, and `UPDATE` on it. Fill in the top-level `ConnectionStrings` section of `server/ZenithServer/appsettings.json`:
+Create the MySQL database and give the Zenith login `CREATE`, `SELECT`, `INSERT`, and `UPDATE` on it. After the first startup creates `zenith_news`, grant `DELETE` on that table to let the operator API withdraw posts. Fill in the top-level `ConnectionStrings` section of `server/ZenithServer/appsettings.json`:
 
 ```json
 "ConnectionStrings": {
@@ -46,7 +47,41 @@ Set the `ConnectionStrings__ZenithMySql` environment variable to override the fi
 
 Use the same `Zenith:DataDirectory` as the JSON-backed server for the first MySQL startup. Zenith creates the `zenith_accounts` and `zenith_world` tables in the configured database, imports any `accounts.json` and `world.json` it finds in one transaction, and records completion in MySQL. A first startup without those files initializes empty storage. Existing database records take precedence over matching JSON records. The import leaves the original files available as backups. Subsequent starts read MySQL directly. If MySQL is configured and unavailable, startup fails so the server cannot silently load an older JSON copy.
 
-MySQL stores one record per account, including characters, preferences, PlayFab data, reports, Zennies, and cosmetics. The world record contains the entity ID allocator and persistent entity snapshots. Use one running Zenith process per database because account and entity state are cached in memory. Session tokens are issued again at login after a restart. Certificates, RSA keys, operator configuration, and capture logs use the local data directory.
+MySQL stores one record per account, including characters, preferences, PlayFab data, friends, relations, reports, bans, Zennies, and cosmetics. The world record contains the entity ID allocator and persistent entity snapshots. Zenith creates `zenith_news` for announcements. Use one running Zenith process per database because account and entity state are cached in memory. Session tokens are issued again at login after a restart. Certificates, RSA keys, and capture logs use the local data directory.
+
+## Friends and moderation
+
+Friend invitations are account-wide and appear on the recipient's selected character. Accepting adds both players to each other's lists. Blocking removes an existing friendship or invitation and prevents a new invitation in either direction. Unblocking allows a fresh invitation. The stock client uses saved mute and block relations for its player controls. Live voice transport still depends on the client’s external voice service.
+
+The PlayFab report call saves the reporter, target, timestamp, and comment. The operator can review reports and apply permanent or time-limited account bans. A ban ends active game connections and prevents that account from signing in or joining a realm. Use [launcher authentication](04_Server_Addresses.md#windows-launcher-window) for a shared server with account bans. The local compatibility login accepts platform identifiers without verifying ownership.
+
+Set `Zenith__OperatorToken` to a private random token in the server environment before starting it. Send `Authorization: Bearer <token>` to the server's HTTPS listener. The operator routes work directly on that listener when launcher authentication is enabled.
+
+| Request | Purpose |
+| --- | --- |
+| `GET /api/operator/reports?status=pending` | List pending reports. Also accepts `resolved`, `dismissed`, or `all`. |
+| `PUT /api/operator/reports/{reporterId}/{index}` | Review a report with `{"status":"resolved","note":"Reviewed"}` or use `dismissed`. Use the `ReporterId` and `Index` returned by the report list. |
+| `PUT /api/operator/accounts/{id}/ban` | Ban by PlayFab ID with `{"reason":"Reason for the ban"}`. Include a future ISO 8601 `expiresAt` for a temporary ban. |
+| `DELETE /api/operator/accounts/{id}/ban` | Lift the account ban. |
+
+## Publishing launch news
+
+The stock game's news panel loads published items from `/api/news/prod` at launch. The server logs published headlines on startup and reads the current feed on each request. Posts appear newest first. A future `time` schedules publication.
+
+Publish over HTTPS using the operator token. This example assumes the server's local CA is trusted and the token is available in your PowerShell environment.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:Zenith__OperatorToken" }
+$post = @{ title = "Welcome to Zenith"; content = "The community realm is open." } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri https://localhost/api/operator/news -Headers $headers -ContentType application/json -Body $post
+```
+
+Use `GET /api/operator/news` to list published and scheduled posts and `DELETE /api/operator/news/{id}` to withdraw a post using its returned `Id`. In MySQL mode you can also publish directly in the configured database. Supply UTC in `published_at`.
+
+```sql
+INSERT INTO zenith_news (id, published_at, title, content)
+VALUES (UUID(), UTC_TIMESTAMP(6), 'Welcome to Zenith', 'The community realm is open.');
+```
 
 ## Test without the game
 
@@ -67,7 +102,11 @@ Add `--user roster-test --character Wirecheck` to the test client arguments to e
 
 Also pass `--spawn` to check invalid tickets, unknown characters, entity links and authority, and duplicate requests. The same test acknowledges avatar and world readiness, checks the teleport event, and confirms the destination.
 
-Use `--character IslesTest --challenges` to create a classless test character and check the starting stats, shoulder bow, Air Chops projectile and all three gate routes over UDP.
+Use `--character IslesTest --challenges` to create a classless test character and check the starting stats, shoulder bow, Air Chops projectile and all three gate routes over UDP. Allow up to 20 minutes for the full combat run, including Trials of Telos.
+
+Use `--character FinaleTest --finales` to run Shifting Isles and Wasteland Grove through Threshold and Pinnacle, open each boss chest, claim its reward, and return through both portals. The test checks the event clock and objective counters, distant chest opens, and duplicate redemption. Use `--finale-timeout` to let the Shifting Isles boss timer expire and exercise the consolation chest and return portal. Run against an isolated realm with the relevant loot pools enabled. The full finale run allows 15 minutes. The timeout scenario allows six minutes.
+
+For a repeatable skirmish run, start the test server with `Zenith__ZenFabric__ShiftingIslesLayout=2`. Use layout `4` to test the Shifting Isles collection variant. Wasteland Grove runs both collection stages followed by Pinnacle skirmish and the boss in either case.
 
 ## Capture references
 
@@ -87,13 +126,19 @@ Classless characters start in Neo City. The server publishes the city's bundled 
 
 The November 10 capture supplies the area template IDs, prefab paths and city signage. The installed client supplies the prefab addresses, checkpoint transforms, and encounter graphs. Each realm has one shared encounter run per area. The run resets when the area becomes empty.
 
-Shifting Isles selects one layout per UTC day from a shuffled rotation. Everyone entering on the same day gets the same layout, and restarting the server preserves the selection. At midnight UTC the city gate switches to the new layout. Players already inside can finish their run and get the new layout after returning to the city. The [rotation data](../server/ZenithServer/ClientData/daily_layouts.json) covers layouts 2, 4, 5, 9, 14, 16, 18, 21, and 22 from the build 56557 client. The remaining bundled layouts use additional encounter sequences that still need server support.
+Shifting Isles selects one layout per UTC day from a shuffled rotation. Everyone entering on the same day gets the same layout, and restarting the server preserves the selection. At midnight UTC the city gate switches to the new layout. Players already inside can finish their run and get the new layout after returning to the city. The [rotation data](../server/ZenithServer/ClientData/daily_layouts.json) covers layouts 2, 4, 5, 9, 14, 16, 18, 21, and 22 from the build 56557 client. Set `Zenith:ZenFabric:ShiftingIslesLayout` to one of those numbers to pin it across the UTC rollover. The remaining bundled layouts use additional encounter sequences that still need server support.
 
 Wasteland Grove has three combat islands. The rotating Shifting Isles layouts have one to three combat islands. Each starts with its authored opening pack, then spawns up to ten reinforcements at its marked spawners. A dead reinforcement can be replaced after two seconds while the wave still has spawns available. Some islands roll for an optional miniboss when cleared. Set `Zenith:ZenFabric:IslandMinibossChance` to change the base chance, which defaults to 0.2.
 
-After the party clears the combat islands and reaches Threshold, skirmish layouts spawn enemy waves and collection layouts ask players to carry soul orbs to two collectors in sequence. Clearing Threshold unlocks Pinnacle. Wasteland Grove opens Pinnacle with a skirmish before the Avatar of Telos, and Shifting Isles starts with the Avatar. Defeating it uses the boss loot pool and opens the return portal to Neo City. The [finale data](../server/ZenithServer/ClientData/island_finales.json) uses the client’s checkpoints, spawners, collectors, and portal positions. Wave balance and boss attacks use the server’s local rules. The stock event timers, difficulty tiers, and reward chests still need support.
+After the combat islands, Threshold runs a skirmish or two soul collectors in sequence. Each public event has a 120-second countdown after its authored preamble. A Threshold or Pinnacle skirmish timeout clears the stage's enemies and souls and allows a retry. The successful Threshold clear spawns a chest. A clear after a Threshold timeout gives the minor chest under the local reward rules.
+
+Wasteland Grove has a Pinnacle skirmish before the boss. The server rolls for shared Telos shards on eligible defeats and selects Avatar variant A, B, or C after the 20-second collector sequence. The selection uses 10 shards per tier in Shifting Isles and 60 in Wasteland Grove. Each successful roll credits one shard in Shifting Isles or five in Wasteland Grove under the local rules. The boss result spawns the matching chest, or a consolation chest on timeout, and opens the return portal to Neo City. Touch a chest to spawn a personal loot drop. Each character can redeem it once per run, and the loot saves to inventory when claimed.
+
+The [finale data](../server/ZenithServer/ClientData/island_finales.json) uses the client's checkpoints, spawners, preambles, collectors, chest prefabs and positions, and portal positions. Shard credit and chest item pools use local rules. The original quest reward tables, Avatar health and attack behavior, and headset presentation still need verification.
 
 The Trials of Telos arena uses the bundled Boss Rush sequence of two Fire Titans, two Nature Elementals, and Boulger. The next wave starts three seconds after the previous one is defeated.
+
+The November 10 build 56557 capture gives level-200 max health of 80,000 for the Gnasher Berserker, 70,000 for the Gnasher Gunner, 1,800,000 for Ancient Aqueos and the Boulger miniboss, and 5,000,000 for the Fire Titan. The server uses those values and the bundled vulnerability ratios and stagger durations for the corresponding prefabs. Other enemy health values use local estimates. Enemy attack damage, player damage formulas and group scaling are still local approximations.
 
 After combat defeat, players can move while downed and use the self-handshake to revive at their current position. Enemies ignore downed players and regain health when no living players remain in the arena. Falls through the map use the most recent checkpoint.
 
@@ -105,10 +150,12 @@ Edit `Zenith:EnemyLoot` in `server/ZenithServer/appsettings.json` and restart th
 
 The regular pool includes five Desert armor pieces and the Desert bow. The boss pool adds the Branded Reaper, Frozen Soul, Druidic Warrior, and Pirate armor sets. The named sets retain their client-defined rarity. Use the [build 56557 item catalog](data/item_catalog-56557.json) to find IDs. The server accepts visible armor that classless characters can equip in the five armor slots and the starter or Desert bow.
 
+Gear drops carry armor, damage, and primary-stat rolls from the build 56557 item progression tables. A drop keeps the same rolls when claimed, moved or reloaded. Existing saved drops receive rolls from their item instance IDs. Starter gear uses the client's bundled base stats, and equipped bows contribute their damage to server-side arrows.
+
 ## Neo City cosmetic kiosk
 
 The wallet session, transaction start and cosmetic checkout commands support the 39 armor cosmetics in the build 56557 City Kiosk catalog. The server checks item IDs and prices against that catalog, saves purchases to the account and adds the items to the cosmetic bag. Ownership carries across characters and server restarts. Repeating a purchase keeps the existing item and balance.
 
 Set `StartingZennies` under `Zenith` in `server/ZenithServer/appsettings.json` to change the starting balance, then restart the server. The default is 5,000. Saved balances take precedence after a purchase.
 
-Run `--character KioskTest --shop` with `ZenithTestClient` to check the wallet handshake, transaction start, checkout, owned-item retry and inventory updates. This mode creates a classless character and purchases the Shin boots. Cosmetic equipment commands still need implementation and the kiosk UI needs a headset check.
+Characters can equip and unequip owned cosmetics in the five cosmetic equipment slots. Placement is saved per character and restored at login. Run `--character KioskTest --shop` with `ZenithTestClient` to check the wallet handshake, checkout, owned-item retry, and cosmetic equipment updates. This mode creates a classless character and purchases the Shin boots. On a fresh test account, set `Zenith:StartingZennies` to `1000` to also exercise the insufficient-funds response on a subsequent purchase. The kiosk UI and visible cosmetics still need a headset check.

@@ -16,6 +16,8 @@
     <ProjectReference Include="..\..\shared\Zenith.Protocol\Zenith.Protocol.csproj" />
     <Content Include="..\..\server\ZenithServer\ClientData\daily_layouts.json" Link="daily_layouts.json"
              CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\server\ZenithServer\ClientData\island_finales.json" Link="island_finales.json"
+             CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

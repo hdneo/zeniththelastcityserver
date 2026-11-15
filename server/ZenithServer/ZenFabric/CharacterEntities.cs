@@ -28,7 +28,7 @@ internal static class CharacterEntities
     internal const uint Friend = 3012;
     private const uint PlayerStatus = 3501;
     private const uint Party = 3503;
-    private const uint InviteRequestHandler = 3511;
+    internal const uint InviteRequestHandler = 3511;
     private const uint VoiceChat = 3705;
     internal const uint PublicActorStats = 4021;
     private const uint LatencyShield = 4040;
@@ -71,7 +71,7 @@ internal static class CharacterEntities
 
     public static SpawnEntity[] Build(long firstId, long playerId, long workerId, string accountId,
         StoredCharacter character, uint platform, (float X, float Y, float Z) position, Dictionary<string, string> stats,
-        CosmeticWallet wallet, CharacterGear gear)
+        CosmeticWallet wallet, CharacterGear gear, PlayerRelations relations, byte[] invitations)
     {
         var avatarId = firstId + 1;
         var headId = firstId + 2;
@@ -133,7 +133,7 @@ internal static class CharacterEntities
                 // The local runtime already controls visibility, so the interest map starts empty.
                 Make(Ids.Interest, w => w.AddEmptyList(1)),
                 ActorInfo(character.Name),
-                Credentials(accountId, workerId, character, platform, wallet.Items),
+                Credentials(accountId, workerId, character, platform, wallet.Items, relations),
                 Make(Ids.CharacterAppearanceComponent, w =>
                 {
                     w.AddMap(1, character.Appearance, (entry, key) => entry.AddUInt32(1, key),
@@ -145,6 +145,17 @@ internal static class CharacterEntities
                 Make(ActorStatusEffects, w => w.AddEmptyList(1)),
                 Make(Combat, w => WriteCombatState(w, character.Type == 4 ? StarterWeapons.MaxAmmo : null)),
                 new(Party, EmptyParty),
+                // The voice panel reads guild membership even for characters without a guild.
+                Make(Ids.GuildInterfaceComponent, w =>
+                {
+                    w.AddString(1, null); // Guild entity key
+                    w.AddString(2, null); // Guild name
+                    w.AddString(3, null); // Role
+                    w.AddInt32(4, 0);     // Permissions
+                    w.AddString(5, null); // Creator name
+                    w.AddString(6, null); // Creator platform
+                    w.AddString(7, null); // Creator platform account
+                }),
                 Make(Vfx, w => w.AddEmptyOption(1)),
                 Make(PlayerAggroMap, w => w.AddEmptyList(1)),
                 Make(Inventory, w => WriteInventory(w, equipped, accountId, wallet.Items, cosmetics, gear)),
@@ -156,7 +167,7 @@ internal static class CharacterEntities
                 Make(Ids.PlayerWorldPersistenceComponent, WriteInitialWorldPersistence),
                 new(Equipment, EquipmentSnapshot(equipped)),
                 new(Friend, []),
-                Make(InviteRequestHandler, w => w.AddEmptyList(1)),
+                new(InviteRequestHandler, invitations),
                 new(CosmeticShop.Wallet, CosmeticShop.WalletState(wallet.Balance)),
                 new(Ids.PlayerLifecycleComponent, PlayerLifecycle(3, null)),
                 new(Ids.PlayerCharacterComponent, PlayerLinks(firstId, avatarId, playerId)),
@@ -262,7 +273,7 @@ internal static class CharacterEntities
         Item(StarterItemInstance(characterId, slot), itemId, slot, 1, slot, slot is 18 or 19 or 27 ? -1 : 50);
 
     internal static SchemaWriter Item(string instanceId, string itemId, int slot, int bag, int index, float durability,
-        int level = 1, int rarity = 9)
+        int level = 1, int rarity = 9, IReadOnlyList<SchemaWriter>? statModifiers = null)
     {
         var item = new SchemaWriter();
         item.AddString(1, instanceId);
@@ -285,7 +296,7 @@ internal static class CharacterEntities
         item.AddInt32(20, rarity);
         item.AddInt32(21, level); // Item level
         item.AddInt32(22, 0); // Infusion
-        item.AddEmptyList(23); // Stat modifiers
+        item.AddObjectList(23, statModifiers ?? []);
         return item;
     }
 
@@ -425,7 +436,7 @@ internal static class CharacterEntities
     });
 
     private static ComponentData Credentials(string accountId, long workerId, StoredCharacter character, uint platform,
-        IReadOnlyList<string> cosmetics) =>
+        IReadOnlyList<string> cosmetics, PlayerRelations relations) =>
         Make(Ids.CharacterCredentialsComponent, w =>
         {
             w.AddString(1, character.Id);
@@ -438,8 +449,8 @@ internal static class CharacterEntities
             w.AddString(7, null);
             w.AddUInt64(8, 0);
             for (uint field = 9; field <= 11; field++) w.AddString(field, null);
-            w.AddEmptyList(12);
-            w.AddEmptyList(13);
+            w.AddStringList(12, relations.muted);
+            w.AddStringList(13, relations.blocked);
             w.AddBool(14, false);
             w.AddString(15, null);
             w.AddInt64(16, 0);
@@ -513,7 +524,7 @@ internal static class CharacterEntities
 
     internal static byte[] PublicStatsSnapshot(uint role, int health, int maxHealth, float damage, float attack,
         int vulnerability = 0, int maxVulnerability = 0, float staggerDuration = 0, float maxStaggerDuration = 0,
-        int level = 1, int experience = 0)
+        int level = 1, int experience = 0, float staggerScalar = 0)
     {
         var w = new SchemaWriter();
         w.AddInt32(7, level);
@@ -522,7 +533,7 @@ internal static class CharacterEntities
         w.AddInt32(18, vulnerability);
         w.AddInt32(19, experience); // Current role XP
         w.AddFloat(21, staggerDuration);
-        w.AddFloat(22, staggerDuration);
+        w.AddFloat(22, staggerScalar);
         w.AddEmptyList(25); // Status effects
         w.AddBool(26, false);
         w.AddFloat(28, maxStaggerDuration);

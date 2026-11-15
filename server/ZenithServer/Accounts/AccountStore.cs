@@ -23,6 +23,11 @@ public sealed class Account
     public JsonObject Preferences { get; set; } = new();
     public List<StoredCharacter> Characters { get; set; } = [];
     public List<StoredPlayerReport> PlayerReports { get; set; } = [];
+    public List<StoredFriendship> Friendships { get; set; } = [];
+    public List<string> MutedPlayerIds { get; set; } = [];
+    public List<string> BlockedPlayerIds { get; set; } = [];
+    public List<string>? ReportedPlayerIds { get; set; }
+    public AccountBan? Ban { get; set; }
     public int? LocalZennies { get; set; }
     public List<string> CosmeticItems { get; set; } = [];
 
@@ -35,6 +40,10 @@ public sealed class Account
         copy.Preferences = (JsonObject)Preferences.DeepClone();
         copy.Characters = [..Characters];
         copy.PlayerReports = [..PlayerReports];
+        copy.Friendships = [..Friendships];
+        copy.MutedPlayerIds = [..MutedPlayerIds];
+        copy.BlockedPlayerIds = [..BlockedPlayerIds];
+        copy.ReportedPlayerIds = ReportedPlayerIds?.ToList();
         copy.CosmeticItems = [..CosmeticItems];
         return copy;
     }
@@ -55,6 +64,11 @@ public sealed class Account
         Preferences = original.Preferences;
         Characters = original.Characters;
         PlayerReports = original.PlayerReports;
+        Friendships = original.Friendships;
+        MutedPlayerIds = original.MutedPlayerIds;
+        BlockedPlayerIds = original.BlockedPlayerIds;
+        ReportedPlayerIds = original.ReportedPlayerIds;
+        Ban = original.Ban;
         LocalZennies = original.LocalZennies;
         CosmeticItems = original.CosmeticItems;
     }
@@ -72,7 +86,12 @@ public sealed record StoredCharacter(string Id, string Name, uint Type, uint Rol
 
 public sealed record StoredLootItem(string InstanceId, string ItemId, int Level, int Rarity);
 
-public sealed record StoredPlayerReport(string ReporteeId, string? Comment, DateTimeOffset SubmittedAt);
+public sealed record StoredPlayerReport(string ReporteeId, string? Comment, DateTimeOffset SubmittedAt)
+{
+    public string Status { get; init; } = "pending";
+    public string? ReviewNote { get; init; }
+    public DateTimeOffset? ReviewedAt { get; init; }
+}
 
 internal sealed record CosmeticWallet(int Balance, string[] Items);
 
@@ -89,7 +108,7 @@ public sealed class Session
 }
 
 /// <summary>In-memory accounts backed by the configured game storage.</summary>
-public sealed class AccountStore
+public sealed partial class AccountStore
 {
     private readonly IGameStorage _storage;
     private readonly object _lock = new();
@@ -188,13 +207,12 @@ public sealed class AccountStore
             var used = reporter.PlayerReports.Count(report => report.SubmittedAt.UtcDateTime.Date == now.UtcDateTime.Date);
             if (used >= dailyLimit) return (false, 0);
 
-            reporter.PlayerReports.Add(new StoredPlayerReport(reportee.PlayFabId, comment, now));
-            try { Save(reporter); }
-            catch
+            Update(reporter, a =>
             {
-                reporter.PlayerReports.RemoveAt(reporter.PlayerReports.Count - 1);
-                throw;
-            }
+                a.ReportedPlayerIds ??= ReportedIds(a).ToList();
+                if (!a.ReportedPlayerIds.Contains(reportee.PlayFabId)) a.ReportedPlayerIds.Add(reportee.PlayFabId);
+                a.PlayerReports.Add(new StoredPlayerReport(reportee.PlayFabId, comment, now));
+            });
             return (true, dailyLimit - used - 1);
         }
     }
@@ -250,7 +268,13 @@ public sealed class AccountStore
         }
     }
 
-    public Account Create(string username, string? platformUserId, string? email = null, string? password = null)
+    public Account Create(string username, string? platformUserId, string? email = null, string? password = null) =>
+        Create(username, platformUserId, email, password, requireUniqueUsername: false)!;
+
+    internal bool TryRegisterLauncherAccount(string username, string password) =>
+        Create(username, null, null, password, requireUniqueUsername: true) is not null;
+
+    private Account? Create(string username, string? platformUserId, string? email, string? password, bool requireUniqueUsername)
     {
         var a = new Account
         {
@@ -262,6 +286,8 @@ public sealed class AccountStore
         };
         lock (_lock)
         {
+            if (requireUniqueUsername && FindByUsername(username) is not null)
+                return null;
             _byId.Add(a.PlayFabId, a);
             try { Save(a); }
             catch

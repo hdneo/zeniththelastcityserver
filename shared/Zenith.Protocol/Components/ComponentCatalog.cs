@@ -104,6 +104,7 @@ public static class Ids
     public const uint ActorStatsComponent = 1007;
     public const uint CharacterCredentialsComponent = 1008;
     public const uint PlayerCharacterComponent = 1011;
+    public const uint PlayerWorldPersistenceComponent = 1151;
     public const uint LoginSystemComponent = 2018;
     public const uint CharacterSpawnerComponent = 2010;
     public const uint PlayerLifecycleComponent = 2013;
@@ -112,8 +113,10 @@ public static class Ids
     public const uint InstancedAreaTriggerComponent = 2048;
     public const uint ZSyncComponent = 4004;
     public const uint PlayerWorldComponent = 4007;
+    public const uint GuildInterfaceComponent = 5000;
     public const uint CharacterAppearanceComponent = 5003;
     public const uint ServerTimeComponent = 5011;
+    public const uint PlayerAccountPersistenceComponent = 7003;
     public const uint PlayerNotificationComponent = 7012;
     public const uint InstancedAreaTriggerPrefabInfoComponent = 7013;
 

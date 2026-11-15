@@ -2,9 +2,12 @@ namespace ZenithServer.ZenFabric;
 
 internal static class EncounterCatalog
 {
-    internal sealed record EnemyKind(string Prefab, string Name, int Health, int Damage, float AttackRange,
+    internal sealed record EnemyKind(string Prefab, string Name, int Health, int Experience, int Damage, float AttackRange,
         float Leash, float AggroRange = 18, float VerticalReach = 3, float HitRadius = 4, int AttackIntervalMs = 2100,
-        EnemyRangedAction.Attack? RangedAttack = null);
+        EnemyRangedAction.Attack? RangedAttack = null, float VulnerabilityRatio = 0.75f, int StaggerSeconds = 2)
+    {
+        public int MaxVulnerability => (int)(Health * (double)VulnerabilityRatio);
+    }
 
     internal sealed record SpawnPoint((float X, float Y, float Z) Position, EnemyKind Kind, uint Rotation,
         (float X, float Y, float Z)? Approach = null);
@@ -16,30 +19,42 @@ internal static class EncounterCatalog
         (float X, float Y, float Z)? Checkpoint = null, string? NavigationId = null, IslandFinales.Stage? Finale = null);
     internal sealed record ThresholdProgress(EncounterSignals.Anchor Anchor, int RequiredIslands);
 
+    // The original server sends these combat islands at enemy level 200.
     private static readonly EnemyKind Berserker = new("EnemyBase-Reimagined-Desert-Gnasher-Melee", "Gnasher Berserker",
-        360, 60, 2.6f, 24);
+        80_000, 720, 60, 2.6f, 24);
     private static readonly EnemyKind Gunner = new("EnemyBase-Reimagined-Desert-Gnasher-Gunner", "Gnasher Gunner",
-        300, 45, 14, 22, VerticalReach: 6, AttackIntervalMs: 5700, RangedAttack: EnemyRangedAction.Gunner);
+        70_000, 600, 45, 14, 22, VerticalReach: 6, AttackIntervalMs: 5700, RangedAttack: EnemyRangedAction.Gunner);
     private static readonly EnemyKind Sniper = new("EnemyBase-Reimagined-Desert-Gnasher-Sniper", "Gnasher Sniper",
-        300, 65, 22, 8, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3400, RangedAttack: EnemyRangedAction.Sniper);
+        70_000, 600, 65, 22, 8, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3400, RangedAttack: EnemyRangedAction.Sniper);
     private static readonly EnemyKind Brute = new("EnemyBase-Reimagined-Desert-Gnasher-Brute", "Gnasher Brute",
-        540, 80, 3, 24);
+        120_000, 1080, 80, 3, 24, VulnerabilityRatio: 1.25f);
     private static readonly EnemyKind Aqueos = new("EnemyBase-WaterElemental-Boss-Reimagined", "Ancient Aqueos",
-        1440, 115, 8, 18, AggroRange: 21, VerticalReach: 5, HitRadius: 6, AttackIntervalMs: 2800);
+        1_800_000, 2880, 115, 8, 18, AggroRange: 21, VerticalReach: 5, HitRadius: 6, AttackIntervalMs: 2800,
+        VulnerabilityRatio: 0.65f, StaggerSeconds: 4);
     private static readonly EnemyKind FireTitan = new("EnemyBase-FireTitan-DungeonBoss-Reimagined", "Fire Titan",
-        1800, 135, 8, 22, AggroRange: 23, VerticalReach: 6, HitRadius: 7, AttackIntervalMs: 3000);
-    private static readonly EnemyKind NatureElemental = new("EnemyBase-NatureElemental-Reimagined", "Nature Elemental",
-        1800, 135, 8, 22, AggroRange: 23, VerticalReach: 6, HitRadius: 7, AttackIntervalMs: 3000);
+        5_000_000, 3600, 135, 8, 22, AggroRange: 23, VerticalReach: 6, HitRadius: 7, AttackIntervalMs: 3000,
+        VulnerabilityRatio: 1.25f, StaggerSeconds: 3);
+    private static readonly EnemyKind NatureElemental = FireTitan with
+    {
+        Prefab = "EnemyBase-NatureElemental-Reimagined", Name = "Nature Elemental", VulnerabilityRatio = 0.65f, StaggerSeconds = 4,
+    };
     private static readonly EnemyKind Boulger = new("EnemyBase-Boulger-Furnace-Boss-Reimagined", "Boulger",
-        2520, 160, 9, 22, AggroRange: 24, VerticalReach: 6, HitRadius: 7, AttackIntervalMs: 3000);
+        7_000_000, 5040, 160, 9, 22, AggroRange: 24, VerticalReach: 6, HitRadius: 7, AttackIntervalMs: 3000,
+        VulnerabilityRatio: 0.95f, StaggerSeconds: 3);
+    private static readonly EnemyKind Avatar = Boulger with
+    {
+        // Use the captured island boss health as the baseline for the timed Pinnacle fight.
+        Prefab = "EnemyBase_AvatarOfTelos_Desert_A", Name = "Avatar of Telos", Health = Aqueos.Health,
+        VulnerabilityRatio = 1, StaggerSeconds = 2,
+    };
 
     private static readonly EnemyKind[] IslandMinibosses =
     [
         Aqueos,
-        Aqueos with { Prefab = "EnemyBase-Banshee-Boss-Reimagined", Name = "Banshee" },
-        Aqueos with { Prefab = "EnemyBase-Boulger-Furnace-Miniboss-Reimagined", Name = "Boulger" },
-        Aqueos with { Prefab = "EnemyBase-Gargoyle-Veteran-Reliquary-Reimagined", Name = "Gargoyle" },
-        Aqueos with { Prefab = "EnemyBase-SharkPirate-Boss-Reimagined", Name = "Shark Pirate" },
+        Aqueos with { Prefab = "EnemyBase-Banshee-Boss-Reimagined", Name = "Banshee", VulnerabilityRatio = 0.45f, StaggerSeconds = 3 },
+        Aqueos with { Prefab = "EnemyBase-Boulger-Furnace-Miniboss-Reimagined", Name = "Boulger", VulnerabilityRatio = 0.95f, StaggerSeconds = 3 },
+        Aqueos with { Prefab = "EnemyBase-Gargoyle-Veteran-Reliquary-Reimagined", Name = "Gargoyle", VulnerabilityRatio = 1.1f, StaggerSeconds = 5 },
+        Aqueos with { Prefab = "EnemyBase-SharkPirate-Boss-Reimagined", Name = "Shark Pirate", VulnerabilityRatio = 0.45f, StaggerSeconds = 2 },
     ];
 
     // Positions and wave counts are from the active island variants in the bundled FlowCanvas graphs.
@@ -129,7 +144,7 @@ internal static class EncounterCatalog
         "EnemyBase-EssenceWolf-Reimagined" => Berserker with { Prefab = prefab, Name = "Essence Wolf" },
         "EnemyBase-PirateBandit-Reimagined-Melee" => Berserker with { Prefab = prefab, Name = "Pirate Bandit" },
         "EnemyBase-PirateBandit-Reimagined-Gunner" => Gunner with { Prefab = prefab, Name = "Pirate Gunner" },
-        "EnemyBase_AvatarOfTelos_Desert_A" => Boulger with { Prefab = prefab, Name = "Avatar of Telos" },
+        "EnemyBase_AvatarOfTelos_Desert_A" => Avatar,
         _ => throw new InvalidDataException($"Unknown Shifting Isles enemy prefab {prefab}"),
     };
 

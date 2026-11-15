@@ -1,6 +1,7 @@
 using Zenith.Protocol.Schema;
 
-internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dailyStops)
+internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dailyStops,
+    (string Prefab, int PriorDefeats)[]? finaleSpawns = null)
 {
     internal sealed record Stop((double X, double Y, double Z) Position, int OpeningCount, int DefeatCount,
         HashSet<string>? EnemyPrefabs = null);
@@ -23,6 +24,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         public int Health { get; set; }
         public int Vulnerability { get; set; }
         public int MaxVulnerability { get; set; }
+        public float StaggerSeconds { get; set; }
         public bool Staggered { get; set; }
         public bool RangedActionStarted { get; set; }
         public bool Sniper => Prefab.EndsWith("-Sniper", StringComparison.Ordinal);
@@ -37,9 +39,23 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     public bool Completed => StopIndex == _stops.Length;
     public bool GroveFight => route == 1 && StopIndex == 0;
     public bool GroveSniperFight => route == 1 && StopIndex == 2;
+    public bool IsFinale => finaleSpawns is not null;
     public bool ObservedStaggerRecovery { get; private set; }
     public bool PortalSignal { get; set; }
     public bool SpawnEffect { get; set; }
+
+    public static EncounterScenario Finale((double X, double Y, double Z) trigger, string[][] waves)
+    {
+        var spawns = new List<(string Prefab, int PriorDefeats)>();
+        foreach (var wave in waves)
+        {
+            var priorDefeats = spawns.Count;
+            spawns.AddRange(wave.Select(prefab => (prefab, priorDefeats)));
+        }
+        var stop = new Stop(trigger, waves[0].Length, spawns.Count,
+            spawns.Select(spawn => spawn.Prefab).ToHashSet(StringComparer.Ordinal));
+        return new(0, [stop], spawns.ToArray());
+    }
 
     public void NextStop()
     {
@@ -50,12 +66,23 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         PortalSignal = SpawnEffect = false;
     }
 
-    public void Add(long id, int health, int vulnerability)
+    public void Add(long id, int health, int vulnerability, float staggerSeconds)
     {
         var target = Targets[id];
         Require(health > 0, "enemy starts alive");
         target.Health = health;
         target.Vulnerability = target.MaxVulnerability = vulnerability;
+        target.StaggerSeconds = staggerSeconds;
+        var capturedStats = target.Prefab switch
+        {
+            "EnemyBase-Reimagined-Desert-Gnasher-Melee" => (80_000, 60_000, 2f),
+            "EnemyBase-Reimagined-Desert-Gnasher-Gunner" => (70_000, 52_500, 2f),
+            "EnemyBase-WaterElemental-Boss-Reimagined" => (1_800_000, 1_169_999, 4f),
+            "EnemyBase-Boulger-Furnace-Miniboss-Reimagined" => (1_800_000, 1_709_999, 3f),
+            "EnemyBase-FireTitan-DungeonBoss-Reimagined" => (5_000_000, 6_250_000, 3f),
+            _ => (health, vulnerability, staggerSeconds),
+        };
+        Require((health, vulnerability, staggerSeconds) == capturedStats, "enemy health and stagger match build 56557");
         var regular = Current.EnemyPrefabs?.Contains(target.Prefab) ?? target.Prefab.Contains("Gnasher", StringComparison.Ordinal);
         if (route != 2 && !regular)
         {
@@ -69,7 +96,12 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
             throw new InvalidDataException("Encounter spawned another regular enemy after the clear");
         }
 
-        if (route == 2)
+        if (finaleSpawns is not null)
+        {
+            Require(Added < finaleSpawns.Length && target.Prefab == finaleSpawns[Added].Prefab &&
+                Defeated >= finaleSpawns[Added].PriorDefeats, "finale starts the authored waves in order");
+        }
+        else if (route == 2)
         {
             var (expected, priorKills) = Added switch
             {
@@ -97,7 +129,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         if (field == 18)
         {
             Require(target.Vulnerability == 0 && !target.Staggered && reader.ReadInt32() == target.MaxVulnerability &&
-                reader.ReadFieldId() == 21 && reader.ReadFloat() == 2 &&
+                reader.ReadFieldId() == 21 && reader.ReadFloat() == target.StaggerSeconds &&
                 reader.ReadFieldId() == 22 && reader.ReadFloat() == 2 && !reader.HasMore,
                 "stagger meter resets after the enemy recovers");
             target.Vulnerability = target.MaxVulnerability;
@@ -136,8 +168,9 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     public void Clear()
     {
         Require(Defeated == Current.DefeatCount && Added == Defeated, "clear signal after every required enemy dies");
-        Require(PortalSignal && SpawnEffect, "portal opens before the enemy spawn effect is played");
         ClearedAt = Environment.TickCount64;
+        if (IsFinale) return;
+        Require(PortalSignal && SpawnEffect, "portal opens before the enemy spawn effect is played");
         var routeName = route == 0 ? "Shifting Isles" : "Wasteland Grove";
         Console.WriteLine(route == 2
             ? "   [OK] Telos cleared after waves of two Fire Titans, two Nature Elementals, and Boulger"

@@ -10,6 +10,7 @@ public sealed class HttpLogging
     private readonly ILogger<HttpLogging> _log;
     private readonly StreamWriter _file;
     private readonly bool _bodies;
+    private readonly bool _launcherAccess;
     private static readonly object FileLock = new();
 
     public HttpLogging(RequestDelegate next, ILogger<HttpLogging> log, ServerOptions opts)
@@ -17,6 +18,7 @@ public sealed class HttpLogging
         _next = next;
         _log = log;
         _bodies = opts.Http.LogBodies;
+        _launcherAccess = opts.Auth.RequireLauncherSignIn;
         var dir = Path.Combine(opts.DataDirectory, "logs");
         Directory.CreateDirectory(dir);
         _file = new StreamWriter(new FileStream(Path.Combine(dir, "http.jsonl"), FileMode.Append, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
@@ -59,9 +61,9 @@ public sealed class HttpLogging
                 scheme = req.Scheme,
                 host = req.Host.Value,
                 path = req.Path.Value,
-                query = req.QueryString.Value,
+                query = _launcherAccess ? null : req.QueryString.Value,
                 handled,
-                requestHeaders = req.Headers.Where(h => h.Key is not ("Cookie")).ToDictionary(h => h.Key, h => h.Value.ToString()),
+                requestHeaders = _launcherAccess ? null : req.Headers.Where(h => h.Key is not ("Cookie")).ToDictionary(h => h.Key, h => h.Value.ToString()),
                 requestBody = logRequestBody ? Truncate(reqBody) : null,
                 status = ctx.Response.StatusCode,
                 responseBody = _bodies ? Truncate(Encoding.UTF8.GetString(respBytes)) : null,

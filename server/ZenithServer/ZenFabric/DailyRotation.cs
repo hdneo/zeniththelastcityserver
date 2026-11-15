@@ -3,9 +3,9 @@ using static ZenithServer.ZenFabric.EncounterCatalog;
 
 namespace ZenithServer.ZenFabric;
 
-internal sealed class DailyRotation(TimeProvider clock)
+internal sealed class DailyRotation(TimeProvider clock, int? pinnedLayout = null)
 {
-    internal sealed record Layout(string Prefab, (float X, float Y, float Z) Spawn,
+    internal sealed record Layout(int Number, string Prefab, (float X, float Y, float Z) Spawn,
         (float X, float Y, float Z) Exit, Definition[] Encounters, ThresholdProgress Threshold);
 
     private sealed record LayoutData(int Number, string Prefab, float[] Spawn, float[] Exit, AnchorData Threshold,
@@ -17,6 +17,9 @@ internal sealed class DailyRotation(TimeProvider clock)
     private sealed record SpawnData(string Prefab, float[] Position, float[]? Approach, uint Rotation = 0xDFF7FDFF);
 
     private static readonly Layout[] Layouts = Load();
+    private readonly Layout? _pinned = pinnedLayout is null ? null :
+        Layouts.FirstOrDefault(layout => layout.Number == pinnedLayout) ??
+        throw new InvalidOperationException($"Shifting Isles layout {pinnedLayout} is not supported.");
     private WorldEntry.Area? _current;
 
     public WorldEntry.Area Today
@@ -24,9 +27,9 @@ internal sealed class DailyRotation(TimeProvider clock)
         get
         {
             var date = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
-            if (_current?.Date == date) return _current;
+            if (_current is not null && (_pinned is not null || _current.Date == date)) return _current;
 
-            var layout = Select(date);
+            var layout = _pinned ?? Select(date);
             _current = new(WorldEntry.DailyId, "Shifting Isles", layout.Prefab, (618, 32.6f, -307),
                 (973.2f, 786.8f, 947.8f), layout.Spawn, 4, layout, date);
             return _current;
@@ -68,7 +71,7 @@ internal sealed class DailyRotation(TimeProvider clock)
                 Anchor(island.Anchor), island.Miniboss is { } miniboss ? Position(miniboss) : null,
                 island.ClearEvent, CountsTowardClear: true, Checkpoint: Position(island.Checkpoint),
                 NavigationId: island.NavigationId)).ToArray();
-            return new Layout(row.Prefab, Position(row.Spawn), Position(row.Exit), encounters,
+            return new Layout(row.Number, row.Prefab, Position(row.Spawn), Position(row.Exit), encounters,
                 new(Anchor(row.Threshold), encounters.Length));
         }).ToArray();
     }

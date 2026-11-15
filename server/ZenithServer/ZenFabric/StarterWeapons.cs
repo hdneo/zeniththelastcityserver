@@ -202,7 +202,7 @@ internal static class StarterWeapons
         ];
     }
 
-    public static ComponentData[] BowArrow(long workerId, long actorId, long? bowId, string characterId, Guid cast,
+    public static ComponentData[] BowArrow(long workerId, long actorId, long? bowId, string bowInstanceId, Guid cast,
         (float X, float Y, float Z) position)
     {
         var projectile = new SchemaWriter();
@@ -212,7 +212,7 @@ internal static class StarterWeapons
             parameters.AddEntityId(7, actorId);
             parameters.AddEntityId(8, actorId);
             for (uint field = 9; field <= 13; field++) parameters.AddEmptyOption(field);
-            parameters.AddString(14, CharacterEntities.StarterItemInstance(characterId, ShoulderSlot));
+            parameters.AddString(14, bowInstanceId);
             parameters.AddEmptyOption(15);
         });
         projectile.AddFloat(2, 0.28f);

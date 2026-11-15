@@ -55,6 +55,7 @@ public static class GameApiEndpoints
 
         object AuthResponse(Account a)
         {
+            if (AccountStore.IsBanned(a)) return Fail("Account is banned");
             var s = store.CreateSession(a);
             return new
             {
@@ -84,7 +85,7 @@ public static class GameApiEndpoints
         MapPlatform("check", async (HttpContext ctx) =>
         {
             var b = await ReadJson(ctx.Request);
-            var acc = FindOrCreatePlatform(b, create: true);
+            var acc = LauncherAccess.GetAccount(ctx) ?? FindOrCreatePlatform(b, create: true);
             return Ok(ctx, new
             {
                 success = true,
@@ -101,13 +102,15 @@ public static class GameApiEndpoints
         MapPlatform("login", async (HttpContext ctx) =>
         {
             var b = await ReadJson(ctx.Request);
-            var acc = FindOrCreatePlatform(b, create: true);
+            var acc = LauncherAccess.GetAccount(ctx) ?? FindOrCreatePlatform(b, create: true);
             return Ok(ctx, acc is null ? Fail("No account for this platform user") : AuthResponse(acc));
         });
 
         // RegisterRequest { code, user_id, email, username, password, referrer, ps5 } -> AuthResponse
         MapPlatform("register", async (HttpContext ctx) =>
         {
+            if (LauncherAccess.GetAccount(ctx) is { } launcherAccount)
+                return Ok(ctx, AuthResponse(launcherAccount));
             var b = await ReadJson(ctx.Request);
             var userId = Str(b, "user_id") ?? AccountStore.NewToken(6);
             var acc = store.FindByPlatformUser(userId)
@@ -118,6 +121,8 @@ public static class GameApiEndpoints
         // LoginRequest { username, password, version } -> AuthResponse
         sky.MapMethods("/login", ["GET", "POST"], async (HttpContext ctx) =>
         {
+            if (LauncherAccess.GetAccount(ctx) is { } launcherAccount)
+                return Ok(ctx, AuthResponse(launcherAccount));
             var b = await ReadJson(ctx.Request);
             var user = Str(b, "username") ?? "";
             var pass = Str(b, "password") ?? "";
@@ -131,6 +136,8 @@ public static class GameApiEndpoints
         // LinkRequest { code, sessionTicket, user_id, ps5 } -> LinkResponse
         MapPlatform("link", async (HttpContext ctx) =>
         {
+            if (LauncherAccess.GetAccount(ctx) is not null)
+                return Ok(ctx, new { success = false, message = "Platform linking is unavailable", errorCode = 1 });
             var b = await ReadJson(ctx.Request);
             var s = store.Resolve(Str(b, "sessionTicket"));
             var acc = s is null ? null : store.FindById(s.PlayFabId);
@@ -140,6 +147,8 @@ public static class GameApiEndpoints
 
         sky.MapMethods("/updateemail", ["GET", "POST"], async (HttpContext ctx) =>
         {
+            if (LauncherAccess.GetAccount(ctx) is not null)
+                return Ok(ctx, new { success = false, message = "Email changes are unavailable in the client", errorCode = 1 });
             var b = await ReadJson(ctx.Request);
             var s = store.Resolve(Str(b, "sessionTicket"));
             var acc = s is null ? null : store.FindById(s.PlayFabId);
@@ -202,6 +211,8 @@ public static class GameApiEndpoints
             var playFabId = Str(b, "playFabId");
             var token = Str(b, "token") ?? ctx.Request.Headers.Authorization.ToString();
             var s = store.Resolve(token, opts.Auth.AllowUnknownIdentityTokens ? playFabId : null);
+            if (LauncherAccess.GetAccount(ctx) is { } launcherAccount && s?.PlayFabId != launcherAccount.PlayFabId)
+                return Results.Json(new { error = "session does not match account" }, statusCode: 401);
             if (s is not null && playFabId is not null &&
                 !string.Equals(s.PlayFabId, playFabId, StringComparison.OrdinalIgnoreCase))
                 return Results.Json(new { error = "session does not match account" }, statusCode: 401);
@@ -212,6 +223,8 @@ public static class GameApiEndpoints
                 var acc = (playFabId is null ? null : store.FindById(playFabId)) ?? store.Create("Guest", null);
                 s = store.CreateSession(acc);
             }
+            if (store.IsBanned(s.PlayFabId))
+                return Results.Json(new { error = "account is banned" }, statusCode: 403);
             var deployment = Str(b, "deploymentId") ?? opts.Realms.FirstOrDefault()?.Id ?? "zenith-local-1";
             store.IssueJoinTokens(s, deployment);
             log.LogInformation("Realm join: {PlayFabId} -> {Deployment}", s.PlayFabId, deployment);

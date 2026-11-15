@@ -1,6 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ZenithServer.Accounts;
+using ZenithServer.Storage;
+using ZenithServer.ZenFabric;
 
 namespace ZenithServer.Http;
 
@@ -18,6 +20,7 @@ public static class PlayFabEndpoints
     {
         var opts = app.Services.GetRequiredService<ServerOptions>();
         var store = app.Services.GetRequiredService<AccountStore>();
+        var storage = app.Services.GetRequiredService<IGameStorage>();
         var titleDataPath = Path.Combine(opts.DataDirectory, "titledata.json");
 
         Dictionary<string, string> TitleData()
@@ -111,8 +114,12 @@ public static class PlayFabEndpoints
             ["Client/GetUserInventory"] = (_, _, _, _) => new { Inventory = Array.Empty<object>(), VirtualCurrency = new Dictionary<string, int>(), VirtualCurrencyRechargeTimes = new Dictionary<string, object>() },
             ["Client/GetCatalogItems"] = (_, _, _, _) => new { Catalog = Array.Empty<object>() },
             ["Client/GetStoreItems"] = (_, b, _, _) => new { Store = Array.Empty<object>(), StoreId = b["StoreId"]?.ToString(), CatalogVersion = b["CatalogVersion"]?.ToString() },
-            ["Client/GetTitleNews"] = (_, _, _, _) => new { News = Array.Empty<object>() },
-            ["Client/GetFriendsList"] = (_, _, _, _) => new { Friends = Array.Empty<object>() },
+            ["Client/GetTitleNews"] = (_, b, _, _) => new
+            {
+                News = ClientBootstrapEndpoints.PublishedNews(storage)
+                    .Take(int.TryParse(b["Count"]?.ToString(), out var count) && count > 0 ? count : 10)
+                    .Select(article => new { NewsId = article.Id, Timestamp = article.Time.UtcDateTime, article.Title, Body = article.Content }),
+            },
             ["Client/GetAllUsersCharacters"] = (_, _, _, _) => new { Characters = Array.Empty<object>() },
             ["Client/GetTime"] = (_, _, _, _) => new { Time = DateTime.UtcNow },
             ["Client/WritePlayerEvent"] = (_, _, _, _) => new { EventId = Guid.NewGuid().ToString("N") },
@@ -135,9 +142,11 @@ public static class PlayFabEndpoints
         // All LoginWith* variants: find or create the account by the respective ID.
         foreach (var login in new[] { "LoginWithCustomID", "LoginWithOculus", "LoginWithSteam", "LoginWithPlayFab", "LoginWithEmailAddress", "LoginWithPSN", "LoginWithOpenIdConnect", "LoginWithAndroidDeviceID" })
         {
-            handlers["Client/" + login] = (_, b, _, _) =>
+            handlers["Client/" + login] = (ctx, b, _, _) =>
             {
-                var id = b["CustomId"]?.ToString() ?? b["OculusId"]?.ToString() ?? b["Username"]?.ToString() ?? b["Email"]?.ToString() ?? b["SteamTicket"]?.ToString() ?? "anon";
+                if (LauncherAccess.GetAccount(ctx) is { } launcherAccount)
+                    return LoginResult(launcherAccount, store.CreateSession(launcherAccount), created: false);
+                var id = LoginId(b);
                 var acc = store.FindByPlatformUser(id) ?? store.FindByUsername(id);
                 var created = false;
                 if (acc is null) { acc = store.Create(b["Username"]?.ToString() ?? "Player", id); created = true; }
@@ -150,8 +159,58 @@ public static class PlayFabEndpoints
             var body = await GameApiEndpoints.ReadJson(ctx.Request);
             var auth = ctx.Request.Headers["X-Authorization"].FirstOrDefault()
                        ?? ctx.Request.Headers["X-EntityToken"].FirstOrDefault();
-            var session = store.Resolve(auth, body["PlayFabId"]?.ToString());
-            var account = session is null ? null : store.FindById(session.PlayFabId);
+            var launcherAccount = LauncherAccess.GetAccount(ctx);
+            var clientApi = string.Equals(api, "Client", StringComparison.OrdinalIgnoreCase);
+            var socialCall = call.ToLowerInvariant();
+            var social = clientApi && socialCall is "getfriendslist" or "addfriend" or "removefriend";
+            var session = store.Resolve(auth, launcherAccount is null && !social ? body["PlayFabId"]?.ToString() : null);
+            if (launcherAccount is not null && session is not null && session.PlayFabId != launcherAccount.PlayFabId)
+                return Error(401, "Unauthorized", "NotAuthenticated", 1074, "Session does not match account");
+            var account = launcherAccount ?? (session is null ? null : store.FindById(session.PlayFabId));
+            if (account is not null && AccountStore.IsBanned(account))
+                return Error(403, "Forbidden", "AccountBanned", 1002, "Account is banned");
+            if (social)
+            {
+                ctx.Items["zenith.handled"] = true;
+                if (account is null)
+                    return Error(401, "Unauthorized", "NotAuthenticated", 1074, "Session not found");
+                if (socialCall == "getfriendslist")
+                    return Results.Json(new { code = 200, status = "OK", data = new
+                    {
+                        Friends = store.ListFriends(account).Select(friend => new
+                        {
+                            FriendPlayFabId = friend.Id, friend.Username,
+                            TitleDisplayName = friend.Username, Tags = Array.Empty<string>(),
+                        }),
+                    } });
+
+                var targetId = body["FriendPlayFabId"]?.ToString();
+                if (socialCall == "addfriend" && string.IsNullOrWhiteSpace(targetId))
+                {
+                    var username = body["FriendUsername"]?.ToString() ?? body["FriendTitleDisplayName"]?.ToString();
+                    targetId = username is null ? null : store.FindByUsername(username)?.PlayFabId;
+                }
+                var (valid, added) = socialCall == "addfriend"
+                    ? store.AddPlayFabFriend(account, targetId ?? "")
+                    : (store.RemoveFriend(account, targetId ?? ""), false);
+                if (!valid)
+                    return Error(400, "BadRequest", "InvalidParams", 1000, "Cannot update friendship with this player");
+                var services = ctx.RequestServices;
+                var runtime = services.GetRequiredService<ZenFabricRuntime>();
+                var characters = services.GetRequiredService<CharacterCommands>();
+                runtime.Post(() => characters.RefreshInvitations(runtime, account.PlayFabId, targetId!));
+                object result = socialCall == "addfriend" ? new { Created = added } : new { };
+                return Results.Json(new { code = 200, status = "OK", data = result });
+            }
+
+            if (clientApi && socialCall.StartsWith("loginwith", StringComparison.Ordinal) &&
+                LauncherAccess.GetAccount(ctx) is null)
+            {
+                var id = LoginId(body);
+                var loginAccount = store.FindByPlatformUser(id) ?? store.FindByUsername(id);
+                if (loginAccount is not null && AccountStore.IsBanned(loginAccount))
+                    return Error(403, "Forbidden", "AccountBanned", 1002, "Account is banned");
+            }
             object? data = new { };
             if (handlers.TryGetValue($"{api}/{call}", out var h))
             {
@@ -169,6 +228,10 @@ public static class PlayFabEndpoints
             var session = store.BySessionTicket(ctx.Request.Headers["X-Authorization"].FirstOrDefault());
             if (session is null || store.FindById(session.PlayFabId) is not { } reporter)
                 return Error(401, "Unauthorized", "NotAuthenticated", 1074, "Session not found");
+            if (AccountStore.IsBanned(reporter))
+                return Error(403, "Forbidden", "AccountBanned", 1002, "Account is banned");
+            if (LauncherAccess.GetAccount(ctx) is { } launcherAccount && reporter.PlayFabId != launcherAccount.PlayFabId)
+                return Error(401, "Unauthorized", "NotAuthenticated", 1074, "Session does not match account");
 
             var body = await GameApiEndpoints.ReadJson(ctx.Request);
             if (body["ReporteeId"] is not JsonValue reporteeValue ||
@@ -180,6 +243,8 @@ public static class PlayFabEndpoints
             if (body["Comment"] is { } value &&
                 (value is not JsonValue text || !text.TryGetValue<string>(out comment)))
                 return Error(400, "BadRequest", "InvalidParams", 1000, "Comment must be a string");
+            if (comment?.Length > 2000)
+                return Error(400, "BadRequest", "InvalidParams", 1000, "Comment is too long");
 
             var (updated, remaining) = store.ReportPlayer(reporter, reportee, comment);
             return Results.Json(new { code = 200, status = "OK", data = new { Updated = updated, SubmissionsRemaining = remaining } });
@@ -191,6 +256,10 @@ public static class PlayFabEndpoints
             app.MapPost($"/{a}/{{call}}", (HttpContext ctx, string call) => Handle(ctx, a, call));
         }
     }
+
+    private static string LoginId(JsonObject body) =>
+        body["CustomId"]?.ToString() ?? body["OculusId"]?.ToString() ?? body["Username"]?.ToString() ??
+        body["Email"]?.ToString() ?? body["SteamTicket"]?.ToString() ?? "anon";
 
     private static IResult Error(int code, string status, string error, int errorCode, string errorMessage) =>
         Results.Json(new { code, status, error, errorCode, errorMessage }, statusCode: code);

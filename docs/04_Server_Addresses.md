@@ -95,6 +95,30 @@ For the hosts file setup, use `127.0.0.1` for the three entries above and add th
 
 Use a signed-in Steam session with SteamVR running. In the server console, `GET /api/status` and `GET /api/build/56557` confirm the Unity client reached local HTTPS. After platform login, look for `/api/realm/join` and `ZenFabric: worker authenticated` to confirm the UDP connection. See [server status](06_Server.md) for the implemented character-selection steps.
 
+### Windows launcher window
+
+Build and run the Windows Forms launcher with the .NET 8 SDK:
+
+```powershell
+dotnet run --project tools/ZenithLauncher -c Release
+```
+
+To build an executable for a Windows x64 player PC, publish it from the repository root:
+
+```powershell
+dotnet publish tools/ZenithLauncher -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
+
+Open `ZenithLauncher.exe` from the publish folder. Browse to `UnityClient@Windows.exe`, enter the server hostname and optional HTTPS port, then click **Play**. The launcher remembers the executable, server, and username. **Remember password** saves the password using Windows protection for the current user after successful registration or sign-in. Clear the checkbox to erase the saved password. For a development server with the default auth settings, leave the account fields blank.
+
+To enable launcher sign-in and registration, set `Zenith:Auth:RequireLauncherSignIn` to `true` on the server. Registration, sign-in, and the authenticated game tunnel all use the existing HTTPS port. Older configurations with a positive `LauncherRelayPort` also enable launcher sign-in when the new setting is absent. New players select **Create account…**, choose a username and password, then select **Play**. Usernames are unique regardless of letter case. Registration uses usernames and passwords, with email recovery pending. The launcher keeps the password out of the game process and settings. The stock client's game APIs are accessible through the authenticated tunnel while launcher sign-in is enabled.
+
+Select **Install server certificate…** to download the server's public CA certificate over verified HTTPS. If HTTPS is untrusted or the server build lacks the download endpoint, select the `zenith-local-ca.cer` file provided by the operator. Compare the displayed SHA-256 fingerprint with the operator's fingerprint before confirming. The launcher installs the CA in the current Windows user's Trusted Root store. The stock client uses this CA to verify the certificates for its bundled service hostnames. Set `Zenith:PublicHost` to the address players should use for the direct UDP connection.
+
+The launcher checks the certificate fingerprint against the Windows trust store before installing it. **Remove server certificate…** shows the exact fingerprints it can remove from the current Windows user's store and asks for confirmation. For a certificate installed manually or by an earlier launcher, it matches the CA downloaded from the selected server or supplied as a `.cer` file. Use Windows Certificate Manager to manage machine-wide certificates.
+
+When you select **Play**, the launcher checks the selected server’s CA against the Windows trust store before starting the game. If the CA is missing, select **Install server certificate…** and then try **Play** again.
+
 ### Connecting from a second PC on the LAN
 
 Set the server's `Zenith:PublicHost` to its LAN IP. Bind HTTPS and ZenFabric UDP to the LAN IP or `0.0.0.0`, and allow incoming TCP 443 and UDP 7777 on the LAN. Set `Zenith:Auth:AllowUnknownIdentityTokens` to `false`.

@@ -1,14 +1,23 @@
 using System.Text.Json.Nodes;
 using ZenithServer.Accounts;
+using ZenithServer.Storage;
 using static ZenithServer.Http.GameApiEndpoints;
 
 namespace ZenithServer.Http;
 
 internal static class ClientBootstrapEndpoints
 {
+    internal static IEnumerable<NewsArticle> PublishedNews(IGameStorage storage)
+    {
+        var now = DateTimeOffset.UtcNow;
+        return storage.LoadNews().Where(article => article.Time <= now)
+            .OrderByDescending(article => article.Time).ThenBy(article => article.Id);
+    }
+
     public static void Map(WebApplication app)
     {
         var store = app.Services.GetRequiredService<AccountStore>();
+        var storage = app.Services.GetRequiredService<IGameStorage>();
         var clientData = Path.Combine(AppContext.BaseDirectory, "ClientData");
 
         void MapClientData(string route, string fileName)
@@ -32,16 +41,26 @@ internal static class ClientBootstrapEndpoints
             pandowlGate = new { contentName = "Shifting Isles", contentType = "Daily Session" },
         }));
         app.MapGet("/builds/ptr_meta_data.json", (HttpContext ctx) => Ok(ctx, new { }));
-        app.MapGet("/api/news/{environment}", (HttpContext ctx) => Ok(ctx, Array.Empty<object>()));
+        app.MapGet("/api/news/{environment}", (HttpContext ctx) => Ok(ctx, PublishedNews(storage)
+            .Select(article => new { time = article.Time.UtcDateTime, title = article.Title, content = article.Content })));
         app.MapGet("/api/experiment/prod/client-list", (HttpContext ctx) => Ok(ctx, new Dictionary<string, bool>()));
-        app.MapGet("/api/account/prod/relations", (HttpContext ctx) =>
-            Ok(ctx, new { muted = Array.Empty<string>(), mutedBy = Array.Empty<string>(), blocked = Array.Empty<string>(), reported = Array.Empty<string>() }));
 
         Account? GetAccount(HttpContext ctx)
         {
+            if (LauncherAccess.GetAccount(ctx) is { } launcherAccount)
+                return launcherAccount;
             var session = store.Resolve(ctx.Request.Headers.Authorization.ToString());
             return session is null ? null : store.FindById(session.PlayFabId);
         }
+
+        app.MapGet("/api/account/prod/relations", (HttpContext ctx) =>
+        {
+            ctx.Items["zenith.handled"] = true;
+            ctx.Response.Headers.CacheControl = "no-store";
+            var account = GetAccount(ctx);
+            return account is null || AccountStore.IsBanned(account)
+                ? Results.Unauthorized() : Ok(ctx, store.ReadRelations(account));
+        });
 
         app.MapGet("/api/account/prod/preferences", (HttpContext ctx) =>
         {

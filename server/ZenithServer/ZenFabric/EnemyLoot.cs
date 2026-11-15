@@ -119,7 +119,7 @@ internal sealed class EnemyLoot(StoredEntity entity, StoredLootItem item, (float
         result.AddInt32(8, item.Level);
         result.AddInt32(9, 0);
         result.AddInt32(10, 0);
-        result.AddEmptyList(11); // Stat modifiers
+        result.AddObjectList(11, GearStats.WriteModifiers(item));
         return result;
     }
 

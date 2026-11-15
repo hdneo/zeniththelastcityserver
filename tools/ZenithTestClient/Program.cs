@@ -16,7 +16,7 @@ using Zenith.Protocol.ZenFabric;
 //    5. EntityQuery(PlayerCreator) -> CommandRequest PlayerCreator.CreatePlayer
 //
 //  Usage:
-//    dotnet run --project tools/ZenithTestClient -- [--nexus URL] [--skywave URL] [--user ID] [--seconds N] [--character NAME [--spawn|--challenges|--revive|--shop]] [--insecure]
+//    dotnet run --project tools/ZenithTestClient -- [--nexus URL] [--skywave URL] [--user ID] [--seconds N] [--character NAME [--spawn|--challenges|--finales|--finale-timeout|--revive|--shop]] [--insecure]
 //  Default: http://127.0.0.1 for both.
 // =====================================================================================
 
@@ -25,6 +25,8 @@ int? seconds = null;
 var insecure = false;
 var spawn = false;
 var challenges = false;
+var finales = false;
+var finaleTimeout = false;
 var revive = false;
 var shop = false;
 string? characterName = null;
@@ -39,6 +41,8 @@ for (var i = 0; i < args.Length; i++)
         case "--character": characterName = args[++i]; break;
         case "--spawn": spawn = true; break;
         case "--challenges": spawn = challenges = true; break;
+        case "--finales": spawn = challenges = finales = true; break;
+        case "--finale-timeout": spawn = challenges = finales = finaleTimeout = true; break;
         case "--revive": spawn = challenges = revive = true; break;
         case "--shop": spawn = challenges = shop = true; break;
         case "--insecure": insecure = true; break;
@@ -46,7 +50,12 @@ for (var i = 0; i < args.Length; i++)
 }
 if (spawn && characterName is null)
 {
-    Console.Error.WriteLine("--spawn, --challenges, --revive, and --shop require --character NAME");
+    Console.Error.WriteLine("Gameplay scenarios require --character NAME");
+    return 2;
+}
+if (finales && (revive || shop))
+{
+    Console.Error.WriteLine("--finales runs its own scenario and cannot be combined with --revive or --shop");
     return 2;
 }
 if (skywave == "") skywave = nexus + "/api/game";
@@ -171,7 +180,7 @@ listener.NetworkReceiveEvent += (peer, reader, ch, dm) =>
                 if (spawn)
                 {
                     spawnScenario = new SpawnScenario(playFabId, sessionTicket, characterCommands.CharacterId!, characterName!,
-                        playerEntity, workerEntity, challenges, shop, revive);
+                        playerEntity, workerEntity, challenges, shop, revive, finales, finaleTimeout);
                     Send(peer, spawnScenario.Start(reqId++));
                 }
                 else done = true;
@@ -182,7 +191,7 @@ listener.NetworkReceiveEvent += (peer, reader, ch, dm) =>
 
 net.Start();
 net.Connect(host, port, joinToken);
-var until = DateTime.UtcNow.AddSeconds(seconds ?? (revive ? 90 : challenges ? 240 : 10));
+var until = DateTime.UtcNow.AddSeconds(seconds ?? (finaleTimeout ? 360 : finales ? 900 : revive ? 90 : challenges ? 1200 : 10));
 while (!done && DateTime.UtcNow < until)
 {
     net.PollEvents();

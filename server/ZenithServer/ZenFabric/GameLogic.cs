@@ -110,6 +110,9 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 return characters.HandleEnemyLoot(rt, caller, req, e);
             case (StarterWeapons.Grabbable or EnemyLoot.Ownership, 1) when e.EntityType == FinaleSoulCollection.OrbPrefab:
                 return characters.HandleFinaleSoul(rt, caller, req);
+            case (FinaleRewardChest.Component, FinaleRewardChest.OpenCommand) when e.IsAreaOwned &&
+                e.EntityType?.StartsWith("loot_chest_", StringComparison.Ordinal) == true:
+                return characters.OpenFinaleChest(rt, caller, req);
             case (StarterWeapons.Bow, 1 or 2 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleBow(rt, caller, req, e);
             case (StarterWeapons.Hookshot, 1 or 2) when e.VisibleToWorker == caller.WorkerEntityId:
@@ -123,16 +126,10 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 return characters.HandleProjectileHit(rt, caller, req, e);
             case (StarterWeapons.Projectile, 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.EndStarterProjectile(rt, caller, req, e);
-            case (CharacterEntities.Friend, 1) when e.VisibleToWorker == caller.WorkerEntityId:
-                if (req.Data.Length != 0)
-                    rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Invalid friend list request");
-                else
-                {
-                    var friends = new SchemaWriter();
-                    friends.AddEmptyList(1);
-                    rt.SendCommandResponse(caller, req, friends.ToArray());
-                }
-                return true;
+            case (CharacterEntities.Friend or CharacterEntities.InviteRequestHandler, 1 or 2)
+                when e.VisibleToWorker == caller.WorkerEntityId:
+            case (Ids.CharacterCredentialsComponent, 2) when e.VisibleToWorker == caller.WorkerEntityId:
+                return characters.HandleSocialCommand(rt, caller, req, e);
             case (Ids.PlayerWorldComponent, 2 or 4 or 10) when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.TeleportComponent, 1 or 3 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.TryHandleWorldEntry(rt, caller, req, e);

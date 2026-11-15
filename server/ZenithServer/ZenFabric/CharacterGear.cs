@@ -132,7 +132,7 @@ internal sealed class CharacterGear
         var slot = Math.Max(0, -position);
         var bow = item.ItemId is StarterWeapons.BowItemId or StarterWeapons.DesertBowItemId;
         return CharacterEntities.Item(item.InstanceId, item.ItemId, slot, slot == 0 ? BasicBag : EquipmentBag,
-            Math.Abs(position), bow ? -1 : 50, item.Level, item.Rarity);
+            Math.Abs(position), bow ? -1 : 50, item.Level, item.Rarity, GearStats.WriteModifiers(item));
     }
 
     public IEnumerable<KeyValuePair<int, SchemaWriter>> Equipment() =>

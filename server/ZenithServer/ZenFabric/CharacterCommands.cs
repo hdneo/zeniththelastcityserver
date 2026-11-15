@@ -8,7 +8,7 @@ using ZenithServer.Accounts;
 namespace ZenithServer.ZenFabric;
 
 /// <summary>Character selection commands on entity 4, component 2010.</summary>
-public sealed class CharacterCommands(AccountStore accounts, ServerOptions options, EnemyLootOptions lootOptions, TimeProvider clock,
+public sealed partial class CharacterCommands(AccountStore accounts, ServerOptions options, EnemyLootOptions lootOptions, TimeProvider clock,
     ILogger<CharacterCommands> log)
 {
     private static readonly string[] Classes = ["", "blade_master", "essence_mage", "cyber_ninja", "classless"];
@@ -16,14 +16,14 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
     private readonly CharacterProgression _progression = new();
     private readonly Dictionary<long, ActiveSpawn> _activeSpawns = new();
     private readonly EnemyLootTable _loot = new(lootOptions);
-    private readonly DailyRotation _daily = new(clock);
+    private readonly DailyRotation _daily = new(clock, options.ZenFabric.ShiftingIslesLayout);
     private readonly EnemyEncounters _enemies = new(options.ZenFabric.IslandMinibossChance,
         lootOptions.RegularDropEvery, log);
 
     private enum LifeState : uint { Downed = 1, Recovering = 2, Alive = 3 }
 
     private sealed record ActiveSpawn(string CharacterId, uint CharacterType, uint Role, long PlayerId, long[] Entities,
-        (float X, float Y, float Z) Position, Dictionary<WorldEntry.Area, long> AreaEntities, int StartingHealth)
+        (float X, float Y, float Z) Position, Dictionary<WorldEntry.Area, long> AreaEntities, int StartingHealth, uint Platform)
     {
         public long CharacterEntityId => Entities[0];
         public long AvatarId => Entities[1];
@@ -403,6 +403,33 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
         return true;
     }
 
+    internal bool OpenFinaleChest(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
+    {
+        if (req.Data.Length != 0)
+        {
+            rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Invalid chest request");
+            return true;
+        }
+        if (caller.Session is not { } session || !_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) ||
+            !CanFight(spawn) || _enemies.FindChest(caller, req.EntityId) is not { } chest ||
+            !chest.CanReach(spawn.CurrentPosition))
+        {
+            rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Chest is unavailable or out of reach");
+            return true;
+        }
+        var redemption = $"{session.PlayFabId}/{spawn.CharacterId}";
+        if (!chest.Redeemed.Contains(redemption) && _loot.Roll(chest.BossReward) is { } reward)
+        {
+            var drop = EnemyLoot.Spawn(rt, caller, spawn.CharacterId, spawn.CharacterEntityId,
+                Math.Min(40, spawn.Level + chest.Definition.LevelOffset), reward, chest.Definition.Position, Environment.TickCount64);
+            spawn.LootDrops.Add(drop.Entity.Id, drop);
+            chest.Redeemed.Add(redemption);
+            chest.PlayOpening(rt, caller, spawn.CharacterId);
+        }
+        rt.SendCommandResponse(caller, req, []);
+        return true;
+    }
+
     internal bool HandleFinaleSoul(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
     {
         if (!_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) ||
@@ -679,7 +706,8 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
                     RequireEnd(ref reader);
                     if (spawn.Arrows.ContainsKey(cast)) break;
                     if (!spawn.WorldEntered || spawn.Life != LifeState.Alive || spawn.TeleportDestination is not null ||
-                        spawn.NockedArrow is not null || spawn.BowAmmo == 0 || spawn.Arrows.Count >= 24)
+                        spawn.NockedArrow is not null || spawn.EquippedBow is not { } equipped ||
+                        spawn.BowAmmo == 0 || spawn.Arrows.Count >= 24)
                     {
                         rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Cannot nock an arrow now");
                         return true;
@@ -691,7 +719,7 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
                     var arrowPosition = AirChopOrigin(((float)position.X, (float)position.Y, (float)position.Z),
                         spawn.CurrentPosition);
                     var entity = rt.CreateEntity(0, StarterWeapons.BowArrow(caller.WorkerEntityId, spawn.CharacterEntityId,
-                        attach ? bow.Id : null, spawn.CharacterId, cast, arrowPosition), caller.WorkerEntityId, shareInArea: true);
+                        attach ? bow.Id : null, equipped.InstanceId, cast, arrowPosition), caller.WorkerEntityId, shareInArea: true);
                     var arrow = new ActiveArrow(cast, entity.Id, now + 60_000);
                     spawn.Arrows.Add(cast, arrow);
                     spawn.NockedArrow = arrow;
@@ -938,7 +966,10 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
             var now = Environment.TickCount64;
             if (successful && CanFight(spawn) && !shot.Hit && shot.Expires > now && shot.LaunchPosition is { } origin)
             {
-                shot.Hit = _enemies.Hit(rt, caller, target, spawn.CharacterEntityId, isArrow ? 120 : 90,
+                // Encounter health uses the release combat scale. Keep starter damage on that scale
+                // and apply the equipped bow's damage roll to arrows.
+                var damage = isArrow ? 12_000 * GearStats.BowDamage(spawn.EquippedBow) / GearStats.StarterBowDamage : 9_000;
+                shot.Hit = _enemies.Hit(rt, caller, target, spawn.CharacterEntityId, damage,
                     impact, origin, isArrow ? 45 : 30, now, out var defeat);
                 if (defeat is not null) AwardDefeat(rt, caller, defeat, now);
             }
@@ -1507,9 +1538,9 @@ public sealed class CharacterCommands(AccountStore accounts, ServerOptions optio
         var wallet = infiniteRealms ? accounts.ReadCosmeticWallet(account) : new CosmeticWallet(0, []);
         var gear = new CharacterGear(character);
         var graph = CharacterEntities.Build(firstId, player.Id, caller.WorkerEntityId, account.PlayFabId, character,
-            platform, position, stats, wallet, gear);
+            platform, position, stats, wallet, gear, accounts.ReadRelations(account), InvitationSnapshot(account, character.Id));
         var spawn = new ActiveSpawn(character.Id, character.Type, character.Role, player.Id, graph.Select(e => e.Id).ToArray(), position,
-            areaEntities, CharacterEntities.StartingHealth(stats))
+            areaEntities, CharacterEntities.StartingHealth(stats), platform)
         {
             Level = level,
             Experience = character.Experience,

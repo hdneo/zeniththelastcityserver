@@ -3,7 +3,7 @@ using Zenith.Protocol.Schema;
 using Zenith.Protocol.ZenFabric;
 
 internal sealed class SpawnScenario(string accountId, string ticket, string characterId, string name, long playerId, long workerId,
-    bool challenges, bool shop, bool revive)
+    bool challenges, bool shop, bool revive, bool finales, bool finaleTimeout)
 {
     private const uint VfxComponent = 1013;
     private const uint PublicActorStats = 4021;
@@ -22,6 +22,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private bool _bodyPartsLinked;
     private bool _inventoryAccountReady;
     private bool _inventoryWorldReady;
+    private bool _voicePanelGuildStateReady;
     private bool _rejectedWrongHands;
     private bool _handsRegistered;
     private bool _mainWorld;
@@ -45,7 +46,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private string? _pickedUpInstance;
     private long _grabLootAt;
     private bool _recoveryAcknowledged;
-    private readonly ChallengeScenario? _challenges = challenges ? new(playerId, firstRoute: revive ? 1 : 0) : null;
+    private readonly ChallengeScenario? _challenges = challenges
+        ? new(playerId, firstRoute: revive ? 1 : 0, stopAfterFirstFinale: finaleTimeout) : null;
     private readonly ShopScenario? _shop = shop ? new() : null;
     private long _shoulderBow;
     private bool _starterBowEquipped;
@@ -65,8 +67,11 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private long _projectile;
     private bool _projectileInitialized;
     private EncounterScenario? _encounter;
+    private FinaleScenario? _finale;
+    private long _startIslandsAt;
     private long _enemy;
     private int _expectedEnemyHealth;
+    private byte[][] _lootStatModifiers = [];
     private int _airChopHitResponses;
     private int _encounterArrowAmmo;
     private bool _testedEnemyOwnership;
@@ -96,6 +101,14 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             Completed = _shop.Completed;
             if (next is not null || Completed) return next;
         }
+        if (_finale is { } finale)
+        {
+            var reply = finale.Observe(op, _entities);
+            if (reply is not null) return reply;
+            if (finale.StageComplete && !finale.Failed && _encounter is { IsFinale: true, ClearedAt: 0 } battle) battle.Clear();
+            if (finale.Failed) _encounter = null;
+            if (_encounter is null && !finale.Failed) _encounter = finale.StartBossCombat();
+        }
         switch (op)
         {
             case CommandResponseOp { ComponentId: Ids.CharacterSpawnerComponent, CommandIndex: 3 } response:
@@ -116,6 +129,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         Require(_mainWorld, "main world assigned after spawn");
                         Require(_bodyPartsLinked, "avatar linked to replicated body parts");
                         Require(_inventoryAccountReady && _inventoryWorldReady, "inventory title and season-rank readers are present");
+                        Require(_voicePanelGuildStateReady, "voice panel can read the local character's guild state");
                         return RegisterHands(requestId, Find("RightHand"), Find("LeftHand"));
                 }
                 break;
@@ -127,6 +141,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _challenges?.CheckRemoval(removed.EntityId);
                 _entities.Remove(removed.EntityId);
                 _authority.Remove(removed.EntityId);
+                if (_finale?.AdvanceAfterRemoval(removed.EntityId) == true) return StartFinaleStage();
                 break;
             case AddComponentOp { Data.ComponentId: InventoryComponent } inventory:
                 var initialInventory = new SchemaReader(inventory.Data.Data);
@@ -213,6 +228,12 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     Require(accountData.ReadFieldId() == field && accountData.ReadListCount() == 0, "empty account persistence collections");
                 _inventoryAccountReady = !accountData.HasMore;
                 break;
+            case AddComponentOp { Data.ComponentId: Ids.GuildInterfaceComponent } guild
+                when _entities.GetValueOrDefault(guild.EntityId) == "PlayerCharacter":
+                // Initial guild snapshot from the stock server's character spawn.
+                _voicePanelGuildStateReady = guild.Data.Data.AsSpan()
+                    .SequenceEqual(Convert.FromHexString("010000020000030000040000000000050000060000070000"));
+                break;
             case AddComponentOp { Data.ComponentId: Ids.PlayerWorldPersistenceComponent } persistence
                 when _entities.GetValueOrDefault(persistence.EntityId) == "PlayerCharacter":
                 var worldData = new SchemaReader(persistence.Data.Data);
@@ -229,7 +250,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _inventoryWorldReady = rankData.ReadFieldId() == 1 && rankData.ReadInt32() == 0 && !worldData.HasMore;
                 break;
             case AddComponentOp { Data.ComponentId: Ids.Position } position
-                when _entities.GetValueOrDefault(position.EntityId) is { } prefab && prefab.StartsWith("EnemyBase-", StringComparison.Ordinal):
+                when _entities.GetValueOrDefault(position.EntityId) is { } prefab && prefab.StartsWith("EnemyBase", StringComparison.Ordinal):
                 Require(_challenges?.InChallengeArea == true, "enemies are replicated only in their challenge area");
                 _encounter?.Targets.Add(position.EntityId,
                     new(prefab, StandardComponents.ReadPosition(position.Data.Data)!.Value));
@@ -239,7 +260,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _lootPosition = StandardComponents.ReadPosition(position.Data.Data)!.Value;
                 break;
             case AddComponentOp { Data.ComponentId: LootComponent } drop
-                when _lootPickup == LootPickup.None && _encounter is not null && !revive:
+                when _lootPickup == LootPickup.None && !revive &&
+                    (finales ? _finale?.ExpectingChestLoot == true : _encounter is not null):
                 _loot = drop.EntityId;
                 var lootData = new SchemaReader(drop.Data.Data);
                 Require(lootData.ReadFieldId() == 1 && lootData.ReadListCount() == 1, "enemy drop contains one item");
@@ -247,11 +269,43 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(lootItem.ReadFieldId() == 1 && lootItem.ReadInt32() == 0 && lootItem.ReadFieldId() == 2,
                     "enemy drop item schema");
                 _lootItem = lootItem.ReadOptionalString();
+                for (uint field = 3; field <= 10; field++)
+                {
+                    Require(lootItem.ReadFieldId() == field, "loot item field");
+                    if (field == 4)
+                    {
+                        Require(lootItem.ReadListCount() == 1, "one loot owner");
+                        lootItem.ReadString();
+                    }
+                    else if (field == 5) lootItem.ReadObjectList();
+                    else lootItem.ReadInt32();
+                }
+                Require(lootItem.ReadFieldId() == 11, "drop includes the rolled stats");
+                _lootStatModifiers = lootItem.ReadObjectList().ToArray();
+                Require(_lootStatModifiers.Length == 3 && !lootItem.HasMore, "armor, damage and primary stat rolls");
+                foreach (var (modifier, type) in _lootStatModifiers.Zip(new[] { 2, 1, 4 }))
+                {
+                    var roll = new SchemaReader(modifier);
+                    Require(roll.ReadFieldId() == 1 && roll.ReadInt32() == type &&
+                        roll.ReadFieldId() == 2 && roll.ReadInt32() > 0 &&
+                        roll.ReadFieldId() == 3 && roll.ReadFloat() is >= 0 and <= 1 &&
+                        roll.ReadFieldId() == 4 && roll.ReadOptionalString()?.EndsWith("StatModifier", StringComparison.Ordinal) == true &&
+                        !roll.HasMore, "rolled stat matches the release item schema");
+                }
                 Require(!string.IsNullOrWhiteSpace(_lootItem) &&
                     lootData.ReadFieldId() == 2 && lootData.ReadListCount() == 1 &&
                     lootData.ReadString() == characterId, "enemy drop is for the contributing character");
                 _lootPickup = LootPickup.TooFar;
+                if (finales)
+                {
+                    _lootPickup = LootPickup.Moving;
+                    _grabLootAt = Environment.TickCount64 + 200;
+                    break;
+                }
                 return ClaimLoot(requestId);
+            case AddComponentOp { Data.ComponentId: LootComponent }
+                when finales && _finale?.ExpectingChestLoot == true && _lootPickup != LootPickup.None:
+                throw new InvalidDataException("Finale chest opened more than one reward");
             case ComponentUpdateOp { ComponentId: 4026 } signal when _encounter is { } encounterSignal:
                 var signals = new SchemaReader(signal.Data);
                 Require(signals.ReadFieldId() == 1001, "encounter custom event");
@@ -263,7 +317,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case ComponentUpdateOp { ComponentId: VfxComponent } effect
                 when _encounter?.Targets.ContainsKey(effect.EntityId) == true:
                 var visual = new SchemaReader(effect.Data);
-                Require(_encounter.PortalSignal && visual.ReadFieldId() == 1001, "enemy spawn VFX follows portal signal");
+                Require((_encounter.IsFinale || _encounter.PortalSignal) && visual.ReadFieldId() == 1001,
+                    "enemy spawn VFX follows portal signal");
                 var spawnEffect = new SchemaReader(visual.ReadBytesSpan());
                 Require(spawnEffect.ReadFieldId() == 1 && spawnEffect.ReadBytesSpan().Length == 48 &&
                     spawnEffect.ReadFieldId() == 2 && spawnEffect.ReadUInt32() == 13 &&
@@ -284,7 +339,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         combatEnemy.Staggered = combatData.ReadBool();
                         Require(combatData.ReadFieldId() == 6 && combatData.ReadOptionHasValue() == combatEnemy.Staggered,
                             "enemy stagger update includes its duration");
-                        if (combatEnemy.Staggered) Require(combatData.ReadFloat() == 2, "two-second stagger");
+                        if (combatEnemy.Staggered) Require(combatData.ReadFloat() == combatEnemy.StaggerSeconds, "enemy stagger duration");
                         Require(combatData.ReadFieldId() == 7 && combatData.ReadOptionHasValue() == combatEnemy.Staggered,
                             "enemy stagger update includes its start time");
                         if (combatEnemy.Staggered) Require(combatData.ReadDouble() > 0, "server time for stagger");
@@ -343,16 +398,19 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case AddComponentOp { Data.ComponentId: PublicActorStats } stats
                 when _encounter?.Targets.ContainsKey(stats.EntityId) == true:
                 var enemy = new SchemaReader(stats.Data.Data);
-                Require(enemy.ReadFieldId() == 7 && enemy.ReadInt32() == 1 &&
+                Require(enemy.ReadFieldId() == 7 && enemy.ReadInt32() == 200 &&
                     enemy.ReadFieldId() == 8 && enemy.ReadInt32() == 0 && enemy.ReadFieldId() == 9, "enemy stats at spawn");
                 var enemyHealth = enemy.ReadInt32();
                 var stagger = enemy;
                 Require(stagger.ReadFieldId() == 18, "initial stagger meter field");
                 var vulnerability = stagger.ReadInt32();
+                Require(stagger.ReadFieldId() == 19 && stagger.ReadInt32() == 0 &&
+                    stagger.ReadFieldId() == 21, "initial stagger duration field");
+                var duration = stagger.ReadFloat();
                 Require(ReadInitialMaxHealth(ref enemy) == enemyHealth, "enemy starts at full health");
                 Require(enemy.ReadFieldId() == 30 && enemy.ReadInt32() == vulnerability && vulnerability > 0,
                     "enemy starts with a nonzero, empty stagger meter");
-                _encounter.Add(stats.EntityId, enemyHealth, vulnerability);
+                _encounter.Add(stats.EntityId, enemyHealth, vulnerability, duration);
                 break;
             case DeleteEntityResponseOp deleted when deleted.EntityId == _enemy:
                 Require(deleted.Status == StatusCode.PermissionDenied, "the server owns the enemy");
@@ -382,6 +440,14 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         var next = _challenges.AreaChanged(requestId, _avatarId);
                         if (next is not null || !_challenges.StartEncounter) return next;
                         _encounter = new EncounterScenario(_challenges.RouteIndex, _challenges.DailyStops);
+                        if (finales)
+                        {
+                            _finale = new(_challenges.CurrentPrefab, _avatarId, Find("RightHand"), workerId, _characterId,
+                                characterId, finaleTimeout);
+                            _lootPickup = LootPickup.None;
+                            _startIslandsAt = Environment.TickCount64 + 650;
+                            return ChallengeScenario.Move(_avatarId, _finale.Trigger);
+                        }
                         return ChallengeScenario.Move(_avatarId, _encounter.Current.Position);
                     }
                     _mainWorld = true;
@@ -460,7 +526,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 if (_encounter is not null)
                 {
                     Require(shoot.Status == StatusCode.Success && _bowAmmo == _encounterArrowAmmo - 1, "encounter arrow spent");
-                    return ReportHit(requestId, _arrow, 120);
+                    return ReportHit(requestId, _arrow, 12_000);
                 }
                 Require(shoot.Status == StatusCode.Success && _bowAmmo == 11, "one arrow spent");
                 return ++_shotResponses == 1 ? ShootArrow(requestId) : StartAirChopsCooldown(requestId);
@@ -477,7 +543,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(cast.Status == StatusCode.Success && cast.Data.AsSpan().SequenceEqual(new byte[] { 1, 0, 1 }) &&
                     _projectile != 0 && _projectileInitialized, "Air Chops projectile matched the cast ID");
                 if (_encounter is not null)
-                    return ReportHit(requestId, _projectile, _airChopHitResponses == 0 ? 0 : 90, missed: _airChopHitResponses == 0);
+                    return ReportHit(requestId, _projectile, _airChopHitResponses == 0 ? 0 : 9_000, missed: _airChopHitResponses == 0);
                 return WorldCommand(requestId, _projectile, ProjectileComponent, 4, []);
             case CommandResponseOp { ComponentId: ProjectileComponent, CommandIndex: 3 } hit:
                 Require(hit.Status == StatusCode.Success && hit.Data.Length == 0, "projectile hit acknowledged");
@@ -494,7 +560,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 {
                     return ++_airChopHitResponses switch
                     {
-                        1 => ReportHit(requestId, _projectile, 90),
+                        1 => ReportHit(requestId, _projectile, 9_000),
                         2 => ReportHit(requestId, _projectile, 0),
                         _ => SpawnArrow(requestId),
                     };
@@ -503,14 +569,14 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _combatShotPending = false;
                 if (target.Health == 0) _enemy = 0;
                 var waitForStagger = _encounter.GroveFight && !_encounter.ObservedStaggerRecovery && target.Staggered && target.Health > 0;
-                _nextCombatShot = Environment.TickCount64 + (waitForStagger ? 2200 : 205);
+                _nextCombatShot = Environment.TickCount64 + (waitForStagger ? (int)(target.StaggerSeconds * 1000) + 200 : 205);
                 break;
             case ComponentUpdateOp { ComponentId: PublicActorStats } stats
                 when _encounter?.Targets.ContainsKey(stats.EntityId) == true:
                 _encounter.UpdateHealth(stats.EntityId, stats.Data);
                 break;
             case ComponentUpdateOp { ComponentId: 4023 } activation
-                when _encounter is { } encounter &&
+                when _encounter is { IsFinale: false } encounter &&
                     _entities.GetValueOrDefault(activation.EntityId) == "NOScript" &&
                     activation.Data.AsSpan().SequenceEqual(new byte[] { 1, 0, 1 }):
                 encounter.Clear();
@@ -582,6 +648,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _pickedUpInstance = item.ReadOptionalString();
                 Require(_pickedUpInstance is not null && item.ReadFieldId() == 2 && item.ReadOptionalString() == _lootItem,
                     "inventory item matches the drop");
+                ReadClaimedItemStats(ref item);
                 break;
             case CommandResponseOp { ComponentId: 4001, CommandIndex: 1 } grabbed when grabbed.EntityId == _loot:
                 Require(grabbed.Status == StatusCode.Success, "loot hand command acknowledged");
@@ -622,6 +689,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     !_entities.ContainsKey(_loot), "claimed loot despawns and cannot be claimed twice");
                 Console.WriteLine("   [OK] Enemy loot can be grabbed and saved to inventory once");
                 _lootPickup = LootPickup.Done;
+                _startingLootCount++;
                 break;
             case CommandResponseOp { ComponentId: Ids.PlayerLifecycleComponent, CommandIndex: 1 } response:
                 Require(response.Status == StatusCode.Success && response.Data.Length == 0 && _lifeState == 1,
@@ -676,8 +744,9 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         Console.WriteLine($"   [OK] Loaded level {_level}, {_experience} XP and {_startingLootCount} saved inventory items");
                     return _shop is not null ? _shop.Start(requestId, _characterId) : GlideEffect(requestId, 1);
                 }
-                Require(_lifeState == 3 && _health == _maxHealth && _maxHealth == _startingHealth,
-                    "alive and fully healed after recovery");
+                if (_challenges?.ReturningFromFinale != true)
+                    Require(_lifeState == 3 && _health == _maxHealth && _maxHealth == _startingHealth,
+                        "alive and fully healed after recovery");
                 if (_teleportsCompleted == 2) return FallBelowWorld(useZSync: false);
                 if (_challenges is not null)
                 {
@@ -685,7 +754,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     if (_teleportsCompleted == 3) return DrawBow(requestId);
                     var next = _challenges.FinishTeleport(_avatarId);
                     Completed = next is null;
-                    if (Completed) Require(_leveledUp && _lootPickup == LootPickup.Done, "challenge rewards and level-up completed");
+                    if (Completed && !finales)
+                        Require(_leveledUp && _lootPickup == LootPickup.Done, "challenge rewards and level-up completed");
                     return next;
                 }
                 Completed = true;
@@ -796,22 +866,43 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
 
     public ZfOp? PollEncounter(long requestId)
     {
-        if (_encounter is not { } encounter || encounter.Added < encounter.Current.OpeningCount || _combatShotPending) return null;
+        if (_combatShotPending) return null;
         var now = Environment.TickCount64;
-        if (revive) return PollRevive(encounter, requestId, now);
+        if (_startIslandsAt != 0)
+        {
+            if (now < _startIslandsAt) return null;
+            _startIslandsAt = 0;
+            Console.WriteLine("   [OK] Threshold stays locked before the combat islands are cleared");
+            return ChallengeScenario.Move(_avatarId, _encounter!.Current.Position);
+        }
+        if (_finale is { Collecting: true } collection)
+            return collection.PollSouls(requestId);
         if (_lootPickup == LootPickup.Moving && now >= _grabLootAt)
         {
             _lootPickup = LootPickup.Grabbing;
             return GrabLoot(requestId, held: true);
         }
         if (_lootPickup is not (LootPickup.None or LootPickup.Done)) return null;
-        if (encounter.ClearedAt != 0 && now >= encounter.ClearedAt + (encounter.GroveFight ? 3500 : 0))
+        if (_finale is { PortalReady: true } finished)
+        {
+            if (!finished.ChestRetryChecked) return finished.PollChest(requestId, _lootPickup == LootPickup.Done);
+            _encounter = null;
+            _finale = null;
+            Console.WriteLine(finished.Failed
+                ? "   [OK] Pinnacle timeout chest claimed and return portal opened"
+                : "   [OK] Avatar of Telos reward claimed and return portal opened");
+            return _challenges!.EnterFinalePortal(_avatarId, finished.Exit);
+        }
+        if (_finale?.WaitingForBossTimeout == true) return null;
+        if (_encounter is not { } encounter || encounter.Added < encounter.Current.OpeningCount) return null;
+        if (revive) return PollRevive(encounter, requestId, now);
+        if (!encounter.IsFinale && encounter.ClearedAt != 0 && now >= encounter.ClearedAt + (encounter.GroveFight ? 3500 : 0))
         {
             encounter.NextStop();
             _enemy = 0;
             if (!encounter.Completed) return ChallengeScenario.Move(_avatarId, encounter.Current.Position);
             _encounter = null;
-            return _challenges!.FinishEncounter(_avatarId);
+            return _finale is not null ? StartFinaleStage() : _challenges!.FinishEncounter(_avatarId);
         }
         if (now < _nextCombatShot || encounter.ClearedAt != 0) return null;
         if (_enemy == 0)
@@ -850,6 +941,35 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         return CastAirChop(requestId);
     }
 
+    private void ReadClaimedItemStats(ref SchemaReader item)
+    {
+        foreach (var field in new uint[] { 3, 4, 5, 6, 7, 8, 10 })
+        {
+            Require(item.ReadFieldId() == field, "claimed inventory item field");
+            item.ReadInt32();
+        }
+        Require(item.ReadFieldId() == 11 && !item.ReadOptionHasValue() && item.ReadFieldId() == 12, "claimed item entity fields");
+        item.ReadInt64();
+        Require(item.ReadFieldId() == 13, "claimed item ability modifiers");
+        item.ReadObjectList();
+        for (uint field = 14; field <= 17; field++)
+        {
+            Require(item.ReadFieldId() == field, "claimed item progression fields");
+            item.ReadInt32();
+        }
+        Require(item.ReadFieldId() == 18 && item.ReadOptionalString() == _pickedUpInstance, "claimed item's temporary ID");
+        for (uint field = 20; field <= 22; field++)
+        {
+            Require(item.ReadFieldId() == field, "claimed item rarity, item level and infusion");
+            item.ReadInt32();
+        }
+        Require(item.ReadFieldId() == 23, "claimed item includes the rolled stats");
+        var modifiers = item.ReadObjectList();
+        Require(modifiers.Count == _lootStatModifiers.Length && modifiers.Zip(_lootStatModifiers)
+                .All(pair => pair.First.AsSpan().SequenceEqual(pair.Second)) && !item.HasMore,
+            "claimed item keeps the same stats as the drop");
+    }
+
     private CommandRequestOp ClaimLoot(long requestId)
     {
         var claim = new SchemaWriter();
@@ -858,20 +978,30 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         return WorldCommand(requestId, _loot, LootComponent, 1, claim.ToArray());
     }
 
-    private CommandRequestOp GrabLoot(long requestId, bool held)
+    private ComponentUpdateOp StartFinaleStage()
+    {
+        _enemy = 0;
+        _encounter = _finale!.StartStage();
+        return ChallengeScenario.Move(_avatarId, _finale.Trigger);
+    }
+
+    private CommandRequestOp GrabLoot(long requestId, bool held) =>
+        GrabEntity(requestId, _loot, Find("RightHand"), workerId, _characterId, held);
+
+    internal static CommandRequestOp GrabEntity(long requestId, long entityId, long hand, long worker, long character, bool held)
     {
         var grab = new SchemaWriter();
         grab.AddObject(1, state =>
         {
             state.AddBool(1, held);
-            if (held) state.AddEntityId(2, Find("RightHand"), isOption: true);
+            if (held) state.AddEntityId(2, hand, isOption: true);
             else state.AddEmptyOption(2);
-            state.AddString(3, workerId.ToString());
-            if (held) state.AddEntityId(4, _characterId, isOption: true);
+            state.AddString(3, worker.ToString());
+            if (held) state.AddEntityId(4, character, isOption: true);
             else state.AddEmptyOption(4);
             state.AddEmptyOption(5);
         });
-        return WorldCommand(requestId, _loot, 4001, 1, grab.ToArray());
+        return WorldCommand(requestId, entityId, 4001, 1, grab.ToArray());
     }
 
     private void ObserveExperience(ref SchemaReader update, uint firstField)
