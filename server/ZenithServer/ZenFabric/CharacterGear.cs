@@ -9,6 +9,8 @@ internal sealed class CharacterGear
     public const int BasicBag = 0;
     public const int EquipmentBag = 1;
     public const uint MoveCommand = 3;
+    public const uint ScrapCommand = 5;
+    private const int DustStackSize = 64;
 
     internal readonly record struct Slot(int Bag, int Index);
     internal readonly record struct MoveRequest(uint Id, Slot From, Slot To, bool AllowSwap);
@@ -22,14 +24,36 @@ internal sealed class CharacterGear
         (StarterWeapons.ShoulderSlot, StarterWeapons.BowItemId),
     ];
 
+    private const string BasicDust = "enhancement_dust_basic_reimagined";
+    private const string SuperDust = "enhancement_dust_super_reimagined";
+    private const string MegaDust = "enhancement_dust_mega_reimagined";
+
+    // Guaranteed drops from EnhancementConfigurationReimagined's scrap tables.
+    private static readonly Dictionary<int, (int Basic, int Super, int Mega)> ScrapRewards = new()
+    {
+        [0] = (5, 0, 0),
+        [1] = (10, 0, 0),
+        [2] = (15, 5, 0),
+        [3] = (20, 10, 0),
+        [6] = (25, 15, 5),
+        [7] = (30, 20, 10),
+        [5] = (35, 25, 15),
+        [9] = (5, 0, 0),
+    };
+
     private readonly Dictionary<string, StoredLootItem> _items;
+    private readonly Dictionary<string, int> _starterSlots;
     // A negative position is the corresponding equipment slot.
     public Dictionary<int, string> Locations { get; }
 
     public CharacterGear(StoredCharacter character)
     {
-        var starter = character.Type == 4 ? StarterEquipment.Select(piece =>
-            new StoredLootItem(CharacterEntities.StarterItemInstance(character.Id, piece.Slot), piece.ItemId, 1, 9)) : [];
+        var availableStarters = character.Type == 4 ? StarterEquipment
+            .Where(piece => !character.ScrappedStarterSlots.Contains(piece.Slot)).ToArray() : [];
+        _starterSlots = availableStarters.ToDictionary(piece => CharacterEntities.StarterItemInstance(character.Id, piece.Slot),
+            piece => piece.Slot, StringComparer.Ordinal);
+        var starter = availableStarters.Select(piece =>
+            new StoredLootItem(CharacterEntities.StarterItemInstance(character.Id, piece.Slot), piece.ItemId, 1, 9));
         _items = starter.Concat(character.LootInventory).ToDictionary(item => item.InstanceId, StringComparer.Ordinal);
         Locations = new(character.GearLocations);
         var assigned = Locations.Values.ToHashSet(StringComparer.Ordinal);
@@ -127,12 +151,63 @@ internal sealed class CharacterGear
     public StoredLootItem? At(int position) =>
         Locations.TryGetValue(position, out var id) ? _items[id] : null;
 
+    public static StoredCharacter? Scrap(StoredCharacter character, string instanceId, out int[] changed)
+    {
+        changed = [];
+        var gear = new CharacterGear(character);
+        var entry = gear.Locations.FirstOrDefault(location => location.Value == instanceId);
+        if (entry.Value is null || entry.Key is < 0 or >= Capacity ||
+            gear.At(entry.Key) is not { Quantity: 1 } item || LootGearCatalog.Find(item.ItemId) is not { CanScrap: true } ||
+            !ScrapRewards.TryGetValue(item.Rarity, out var dust)) return null;
+
+        gear.Locations.Remove(entry.Key);
+        gear._items.Remove(instanceId);
+        HashSet<int> slots = [entry.Key];
+        if (!gear.AddDust(BasicDust, 0, dust.Basic, slots) || !gear.AddDust(SuperDust, 1, dust.Super, slots) ||
+            !gear.AddDust(MegaDust, 2, dust.Mega, slots)) return null;
+
+        changed = slots.Order().ToArray();
+        return character with
+        {
+            LootInventory = gear._items.Values.Where(owned => !gear._starterSlots.ContainsKey(owned.InstanceId)).ToArray(),
+            GearLocations = gear.Locations,
+            ScrappedStarterSlots = gear._starterSlots.TryGetValue(instanceId, out var slot)
+                ? [.. character.ScrappedStarterSlots, slot] : character.ScrappedStarterSlots,
+        };
+    }
+
+    private bool AddDust(string itemId, int rarity, int quantity, HashSet<int> changed)
+    {
+        if (quantity == 0) return true;
+        foreach (var (slot, id) in Locations.Where(entry => entry.Key >= 0).OrderBy(entry => entry.Key))
+        {
+            var stack = _items[id];
+            if (stack.ItemId != itemId || stack.Quantity >= DustStackSize) continue;
+            var added = Math.Min(DustStackSize - stack.Quantity, quantity);
+            _items[id] = stack with { Quantity = stack.Quantity + added };
+            changed.Add(slot);
+            quantity -= added;
+            if (quantity == 0) return true;
+        }
+        while (quantity > 0)
+        {
+            if (FirstFreeBagSlot() is not { } slot) return false;
+            var added = Math.Min(DustStackSize, quantity);
+            var id = Guid.NewGuid().ToString("D");
+            _items.Add(id, new(id, itemId, 40, rarity) { Quantity = added });
+            Locations.Add(slot, id);
+            changed.Add(slot);
+            quantity -= added;
+        }
+        return true;
+    }
+
     public static SchemaWriter WriteItem(StoredLootItem item, int position)
     {
         var slot = Math.Max(0, -position);
-        var bow = item.ItemId is StarterWeapons.BowItemId or StarterWeapons.DesertBowItemId;
+        var hasDurability = LootGearCatalog.Find(item.ItemId) is { Type: "armor" };
         return CharacterEntities.Item(item.InstanceId, item.ItemId, slot, slot == 0 ? BasicBag : EquipmentBag,
-            Math.Abs(position), bow ? -1 : 50, item.Level, item.Rarity, GearStats.WriteModifiers(item));
+            Math.Abs(position), hasDurability ? 50 : -1, item.Level, item.Rarity, GearStats.WriteModifiers(item), item.Quantity);
     }
 
     public IEnumerable<KeyValuePair<int, SchemaWriter>> Equipment() =>

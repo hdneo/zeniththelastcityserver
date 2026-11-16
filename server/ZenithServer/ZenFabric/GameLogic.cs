@@ -31,19 +31,24 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
         // These singleton IDs are the targets used by the stock client.
         CreateSystem(rt, 2, Ids.PlayerCreator, "PlayerCreator");
         CreateSystem(rt, 4, Ids.CharacterSpawnerComponent, "CharacterSpawner");
+        CreateSystem(rt, 5, Ids.EnhancementSystemComponent, "ItemManager");
         CreateSystem(rt, 7, Ids.LoginSystemComponent, "GameSystems");
     }
 
     private static void CreateSystem(ZenFabricRuntime rt, long id, uint componentId, string name)
     {
         var existing = rt.Entities.Get(id);
-        if (existing is not null && !existing.Components.ContainsKey(componentId))
+        if (existing is not null && !existing.Components.ContainsKey(componentId) && existing.EntityType != name)
             throw new InvalidOperationException($"Entity ID {id} is reserved for {name}.");
 
         foreach (var duplicate in rt.Entities.Entities.Values.Where(e => e.Id != id && e.Components.ContainsKey(componentId)).ToList())
             rt.DeleteEntity(duplicate.Id, null);
 
-        if (existing is not null) return;
+        if (existing is not null)
+        {
+            existing.Components.TryAdd(componentId, new StoredComponent());
+            return;
+        }
 
         rt.CreateEntity(id,
         [
@@ -73,7 +78,7 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
     }
 
     public void OnComponentUpdate(ZenFabricRuntime rt, WorkerConnection worker, ComponentUpdateOp update) =>
-        characters.OnAvatarMovement(rt, worker, update);
+        characters.OnMovement(rt, worker, update);
 
     public bool TryHandleCommand(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
     {
@@ -105,14 +110,19 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 return characters.HandleCosmeticShop(rt, caller, req, e);
             case (CharacterEntities.Inventory, CharacterGear.MoveCommand) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.MoveInventory(rt, caller, req, e);
+            case (Ids.EnhancementSystemComponent, CharacterGear.ScrapCommand):
+                return characters.ScrapInventoryItem(rt, caller, req);
             case (EnemyLoot.Component or EnemyLoot.Ownership or StarterWeapons.Grabbable, 1)
                 when e.VisibleToWorker == caller.WorkerEntityId && e.Components.ContainsKey(EnemyLoot.Component):
                 return characters.HandleEnemyLoot(rt, caller, req, e);
             case (StarterWeapons.Grabbable or EnemyLoot.Ownership, 1) when e.EntityType == FinaleSoulCollection.OrbPrefab:
                 return characters.HandleFinaleSoul(rt, caller, req);
-            case (FinaleRewardChest.Component, FinaleRewardChest.OpenCommand) when e.IsAreaOwned &&
+            case (IslandRewardChest.Component, IslandRewardChest.OpenCommand) when e.IsAreaOwned &&
                 e.EntityType?.StartsWith("loot_chest_", StringComparison.Ordinal) == true:
-                return characters.OpenFinaleChest(rt, caller, req);
+                return characters.OpenIslandChest(rt, caller, req);
+            case (StarterWeapons.Grabbable or EnemyLoot.Ownership, 1)
+                when e.VisibleToWorker == caller.WorkerEntityId && e.Components.ContainsKey(StarterWeapons.Bow):
+                return characters.HandleEquippedBowInteraction(rt, caller, req, e);
             case (StarterWeapons.Bow, 1 or 2 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleBow(rt, caller, req, e);
             case (StarterWeapons.Hookshot, 1 or 2) when e.VisibleToWorker == caller.WorkerEntityId:
@@ -130,7 +140,7 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.CharacterCredentialsComponent, 2) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleSocialCommand(rt, caller, req, e);
-            case (Ids.PlayerWorldComponent, 2 or 4 or 10) when e.VisibleToWorker == caller.WorkerEntityId:
+            case (Ids.PlayerWorldComponent, 2 or 4 or 10 or WorldEntry.LeaveReimaginedSession) when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.TeleportComponent, 1 or 3 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.TryHandleWorldEntry(rt, caller, req, e);
         }

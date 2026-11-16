@@ -6,11 +6,12 @@ namespace ZenithServer.ZenFabric;
 
 internal static class IslandFinales
 {
-    internal sealed record Collection((float X, float Y, float Z) Collector, (float X, float Y, float Z)[] Orbs);
+    internal sealed record Collection((float X, float Y, float Z) Collector, (float X, float Y, float Z)[] Orbs,
+        float OrbDepositRadius);
     internal sealed record Stage(int Order, string Prefab, string Quest, (float X, float Y, float Z) Trigger,
         float TriggerRadius, string[] StartSignals, bool Boss, Collection? Collect, int Preamble, int Duration);
     internal sealed record Chest(string Prefab, (float X, float Y, float Z) Position, int LevelOffset);
-    internal sealed record Route(Definition[] Encounters, (float X, float Y, float Z) Exit,
+    internal sealed record Route(Definition[] Encounters,
         Chest[] ThresholdChests, Chest[] PinnacleChests, int ShardsPerTier, int ShardsPerDrop)
     {
         public int LastThresholdStage => Array.FindLastIndex(Encounters,
@@ -30,7 +31,7 @@ internal static class IslandFinales
         }
     }
 
-    private sealed record RouteData(string Prefab, float[] Exit, StageData[] Stages,
+    private sealed record RouteData(string Prefab, StageData[] Stages,
         ChestData[] ThresholdChests, ChestData[] PinnacleChests, int ShardsPerTier, int ShardsPerDrop = 1);
     private sealed record ChestData(string Prefab, float[] Position, int LevelOffset)
     {
@@ -40,7 +41,7 @@ internal static class IslandFinales
         float[] Center, float Radius, float[] Trigger, float TriggerRadius, float[] Checkpoint, string? NavigationId,
         string[] StartSignals, string? ClearSignal, bool Boss, CollectionData? Collection, WaveData[] Waves,
         int Preamble, int Duration);
-    private sealed record CollectionData(float[] Collector, float[][] Orbs);
+    private sealed record CollectionData(float[] Collector, float[][] Orbs, float OrbDepositRadius = 1.5f);
     private sealed record WaveData(int DelayMs, string? Signal, string? EndSignal, SpawnData[] Spawns);
     private sealed record SpawnData(string Prefab, float[] Position);
 
@@ -55,7 +56,7 @@ internal static class IslandFinales
             new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })
             ?? throw new InvalidDataException("Missing island finales");
         return routes.ToDictionary(route => route.Prefab, route => new Route(
-            route.Stages.Select(Build).ToArray(), Position(route.Exit),
+            route.Stages.Select(Build).ToArray(),
             route.ThresholdChests.Select(chest => chest.Build()).ToArray(),
             route.PinnacleChests.Select(chest => chest.Build()).ToArray(),
             route.ShardsPerTier, route.ShardsPerDrop), StringComparer.Ordinal);
@@ -64,7 +65,7 @@ internal static class IslandFinales
     private static Definition Build(StageData data, int index)
     {
         var collection = data.Collection is { } collect
-            ? new Collection(Position(collect.Collector), collect.Orbs.Select(Position).ToArray()) : null;
+            ? new Collection(Position(collect.Collector), collect.Orbs.Select(Position).ToArray(), collect.OrbDepositRadius) : null;
         var stage = new Stage(index, data.Prefab, data.Quest, Position(data.Trigger), data.TriggerRadius,
             data.StartSignals, data.Boss, collection, data.Preamble, data.Duration);
         var waves = data.Waves.Select(wave => new Wave(wave.Spawns.Select(spawn => new SpawnPoint(

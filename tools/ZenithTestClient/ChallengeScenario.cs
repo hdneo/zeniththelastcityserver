@@ -27,6 +27,8 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool 
     private long _hubEntity;
     private bool _walkedBackFromBossRush;
     private PendingTeleport _pendingTeleport;
+    private long _leavePortalAt;
+    private bool _leavePortalAcknowledged;
 
     public const int MapCount = 4;
     public int RouteIndex => _route;
@@ -65,7 +67,8 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool 
             var total = waves.Sum(wave => wave.GetProperty("spawns").GetArrayLength() +
                 (wave.TryGetProperty("replacements", out var replacements) ? replacements.GetInt32() : 0));
             return new EncounterScenario.Stop(ReadPosition(island.GetProperty("center")),
-                waves[0].GetProperty("spawns").GetArrayLength(), total, prefabs);
+                waves[0].GetProperty("spawns").GetArrayLength(), total, prefabs,
+                ReadPosition(island.GetProperty("chestPosition")));
         }).ToArray();
         Require(_prefabs.Count == MapCount && _prefabs.ContainsValue(Hub.Prefab) &&
             _routes.All(gate => _prefabs.ContainsValue(gate.Area.Prefab)), "all gate maps published before world entry");
@@ -89,7 +92,8 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool 
         Require(reader.ReadFieldId() == 4 && reader.ReadOptionHasValue(), "current area published without reloading the world");
         var area = new SchemaReader(reader.ReadBytesSpan());
         Require(area.ReadFieldId() == 1 && area.ReadOptionalString() == _expected.Id, "expected area ID");
-        Require(area.ReadFieldId() == 2 && area.ReadOptionalString() is null, "local area template");
+        Require(area.ReadFieldId() == 2 && area.ReadOptionalString() == _expected.Id,
+            "the area names its parent trigger so the stock client can bind its scene anchors");
         Require(area.ReadFieldId() == 3, "area entity field");
         var entityId = area.ReadInt64();
         Require(_prefabs.GetValueOrDefault(entityId) == _expected.Prefab, "current area references its bundled geometry");
@@ -124,6 +128,8 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool 
 
     public void CheckTeleport(ReadOnlySpan<byte> data, bool recovering)
     {
+        if (_pendingTeleport == PendingTeleport.FinaleReturn)
+            Require(_leavePortalAcknowledged, "the client portal's leave command starts the return teleport");
         Require(recovering ? _pendingTeleport == PendingTeleport.AdventureRecovery :
             _pendingTeleport is PendingTeleport.ReturnToCity or PendingTeleport.FinaleReturn,
             "gate crossing does not start a teleport");
@@ -186,7 +192,23 @@ internal sealed class ChallengeScenario(long playerId, int firstRoute = 0, bool 
     {
         _expected = Hub;
         _pendingTeleport = PendingTeleport.FinaleReturn;
+        _leavePortalAt = Environment.TickCount64 + 200;
+        _leavePortalAcknowledged = false;
         return Move(avatarId, exit);
+    }
+
+    public CommandRequestOp? PollFinalePortal(long requestId, long now)
+    {
+        if (_leavePortalAt == 0 || now < _leavePortalAt) return null;
+        _leavePortalAt = 0;
+        return WorldCommand(requestId, 12, new SchemaWriter());
+    }
+
+    public void ConfirmFinalePortal(CommandResponseOp response)
+    {
+        Require(_pendingTeleport == PendingTeleport.FinaleReturn && response.Status == StatusCode.Success &&
+            response.Data.Length == 0, "native session leave command acknowledged");
+        _leavePortalAcknowledged = true;
     }
 
     private ComponentUpdateOp WalkBack(long avatarId)

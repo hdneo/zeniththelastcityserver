@@ -1191,7 +1191,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_bm_desert",
@@ -1251,7 +1252,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_bm_dungeon1_epic",
@@ -1371,7 +1373,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_bm_ironchestplate",
@@ -1461,7 +1464,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_bm_outlander_epic",
@@ -1481,7 +1485,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_bm_squire",
@@ -2381,7 +2386,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_em_kitsune_epic",
@@ -2471,7 +2477,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_em_sage",
@@ -2481,7 +2488,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_em_shroud",
@@ -2691,7 +2699,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_reimagined_starter",
@@ -2701,7 +2710,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_body_reimagined_unique_S1_cosmetic",
@@ -2801,7 +2811,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_bm_desert",
@@ -2861,7 +2872,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_bm_dungeon1_epic",
@@ -2981,7 +2993,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_bm_ironboots",
@@ -3071,7 +3084,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_bm_outlander_epic",
@@ -3091,7 +3105,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_bm_squire",
@@ -3971,7 +3986,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_em_kitsune_epic",
@@ -4061,7 +4077,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_em_sage",
@@ -4071,7 +4088,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_em_shroud",
@@ -4281,7 +4299,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_reimagined_starter",
@@ -4291,7 +4310,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_feet_reimagined_unique_S1_cosmetic",
@@ -4411,7 +4431,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_bm_desert",
@@ -4471,7 +4492,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_bm_dungeon1_epic",
@@ -4591,7 +4613,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_bm_irongloves",
@@ -4681,7 +4704,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_bm_outlander_epic",
@@ -4701,7 +4725,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_bm_squire",
@@ -5611,7 +5636,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_em_kitsune_epic",
@@ -5701,7 +5727,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_em_sage",
@@ -5711,7 +5738,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_em_shroud",
@@ -5931,7 +5959,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_reimagined_starter",
@@ -5941,7 +5970,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_hands_reimagined_unique_S1_cosmetic",
@@ -7081,7 +7111,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 1,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_head_reimagined_unique_S1_cosmetic",
@@ -7211,7 +7242,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_bm_desert",
@@ -7271,7 +7303,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_bm_dungeon1_epic",
@@ -7391,7 +7424,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_bm_ironchausses",
@@ -7481,7 +7515,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_bm_outlander_epic",
@@ -7501,7 +7536,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_bm_squire",
@@ -8401,7 +8437,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_em_kitsune_epic",
@@ -8491,7 +8528,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_em_sage",
@@ -8501,7 +8539,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_em_shroud",
@@ -8711,7 +8750,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_reimagined_starter",
@@ -8721,7 +8761,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "armor_legs_reimagined_unique_S1_cosmetic",
@@ -8891,7 +8932,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_f_mid_feet",
@@ -8901,7 +8943,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_f_mid_hands",
@@ -8911,7 +8954,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_f_mid_legs",
@@ -8921,7 +8965,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_m_low_chest",
@@ -8931,7 +8976,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_m_low_feet",
@@ -8941,7 +8987,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_m_low_hands",
@@ -8951,7 +8998,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bm_m_low_legs",
@@ -8961,7 +9009,8 @@
       "classRestriction": 0,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "bo_staff",
@@ -13461,7 +13510,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_body_pirate_reimagined_s4_unique",
@@ -13471,7 +13521,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_body_reimagined_unique_S2_cosmetic",
@@ -13511,7 +13562,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_feet_cn_grimreaper_reimagined_unique",
@@ -13521,7 +13573,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_feet_em_desert",
@@ -13561,7 +13614,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_feet_reimagined_unique_S2_cosmetic",
@@ -13601,7 +13655,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_hands_cn_grimreaper_reimagined_unique",
@@ -13611,7 +13666,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_hands_pirate_reimagined_s4_unique",
@@ -13621,7 +13677,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_hands_reimagined_unique_S2_cosmetic",
@@ -13661,7 +13718,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_head_cn_grimreaper_reimagined_unique",
@@ -13671,7 +13729,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 1,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_head_pirate_reimagined_s4_unique",
@@ -13681,7 +13740,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 1,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_head_reimagined_unique_S2_cosmetic",
@@ -13721,7 +13781,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 1,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_legs_cn_grimreaper_reimagined_unique",
@@ -13731,7 +13792,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_legs_pirate_reimagined_s4_unique",
@@ -13741,7 +13803,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_armor_legs_reimagined_unique_S2_cosmetic",
@@ -13781,7 +13844,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_craftingMaterial_Skyland1_EssotechDust1",
@@ -14001,7 +14065,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 2,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_item_armor_feet_woodland_reimagined_s3_unique",
@@ -14011,7 +14076,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 8,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_item_armor_hands_woodland_reimagined_s3_unique",
@@ -14021,7 +14087,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 16,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_item_armor_head_woodland_reimagined_s3_unique",
@@ -14031,7 +14098,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 1,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_item_armor_legs_woodland_reimagined_s3_unique",
@@ -14041,7 +14109,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 4,
       "equippable": true,
-      "rarity": 5
+      "rarity": 5,
+      "canScrap": true
     },
     {
       "id": "item_resourceDrop_manaPotion",
@@ -14961,7 +15030,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 32768,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "weapon_bow_reimagined_desert_unique",
@@ -15011,7 +15081,8 @@
       "classRestriction": 4,
       "allowedEquipmentSlots": 32768,
       "equippable": true,
-      "rarity": 0
+      "rarity": 0,
+      "canScrap": true
     },
     {
       "id": "weapon_bow_reimagined_unique_s1_cosmetic",

@@ -58,6 +58,9 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public CosmeticShop.Checkout? CosmeticCheckout { get; set; }
         public float BowDraw { get; set; }
         public float BowKnock { get; set; }
+        public long? BowFullDrawAt { get; set; }
+        public long BowChargeReleasedAt { get; set; }
+        public ActiveArrow? ReleasedChargedArrow { get; set; }
         public int BowAmmo { get; set; } = StarterWeapons.MaxAmmo;
         public long NextArrowRecharge { get; set; }
         public ActiveArrow? NockedArrow { get; set; }
@@ -80,21 +83,33 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public bool Hit { get; set; }
     }
 
-    private sealed class ActiveArrow(Guid cast, long entityId, long expires) : ActiveProjectile(entityId, expires)
+    private sealed class ActiveArrow(Guid cast, long entityId, long expires, int bowDamage) : ActiveProjectile(entityId, expires)
     {
         public Guid Cast { get; } = cast;
+        public int BowDamage { get; } = bowDamage;
         public bool Shot { get; set; }
+        public bool Charged { get; set; }
+        public byte[]? Stick { get; set; }
     }
 
-    public void OnAvatarMovement(ZenFabricRuntime rt, WorkerConnection caller, ComponentUpdateOp update)
+    public void OnMovement(ZenFabricRuntime rt, WorkerConnection caller, ComponentUpdateOp update)
     {
-        if (!_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) || update.EntityId != spawn.AvatarId ||
+        if (!_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) ||
             !spawn.WorldEntered || spawn.TeleportDestination is not null || spawn.Life == LifeState.Recovering) return;
 
+        var isAvatar = update.EntityId == spawn.AvatarId;
+        if (!isAvatar && rt.Entities.Get(update.EntityId)?.EntityType != FinaleSoulCollection.OrbPrefab) return;
         var location = update.ComponentId == Ids.Position
             ? StandardComponents.ReadPosition(update.Data)
             : WorldEntry.ReadZSyncPosition(update.Data);
         if (location is not { } position || !double.IsFinite(position.X) || !double.IsFinite(position.Y) || !double.IsFinite(position.Z)) return;
+        if (!isAvatar)
+        {
+            if (CanFight(spawn))
+                _enemies.FindSouls(caller, update.EntityId)?.UpdateHeldPosition(update.EntityId,
+                    new(caller.WorkerEntityId, spawn.CharacterEntityId, spawn.CurrentPosition), position);
+            return;
+        }
         spawn.CurrentPosition = position;
         if (spawn.Life == LifeState.Downed) return;
         if (position.Y >= WorldEntry.OutOfBoundsY)
@@ -103,8 +118,6 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             {
                 if (WorldEntry.GateDestination(area, spawn.DailyArea, position) is { } destination)
                     EnterArea(rt, caller, spawn, destination);
-                else if (_enemies.IsFinaleExit(caller, position))
-                    EnterArea(rt, caller, spawn, WorldEntry.Hub, teleportToSpawn: true);
                 else if (EncounterCatalog.CheckpointAt(area, position) is { } checkpoint)
                     spawn.Checkpoint = checkpoint;
             }
@@ -267,6 +280,45 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         return true;
     }
 
+    public bool ScrapInventoryItem(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
+    {
+        try
+        {
+            var reader = new SchemaReader(req.Data);
+            var instanceId = ReadString(ref reader, 1);
+            RequireField(ref reader, 2);
+            var characterId = reader.ReadInt64();
+            RequireEnd(ref reader);
+            if (!_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) || spawn.CharacterEntityId != characterId ||
+                spawn.CharacterType != 4 || rt.Entities.Get(characterId) is not { } character ||
+                caller.Session is not { } session || accounts.FindById(session.PlayFabId) is not { } account)
+            {
+                rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Scrapping requires your active character");
+                return true;
+            }
+
+            int[] changed = [];
+            var updated = instanceId is { Length: > 0 } ? accounts.UpdateCharacter(account, spawn.CharacterId,
+                current => CharacterGear.Scrap(current, instanceId, out changed)) : null;
+            if (updated is not null)
+                new CharacterGear(updated).PublishInventory(rt, character, updated, account.PlayFabId,
+                    accounts.ReadCosmeticWallet(account).Items, changed);
+            var response = new SchemaWriter();
+            response.AddBool(1, updated is not null);
+            rt.SendCommandResponse(caller, req, response.ToArray());
+        }
+        catch (SchemaFormatException ex)
+        {
+            rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, ex.Message);
+        }
+        catch (Exception ex) when (ex is IOException or System.Data.Common.DbException)
+        {
+            log.LogError(ex, "Could not save inventory scrap for worker {WorkerId}", caller.WorkerEntityId);
+            rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Could not save inventory scrap");
+        }
+        return true;
+    }
+
     private static void PublishWallet(ZenFabricRuntime rt, StoredEntity character, int balance) =>
         rt.ReplaceComponentSnapshot(character, CosmeticShop.Wallet, CosmeticShop.WalletState(balance),
             CosmeticShop.WalletState(balance, updateOnly: true));
@@ -337,7 +389,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             switch (req.ComponentId)
             {
                 case StarterWeapons.Grabbable:
-                    var (held, hand, actor) = ReadGrabRequest(ref reader);
+                    var (held, hand, actor, _) = ReadGrabRequest(ref reader);
                     if (held && (actor != spawn.CharacterEntityId || HandAttachment(spawn, hand) == 0))
                         throw new SchemaFormatException("Loot must be grabbed with an active character hand");
                     loot.Grab(rt, spawn.CharacterEntityId, caller.WorkerEntityId, held ? hand : 0);
@@ -403,7 +455,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         return true;
     }
 
-    internal bool OpenFinaleChest(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
+    internal bool OpenIslandChest(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
     {
         if (req.Data.Length != 0)
         {
@@ -444,10 +496,10 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             var reader = new SchemaReader(req.Data);
             if (req.ComponentId == StarterWeapons.Grabbable)
             {
-                var (held, hand, actor) = ReadGrabRequest(ref reader);
-                var attachment = HandAttachment(spawn, hand);
-                if (held && (actor != spawn.CharacterEntityId || attachment == 0) ||
-                    !souls.TryGrab(rt, req.EntityId, player, held ? hand : 0, spawn.AvatarId, attachment, Environment.TickCount64))
+                var (held, grabber, actor, worker) = ReadGrabRequest(ref reader);
+                if (worker != caller.WorkerEntityId.ToString(CultureInfo.InvariantCulture) ||
+                    held && (actor != spawn.CharacterEntityId || grabber != spawn.AvatarId && HandAttachment(spawn, grabber) == 0) ||
+                    !souls.TryGrab(rt, req.EntityId, player, held ? grabber : 0, Environment.TickCount64))
                 {
                     rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Soul is already held or out of reach");
                     return true;
@@ -456,8 +508,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             else
             {
                 var (worker, release, owner) = ReadOwnershipRequest(ref reader);
-                if (owner != spawn.CharacterId || !release &&
-                    (worker != caller.WorkerEntityId || !souls.IsHeldBy(req.EntityId, worker)))
+                if (owner != spawn.CharacterId || (worker != caller.WorkerEntityId && (!release || worker != 0)) ||
+                    !souls.CanTransfer(req.EntityId, player, release))
                 {
                     rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Soul must be held by this character");
                     return true;
@@ -479,20 +531,20 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         return hand == spawn.RightHandId || hand == spawn.RegisteredRightHand ? StarterWeapons.Grapples[1].Attachment : 0;
     }
 
-    private static (bool Held, long Hand, long Actor) ReadGrabRequest(ref SchemaReader reader)
+    private static (bool Held, long Hand, long Actor, string? Worker) ReadGrabRequest(ref SchemaReader reader)
     {
         RequireField(ref reader, 1);
         var grab = new SchemaReader(reader.ReadBytesSpan());
         RequireField(ref grab, 1);
         var held = grab.ReadBool();
         var hand = ReadOptionalEntity(ref grab, 2);
-        ReadString(ref grab, 3);
+        var worker = ReadString(ref grab, 3);
         var actor = ReadOptionalEntity(ref grab, 4);
         RequireField(ref grab, 5);
         if (grab.ReadOptionHasValue()) grab.ReadUInt32();
         RequireEnd(ref grab);
         RequireEnd(ref reader);
-        return (held, hand, actor);
+        return (held, hand, actor, worker);
     }
 
     private static (long Worker, bool Release, string? Owner) ReadOwnershipRequest(ref SchemaReader reader)
@@ -646,8 +698,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             delta.AddFloat(32, float.Parse(stats["attack"], CultureInfo.InvariantCulture));
             delta.AddInt32(33, spawn.Level);
             rt.ReplaceComponentSnapshot(character, Ids.ActorStatsComponent,
-                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats, initialized: true),
-                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats, includeBase: true));
+                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats),
+                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats));
         }
         delta.AddObject(1004, xp =>
         {
@@ -661,7 +713,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             level.AddInt32(2, spawn.Level);
         });
         rt.ReplaceComponentSnapshot(character, CharacterEntities.PublicActorStats,
-            CharacterEntities.PublicStatsSnapshot(spawn.Role, stats, initialized: true, spawn.Experience, spawn.Health), delta.ToArray());
+            CharacterEntities.PublicStatsSnapshot(spawn.Role, stats, spawn.Experience, spawn.Health), delta.ToArray());
     }
 
     private void DamagePlayer(ZenFabricRuntime rt, EnemyEncounters.Player player, long attacker, int damage)
@@ -672,6 +724,53 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         var health = spawn.Health - dealt;
         if (health == 0) DownPlayer(rt, spawn, character, forceCheckpoint: false);
         SetHealth(rt, spawn, character, health, dealt, attacker);
+    }
+
+    public bool HandleEquippedBowInteraction(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req, StoredEntity bow)
+    {
+        if (!_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) || spawn.ShoulderBowId != bow.Id) return false;
+
+        try
+        {
+            var reader = new SchemaReader(req.Data);
+            if (req.ComponentId == StarterWeapons.Grabbable)
+            {
+                var (held, grabber, actor, worker) = ReadGrabRequest(ref reader);
+                // The stock shoulder grab names the avatar itself as the grabbing entity.
+                if (worker != caller.WorkerEntityId.ToString(CultureInfo.InvariantCulture) ||
+                    (held ? !CanFight(spawn) || actor != spawn.CharacterEntityId ||
+                            grabber != spawn.AvatarId && HandAttachment(spawn, grabber) == 0
+                          : actor != 0 || grabber != 0))
+                {
+                    rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Bow grab requires the owning avatar or hand");
+                    return true;
+                }
+
+                // Keep the client-supplied socket state and release origin on the replicated grab data.
+                if (!held) ClearBowCharge(spawn);
+                var snapshot = new SchemaWriter();
+                snapshot.WriteRaw(req.Data);
+                snapshot.AddInt64List(2, [spawn.CharacterEntityId]);
+                rt.ReplaceComponentSnapshot(bow, StarterWeapons.Grabbable, snapshot.ToArray(), req.Data);
+            }
+            else
+            {
+                var (worker, release, owner) = ReadOwnershipRequest(ref reader);
+                if (owner != spawn.CharacterId || (release ? worker != 0 && worker != caller.WorkerEntityId
+                                                           : worker != caller.WorkerEntityId || !CanFight(spawn)))
+                {
+                    rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Bow ownership requires the equipped character");
+                    return true;
+                }
+                // The equipped bow stays under this worker's transform authority on the shoulder or in hand.
+            }
+            rt.SendCommandResponse(caller, req, []);
+        }
+        catch (SchemaFormatException ex)
+        {
+            rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, ex.Message);
+        }
+        return true;
     }
 
     public bool HandleBow(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req, StoredEntity bow)
@@ -691,6 +790,20 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     var knock = reader.ReadFloat();
                     RequireEnd(ref reader);
                     if (!float.IsFinite(draw) || !float.IsFinite(knock)) throw new SchemaFormatException("Invalid bow draw");
+                    if (draw >= StarterWeapons.ChargedDrawPercent)
+                    {
+                        spawn.BowFullDrawAt ??= now;
+                        spawn.ReleasedChargedArrow = null;
+                    }
+                    else if (spawn.BowFullDrawAt is { } fullDrawAt)
+                    {
+                        if (now - fullDrawAt >= StarterWeapons.ArrowChargeMs)
+                        {
+                            spawn.ReleasedChargedArrow = spawn.NockedArrow;
+                            spawn.BowChargeReleasedAt = now;
+                        }
+                        spawn.BowFullDrawAt = null;
+                    }
                     spawn.BowDraw = draw;
                     spawn.BowKnock = knock;
                     rt.ReplaceComponentSnapshot(bow, StarterWeapons.Bow, BowSnapshot(spawn, now),
@@ -720,20 +833,26 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                         spawn.CurrentPosition);
                     var entity = rt.CreateEntity(0, StarterWeapons.BowArrow(caller.WorkerEntityId, spawn.CharacterEntityId,
                         attach ? bow.Id : null, equipped.InstanceId, cast, arrowPosition), caller.WorkerEntityId, shareInArea: true);
-                    var arrow = new ActiveArrow(cast, entity.Id, now + 60_000);
+                    var arrow = new ActiveArrow(cast, entity.Id, now + 60_000, GearStats.BowDamage(equipped));
                     spawn.Arrows.Add(cast, arrow);
                     spawn.NockedArrow = arrow;
                     break;
                 case 4:
                     var cost = ReadBowShot(ref reader);
                     if (spawn.NockedArrow is not { } shot) break; // The release may already have been processed.
+                    var heldCharge = spawn.BowFullDrawAt is { } started && now - started >= StarterWeapons.ArrowChargeMs;
+                    var releasedCharge = spawn.ReleasedChargedArrow == shot && now - spawn.BowChargeReleasedAt <= 250;
+                    ClearBowCharge(spawn);
+                    if ((heldCharge || releasedCharge) && spawn.BowAmmo >= StarterWeapons.ChargedArrowAmmo)
+                        cost = StarterWeapons.ChargedArrowAmmo;
                     if (cost > spawn.BowAmmo)
                     {
                         RemoveArrow(rt, spawn, shot);
                         rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Insufficient arrows");
                         return true;
                     }
-                    if (rt.Entities.Get(shot.EntityId) is { } shotEntity) MarkArrowShot(rt, shotEntity, shot);
+                    if (rt.Entities.Get(shot.EntityId) is { } shotEntity)
+                        MarkArrowShot(rt, shotEntity, shot, charged: cost == StarterWeapons.ChargedArrowAmmo);
                     shot.LaunchPosition = spawn.CurrentPosition;
                     spawn.NockedArrow = null;
                     spawn.BowAmmo -= cost;
@@ -765,13 +884,19 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         RequireField(ref reader, 6);
         reader.ReadInt32(); // Weakpoint ammo reward
         RequireEnd(ref reader);
-        if (cost is < 1 or > 2 || !float.IsFinite(minimumDistance))
+        if (cost is < 1 or > StarterWeapons.ChargedArrowAmmo || !float.IsFinite(minimumDistance))
             throw new SchemaFormatException("Invalid starter bow shot");
         return cost;
     }
 
     private static float RechargeSeconds(ActiveSpawn spawn, long now) =>
         spawn.NextArrowRecharge == 0 ? 0 : Math.Max(0, StarterWeapons.AmmoRechargeMs - (spawn.NextArrowRecharge - now)) / 1000f;
+
+    private static void ClearBowCharge(ActiveSpawn spawn)
+    {
+        spawn.BowFullDrawAt = null;
+        spawn.ReleasedChargedArrow = null;
+    }
 
     private static byte[] BowSnapshot(ActiveSpawn spawn, long now) =>
         StarterWeapons.BowState(spawn.BowDraw, spawn.BowKnock, spawn.BowAmmo, RechargeSeconds(spawn, now));
@@ -807,7 +932,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 RequireEnd(ref reader);
                 if (stick.Length != 49) throw new SchemaFormatException("Invalid arrow impact");
                 if (arrow.Shot)
-                    rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow, StarterWeapons.ArrowState(shot: true, stick), req.Data);
+                {
+                    arrow.Stick = stick;
+                    rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow,
+                        StarterWeapons.ArrowState(arrow.Shot, arrow.Charged, arrow.Stick), req.Data);
+                }
             }
             else
             {
@@ -824,14 +953,24 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         return true;
     }
 
-    private static void MarkArrowShot(ZenFabricRuntime rt, StoredEntity entity, ActiveArrow arrow)
+    private static void MarkArrowShot(ZenFabricRuntime rt, StoredEntity entity, ActiveArrow arrow, bool charged = false)
     {
-        if (arrow.Shot) return;
-        arrow.Shot = true;
-        arrow.Expires = Environment.TickCount64 + 12_000;
+        var chargeChanged = charged && !arrow.Charged;
+        if (arrow.Shot && !chargeChanged) return;
         var update = new SchemaWriter();
-        update.AddBool(2, true);
-        rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow, StarterWeapons.ArrowState(shot: true), update.ToArray());
+        if (!arrow.Shot)
+        {
+            arrow.Shot = true;
+            arrow.Expires = Environment.TickCount64 + 12_000;
+            update.AddBool(2, true);
+        }
+        if (chargeChanged)
+        {
+            arrow.Charged = true;
+            update.AddBool(5, true);
+        }
+        rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow,
+            StarterWeapons.ArrowState(arrow.Shot, arrow.Charged, arrow.Stick), update.ToArray());
     }
 
     private static void RemoveArrow(ZenFabricRuntime rt, ActiveSpawn spawn, ActiveArrow arrow)
@@ -966,9 +1105,15 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             var now = Environment.TickCount64;
             if (successful && CanFight(spawn) && !shot.Hit && shot.Expires > now && shot.LaunchPosition is { } origin)
             {
-                // Encounter health uses the release combat scale. Keep starter damage on that scale
-                // and apply the equipped bow's damage roll to arrows.
-                var damage = isArrow ? 12_000 * GearStats.BowDamage(spawn.EquippedBow) / GearStats.StarterBowDamage : 9_000;
+                var damage = 9_000;
+                if (shot is ActiveArrow arrow)
+                {
+                    // Keep the regular encounter damage and scale the charged impact by the
+                    // base arrow godstone's normal (+25%) and charged (+200%) modifiers.
+                    const int normalDamage = 12_000;
+                    var baseDamage = arrow.Charged ? normalDamage * (100 + 200) / (100 + 25) : normalDamage;
+                    damage = baseDamage * arrow.BowDamage / GearStats.StarterBowDamage;
+                }
                 shot.Hit = _enemies.Hit(rt, caller, target, spawn.CharacterEntityId, damage,
                     impact, origin, isArrow ? 45 : 30, now, out var defeat);
                 if (defeat is not null) AwardDefeat(rt, caller, defeat, now);
@@ -1305,6 +1450,20 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             return;
         }
 
+        if (req.CommandIndex == WorldEntry.LeaveReimaginedSession)
+        {
+            RequireEnd(ref reader);
+            if (spawn.Area is null || spawn.Area != WorldEntry.Hub && !CanFight(spawn))
+            {
+                rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Cannot leave the session now");
+                return;
+            }
+            // LocalPortalInstant clears the objective before sending this command.
+            rt.SendCommandResponse(caller, req, []);
+            EnterArea(rt, caller, spawn, WorldEntry.Hub, teleportToSpawn: true);
+            return;
+        }
+
         var areaId = ReadString(ref reader, 1);
         if (req.CommandIndex == 4)
         {
@@ -1364,6 +1523,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         foreach (var arrow in spawn.Arrows.Values) rt.DeleteEntity(arrow.EntityId, null);
         spawn.Arrows.Clear();
         spawn.NockedArrow = null;
+        ClearBowCharge(spawn);
     }
 
     private static void ClearLootDrops(ZenFabricRuntime rt, ActiveSpawn spawn)
@@ -1415,16 +1575,16 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
     {
         if (!spawn.SpawnStatsSent && rt.Entities.Get(spawn.CharacterEntityId) is { } character)
         {
-            // The HUD caches its starting values and writes the labels only when they change.
+            // Also send the values to stat listeners that bound while the scene was loading.
             var stats = _progression.Stats(Classes[spawn.CharacterType], spawn.Level);
             rt.ReplaceComponentSnapshot(character, Ids.ActorStatsComponent,
-                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats, initialized: true),
+                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats),
                 CharacterEntities.InitializeActorStats(spawn.CharacterType, stats));
             var health = new SchemaWriter();
-            health.AddInt32(9, spawn.MaxHealth);
+            health.AddInt32(9, spawn.Health);
             health.AddInt32(29, spawn.MaxHealth);
             rt.ReplaceComponentSnapshot(character, CharacterEntities.PublicActorStats,
-                CharacterEntities.PublicStatsSnapshot(spawn.Role, stats, initialized: true, spawn.Experience), health.ToArray());
+                CharacterEntities.PublicStatsSnapshot(spawn.Role, stats, spawn.Experience, spawn.Health), health.ToArray());
             spawn.SpawnStatsSent = true;
         }
         UpdateEquippedBow(rt, caller, spawn, spawn.EquippedBow);
@@ -1448,6 +1608,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             spawn.ShoulderBowId = null;
             foreach (var arrow in spawn.Arrows.Values.ToArray()) RemoveArrow(rt, spawn, arrow);
             spawn.BowDraw = spawn.BowKnock = 0;
+            ClearBowCharge(spawn);
             spawn.EquippedBow = bow;
         }
         if (bow is null || spawn.ShoulderBowId is not null || !spawn.WorldEntered) return;

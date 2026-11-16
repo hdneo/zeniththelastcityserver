@@ -11,7 +11,7 @@ internal sealed class DailyRotation(TimeProvider clock, int? pinnedLayout = null
     private sealed record LayoutData(int Number, string Prefab, float[] Spawn, float[] Exit, AnchorData Threshold,
         IslandData[] Islands);
     private sealed record IslandData(float[] Center, float Radius, AnchorData Anchor, float[] Checkpoint,
-        float[]? Miniboss, string? NavigationId, WaveData[] Waves, string ClearEvent);
+        float[]? Miniboss, string? NavigationId, WaveData[] Waves, string ClearEvent, float[]? ChestPosition);
     private sealed record AnchorData(string Id, float[] Position);
     private sealed record WaveData(SpawnData[] Spawns, int Replacements = 0, string? StartEvent = null);
     private sealed record SpawnData(string Prefab, float[] Position, float[]? Approach, uint Rotation = 0xDFF7FDFF);
@@ -70,7 +70,8 @@ internal sealed class DailyRotation(TimeProvider clock, int? pinnedLayout = null
                     wave.Replacements, StartEvent: wave.StartEvent)).ToArray(),
                 Anchor(island.Anchor), island.Miniboss is { } miniboss ? Position(miniboss) : null,
                 island.ClearEvent, CountsTowardClear: true, Checkpoint: Position(island.Checkpoint),
-                NavigationId: island.NavigationId)).ToArray();
+                NavigationId: island.NavigationId,
+                RewardChest: island.ChestPosition is { } chest ? CombatRewardChest(Position(chest)) : null)).ToArray();
             return new Layout(row.Number, row.Prefab, Position(row.Spawn), Position(row.Exit), encounters,
                 new(Anchor(row.Threshold), encounters.Length));
         }).ToArray();

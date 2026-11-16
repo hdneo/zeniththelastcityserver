@@ -62,6 +62,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [388.8125, 29.9354, 38.0746],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -117,6 +118,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [398.5855, 43.7353, 150.5327],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -185,6 +187,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [247.3141, 34.5353, -122.289],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -253,6 +256,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [268.9926, 7.0884, -12.3125],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -321,6 +325,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [660.2386, 60.5653, -268.2939],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -401,6 +406,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [454.8096, 62.525, -189.7971],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -482,6 +488,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [207.9402, 6.4468, -1.8684],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -538,6 +545,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [278.1338, 16.0368, -12.9522],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -606,6 +614,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [252.2234, 16.5184, 53.5986],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -675,6 +684,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [311.4397, 49.0971, -383.1752],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -743,6 +753,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [175.6788, 5.3684, -22.1186],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -799,6 +810,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [254.6899, 28.8154, -211.3259],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -854,6 +866,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [287.9352, 28.3714, -121.1886],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -922,6 +935,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [173.4455, 5.9684, -0.0765],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -978,6 +992,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [342.1581, 17.8745, 36.6018],
         "clearEvent": "LootChest_Minor"
       }
     ]
@@ -1046,6 +1061,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [181.3166, 4.275, -0.4077],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -1102,6 +1118,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [231.6797, 13.705, 49.6117],
         "clearEvent": "LootChest_Minor"
       },
       {
@@ -1158,6 +1175,7 @@
             "startEvent": "TurnOnPortals&Spawns"
           }
         ],
+        "chestPosition": [268.1422, 21.79, -22.6286],
         "clearEvent": "LootChest_Minor"
       }
     ]

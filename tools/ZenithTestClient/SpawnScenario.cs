@@ -53,11 +53,19 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private bool _starterBowEquipped;
     private bool _starterAbilities;
     private bool _starterStatusEffects;
+    private int _bowGrabUpdates;
     private bool _bowDrawUpdated;
     private Guid _arrowCastId;
     private long _arrow;
     private bool _arrowAttached;
     private bool _arrowShot;
+    private bool _arrowChargeReplicated;
+    private bool _testChargedShot;
+    private bool _chargedShotChecked;
+    private bool _heldChargeChecked;
+    private bool _testHeldCharge;
+    private bool _resetDrawForRelease;
+    private long _releaseHeldChargeAt;
     private int _bowAmmo = -1;
     private int _combatAmmo = -1;
     private int _shotResponses;
@@ -76,8 +84,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private int _encounterArrowAmmo;
     private bool _testedEnemyOwnership;
     private bool _waitingForEnemyAttack;
+    private bool _waitingForMeleeAttack;
     private bool _enemyAttacked;
     private bool _testedGunnerAttack;
+    private bool _testedMeleeAttack;
     private bool _testedSniperAttack;
     private bool _receivedEnemyOrb;
     private bool _receivedEnemyOrbLink;
@@ -103,7 +113,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         }
         if (_finale is { } finale)
         {
-            var reply = finale.Observe(op, _entities);
+            var reply = finale.Observe(op, _entities, requestId);
             if (reply is not null) return reply;
             if (finale.StageComplete && !finale.Failed && _encounter is { IsFinale: true, ClearedAt: 0 } battle) battle.Clear();
             if (finale.Failed) _encounter = null;
@@ -205,7 +215,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 break;
             case AddComponentOp { Data.ComponentId: Ids.ActorStatsComponent } stats
                 when _entities.GetValueOrDefault(stats.EntityId) == "PlayerCharacter":
-                CheckActorStats(stats.Data.Data, initialized: false);
+                CheckActorStats(stats.Data.Data, fullSnapshot: true);
                 break;
             case AddComponentOp { Data.ComponentId: PublicActorStats } stats
                 when _characterId == 0 && _entities.GetValueOrDefault(stats.EntityId) == "PlayerCharacter":
@@ -218,7 +228,9 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(initialStats.ReadFieldId() == 9, "current health field");
                 _startingHealth = _health = initialStats.ReadInt32();
                 Require(_health > 0, "positive starting health");
-                Require(ReadInitialMaxHealth(ref initialStats) == 0, "effective max health starts unset");
+                _maxHealth = ReadInitialMaxHealth(ref initialStats);
+                Require(_maxHealth == _startingHealth && _maxHealth == _totalHealth,
+                    "current, maximum and effective health are ready in the initial HUD snapshot");
                 break;
             case AddComponentOp { Data.ComponentId: Ids.PlayerAccountPersistenceComponent } persistence
                 when _entities.GetValueOrDefault(persistence.EntityId) == "PlayerCharacter":
@@ -258,6 +270,15 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case AddComponentOp { Data.ComponentId: Ids.Position } position
                 when _lootPickup == LootPickup.None && _entities.GetValueOrDefault(position.EntityId) == "generic_reimagined_loot_drop":
                 _lootPosition = StandardComponents.ReadPosition(position.Data.Data)!.Value;
+                break;
+            case AddComponentOp { Data.ComponentId: Ids.Position } position
+                when _encounter is { IsFinale: false } combatIsland && combatIsland.Current.ChestPosition is not null &&
+                    _entities.GetValueOrDefault(position.EntityId) == "loot_chest_reimagined":
+                combatIsland.RecordChest(position.EntityId, StandardComponents.ReadPosition(position.Data.Data)!.Value);
+                break;
+            case AddComponentOp { Data.ComponentId: 2011 } chest
+                when _encounter is { } island && island.ChestEntity == chest.EntityId:
+                island.ConfirmLootableChest();
                 break;
             case AddComponentOp { Data.ComponentId: LootComponent } drop
                 when _lootPickup == LootPickup.None && !revive &&
@@ -311,14 +332,15 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(signals.ReadFieldId() == 1001, "encounter custom event");
                 var portalSignal = new SchemaReader(signals.ReadBytesSpan());
                 Require(portalSignal.ReadFieldId() == 1, "encounter signal name");
-                if (portalSignal.ReadOptionalString() is "TurnOnPortals&Spawns" or "SpawnEffectsSpawn")
+                var sceneEvent = portalSignal.ReadOptionalString();
+                Require(sceneEvent != "TurnOnPortals&Spawns", "combat islands use transient per-enemy spawn effects");
+                if (sceneEvent == "SpawnEffectsSpawn")
                     encounterSignal.PortalSignal = true;
                 break;
             case ComponentUpdateOp { ComponentId: VfxComponent } effect
                 when _encounter?.Targets.ContainsKey(effect.EntityId) == true:
                 var visual = new SchemaReader(effect.Data);
-                Require((_encounter.IsFinale || _encounter.PortalSignal) && visual.ReadFieldId() == 1001,
-                    "enemy spawn VFX follows portal signal");
+                Require(visual.ReadFieldId() == 1001, "enemy spawn VFX event");
                 var spawnEffect = new SchemaReader(visual.ReadBytesSpan());
                 Require(spawnEffect.ReadFieldId() == 1 && spawnEffect.ReadBytesSpan().Length == 48 &&
                     spawnEffect.ReadFieldId() == 2 && spawnEffect.ReadUInt32() == 13 &&
@@ -346,20 +368,38 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         break;
                     case 1007:
                         var action = new SchemaReader(combatData.ReadBytesSpan());
-                        Require(action.ReadFieldId() == 1 && action.ReadInt32() == (combatEnemy.Sniper ? 1 : 0) &&
+                        Require(action.ReadFieldId() == 1, "enemy starts its attack with a combat action index");
+                        var actionIndex = action.ReadInt32();
+                        Require(actionIndex >= 0 && (!combatEnemy.Sniper || actionIndex == 1) &&
+                            (combatEnemy.Prefab != "EnemyBase-Reimagined-Desert-Gnasher-Gunner" || actionIndex == 0) &&
                             action.ReadFieldId() == 2 && action.ReadBytesSpan().Length == 18 && action.ReadFieldId() == 3,
-                            "ranged enemy starts its shooting action at its position");
+                            "enemy starts its authored attack at its position");
                         action.ReadFloat();
                         Require(action.ReadFieldId() == 4 && action.ReadOptionHasValue() &&
-                            action.ReadInt64() == _characterId, "shooting animation targets the character");
-                        combatEnemy.RangedActionStarted = true;
+                            action.ReadInt64() == _characterId, "the attack animation targets the character");
+                        Require(action.ReadFieldId() == 5, "attack animation includes stage timings");
+                        var stages = action.ReadListCount();
+                        Require(stages > 0, "attack has at least one animation stage");
+                        for (var stage = 0; stage < stages; stage++)
+                            Require(action.ReadFloat() > 0, "animation stage duration is positive");
+                        combatEnemy.ActionStarted = true;
                         break;
                     case 1015:
                         var linked = new SchemaReader(combatData.ReadBytesSpan());
-                        Require(combatEnemy.RangedActionStarted && linked.ReadFieldId() == 1 &&
-                            _entities.GetValueOrDefault(linked.ReadInt64()) ==
-                                (combatEnemy.Sniper ? "Projectile_SmallEnergyOrb_Sniper" : "Projectile_SmallEnergyOrb_Gunner"),
-                            "shooting action links the matching orb after starting the animation");
+                        Require(combatEnemy.ActionStarted && linked.ReadFieldId() == 1,
+                            "shooting action links its projectile after starting the animation");
+                        var shotPrefab = _entities.GetValueOrDefault(linked.ReadInt64());
+                        Require(combatEnemy.Prefab switch
+                        {
+                            "EnemyBase-Reimagined-Desert-Gnasher-Sniper" => shotPrefab == "Projectile_SmallEnergyOrb_Sniper",
+                            "EnemyBase-Reimagined-Desert-Gnasher-Gunner" or "EnemyBase-Reimagined-SylphidGunner" =>
+                                shotPrefab == "Projectile_SmallEnergyOrb_Gunner",
+                            "EnemyBase-RangedExiled-Reimagined" => shotPrefab == "Projectile-RangedExiled-Skyland",
+                            "EnemyBase-ExiledGrenadier-Reimagined" => shotPrefab == "Projectile-DelayedGrenade",
+                            "EnemyBase-PirateBandit-Reimagined-Gunner" => shotPrefab is
+                                "Projectile-PirateBullet-Reimagined" or "Projectile-PirateCannonBall-Reimagined",
+                            _ => shotPrefab?.StartsWith("Projectile", StringComparison.Ordinal) == true,
+                        }, "attack links the matching projectile");
                         if (combat.EntityId == _enemy) _receivedEnemyOrbLink = true;
                         break;
                 }
@@ -442,8 +482,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         _encounter = new EncounterScenario(_challenges.RouteIndex, _challenges.DailyStops);
                         if (finales)
                         {
-                            _finale = new(_challenges.CurrentPrefab, _avatarId, Find("RightHand"), workerId, _characterId,
-                                characterId, finaleTimeout);
+                            _finale = new(_challenges.CurrentPrefab, _avatarId, workerId, _characterId,
+                                characterId, _encounter.StopCount, finaleTimeout);
                             _lootPickup = LootPickup.None;
                             _startIslandsAt = Environment.TickCount64 + 650;
                             return ChallengeScenario.Move(_avatarId, _finale.Trigger);
@@ -486,12 +526,41 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case CommandResponseOp { ComponentId: Ids.PlayerWorldComponent, CommandIndex: 10 } returned when _challenges is not null:
                 Require(returned.Status == StatusCode.Success && returned.Data.Length == 0, "return to Neo City acknowledged");
                 break;
+            case ComponentUpdateOp { ComponentId: 4001 } grab when grab.EntityId == _shoulderBow:
+                var grabUpdate = new SchemaReader(grab.Data);
+                Require(grabUpdate.ReadFieldId() == 1, "bow grab state field");
+                var grabState = new SchemaReader(grabUpdate.ReadBytesSpan());
+                var held = _bowGrabUpdates != 1;
+                Require(grabState.ReadFieldId() == 1 && grabState.ReadBool() == held &&
+                    grabState.ReadFieldId() == 2 && grabState.ReadOptionHasValue() == held &&
+                    (!held || grabState.ReadInt64() == BowGrabber) && !grabUpdate.HasMore,
+                    "bow grab or release replicated");
+                _bowGrabUpdates++;
+                break;
+            case CommandResponseOp { ComponentId: 4001, CommandIndex: 1 } grabbed when grabbed.EntityId == _shoulderBow:
+                Require(grabbed.Status == StatusCode.Success && grabbed.Data.Length == 0, "equipped bow grab acknowledged");
+                if (_bowGrabUpdates == 1)
+                {
+                    var ownership = new SchemaWriter();
+                    ownership.AddEntityId(1, workerId, isOption: true);
+                    ownership.AddBool(2, false);
+                    ownership.AddString(3, characterId);
+                    return WorldCommand(requestId, _shoulderBow, 2016, 1, ownership.ToArray());
+                }
+                if (_bowGrabUpdates == 2) return GrabBow(requestId, held: true);
+                Require(_bowGrabUpdates == 3, "bow can be grabbed again after release");
+                Console.WriteLine("   [OK] Equipped bow grab, ownership, release and re-grab");
+                return DrawBow(requestId);
+            case CommandResponseOp { ComponentId: 2016, CommandIndex: 1 } owned when owned.EntityId == _shoulderBow:
+                Require(owned.Status == StatusCode.Success && owned.Data.Length == 0, "equipped bow ownership acknowledged");
+                return GrabBow(requestId, held: false);
             case ComponentUpdateOp { ComponentId: BowComponent } draw when draw.EntityId == _shoulderBow:
                 var bowUpdate = new SchemaReader(draw.Data);
                 var bowField = bowUpdate.ReadFieldId();
                 if (bowField == 2)
                 {
-                    _bowDrawUpdated = bowUpdate.ReadFloat() == 0.5f &&
+                    var expectedDraw = _testHeldCharge ? (_resetDrawForRelease ? 0 : 100) : 0.5f;
+                    _bowDrawUpdated = bowUpdate.ReadFloat() == expectedDraw &&
                         bowUpdate.ReadFieldId() == 3 && bowUpdate.ReadFloat() == -0.25f && !bowUpdate.HasMore;
                     break;
                 }
@@ -503,20 +572,52 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 break;
             case ComponentUpdateOp { ComponentId: 1010 } combat when combat.EntityId == _characterId && challenges:
                 var ammo = new SchemaReader(combat.Data);
-                Require(ammo.ReadFieldId() == 13 && ammo.ReadOptionHasValue(), "character combat ammo");
+                var combatField = ammo.ReadFieldId();
+                if (combatField == 1014)
+                {
+                    var push = new SchemaReader(ammo.ReadBytesSpan());
+                    Require(push.ReadFieldId() == 1 && push.ReadFloat() > 0 &&
+                        push.ReadFieldId() == 2 && push.ReadFloat() > 0 &&
+                        push.ReadFieldId() == 3 && push.ReadBytesSpan().Length == 18, "enemy push includes distance, speed, and direction");
+                    break;
+                }
+                Require(combatField == 13 && ammo.ReadOptionHasValue(), "character combat ammo");
                 _combatAmmo = ammo.ReadInt32();
                 Require(!ammo.HasMore, "only combat ammo changed");
                 break;
             case ComponentUpdateOp { ComponentId: ArrowComponent } shot when shot.EntityId == _arrow:
                 var arrowUpdate = new SchemaReader(shot.Data);
-                _arrowShot = arrowUpdate.ReadFieldId() == 2 && arrowUpdate.ReadBool() && !arrowUpdate.HasMore;
+                var arrowField = arrowUpdate.ReadFieldId();
+                if (arrowField == 2)
+                    _arrowShot = arrowUpdate.ReadBool();
+                else if (arrowField == 5)
+                {
+                    Require(_testChargedShot && _arrowShot && arrowUpdate.ReadBool(), "charged release replicates on the shot arrow");
+                    _arrowChargeReplicated = true;
+                }
+                else Require(false, "unexpected arrow update");
+                Require(!arrowUpdate.HasMore, "complete arrow update");
                 break;
             case CommandResponseOp { ComponentId: BowComponent, CommandIndex: 1 } draw when draw.EntityId == _shoulderBow:
                 Require(draw.Status == StatusCode.Success && _bowDrawUpdated, "starter bow draw replicated");
+                if (_testHeldCharge)
+                {
+                    if (_resetDrawForRelease) return WorldCommand(requestId, _arrow, ArrowComponent, 2, []);
+                    _releaseHeldChargeAt = Environment.TickCount64 + 2050;
+                    break;
+                }
                 return SpawnArrow(requestId);
             case CommandResponseOp { ComponentId: BowComponent, CommandIndex: 2 } nock when nock.EntityId == _shoulderBow:
                 Require(nock.Status == StatusCode.Success && _arrow != 0 && _arrowAttached &&
                     _entities.GetValueOrDefault(_arrow) == "Projectile-BoStaffArrow-Reimagined-Base", "arrow attached and prewarmed");
+                _arrowShot = _arrowChargeReplicated = false;
+                _testHeldCharge = _encounter is not null && _chargedShotChecked && !_heldChargeChecked;
+                _testChargedShot = _encounter is not null && (!_chargedShotChecked || _testHeldCharge);
+                if (_testHeldCharge)
+                {
+                    _resetDrawForRelease = false;
+                    return DrawBow(requestId, 100);
+                }
                 return WorldCommand(requestId, _arrow, ArrowComponent, 2, []);
             case CommandResponseOp { ComponentId: ArrowComponent, CommandIndex: 2 } released when released.EntityId == _arrow:
                 Require(released.Status == StatusCode.Success && _arrowShot, "arrow released");
@@ -525,8 +626,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case CommandResponseOp { ComponentId: BowComponent, CommandIndex: 4 } shoot when shoot.EntityId == _shoulderBow:
                 if (_encounter is not null)
                 {
-                    Require(shoot.Status == StatusCode.Success && _bowAmmo == _encounterArrowAmmo - 1, "encounter arrow spent");
-                    return ReportHit(requestId, _arrow, 12_000);
+                    var cost = _testChargedShot ? 2 : 1;
+                    Require(shoot.Status == StatusCode.Success && _bowAmmo == _encounterArrowAmmo - cost &&
+                        _arrowChargeReplicated == _testChargedShot, "bow spent the expected ammo and replicated the charge");
+                    return ReportHit(requestId, _arrow, _testChargedShot ? 28_800 : 12_000);
                 }
                 Require(shoot.Status == StatusCode.Success && _bowAmmo == 11, "one arrow spent");
                 return ++_shotResponses == 1 ? ShootArrow(requestId) : StartAirChopsCooldown(requestId);
@@ -566,6 +669,19 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     };
                 }
                 Require(hit.EntityId == _arrow || hit.EntityId == _projectile, "hit from active test projectile");
+                if (hit.EntityId == _arrow && _testChargedShot)
+                {
+                    if (_testHeldCharge)
+                    {
+                        _heldChargeChecked = true;
+                        Console.WriteLine("   [OK] Held draw still deals bonus damage when the release reports one arrow");
+                    }
+                    else
+                    {
+                        _chargedShotChecked = true;
+                        Console.WriteLine("   [OK] Charged arrow costs two ammo and deals bonus damage");
+                    }
+                }
                 _combatShotPending = false;
                 if (target.Health == 0) _enemy = 0;
                 var waitForStagger = _encounter.GroveFight && !_encounter.ObservedStaggerRecovery && target.Staggered && target.Health > 0;
@@ -605,17 +721,16 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 }
                 Require(statField == 9, "current health update");
                 _health = health.ReadInt32();
-                if (_maxHealth == 0)
+                if (health.HasMore && _health == _maxHealth)
                 {
                     Require(health.ReadFieldId() == 29, "max health published with current health");
-                    _maxHealth = health.ReadInt32();
-                    Require(_maxHealth == _startingHealth && _maxHealth == _totalHealth, "HUD and total health agree");
+                    Require(health.ReadInt32() == _maxHealth, "HUD max health agrees with the snapshot");
                 }
                 if (_encounter is not null && (_health > 0 && _health < _maxHealth ||
                     _health == 0 && _reviveStage == ReviveStage.Ghost))
                 {
                     Require(health.ReadFieldId() == 1001, "enemy attack sends a damage event");
-                    if (_waitingForEnemyAttack && _receivedEnemyOrb && _receivedEnemyOrbLink)
+                    if (_waitingForEnemyAttack && (_waitingForMeleeAttack || _receivedEnemyOrb && _receivedEnemyOrbLink))
                     {
                         var hitData = new SchemaReader(health.ReadBytesSpan());
                         Require(hitData.ReadFieldId() == 1 && hitData.ReadInt32() > 0 &&
@@ -624,8 +739,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                         Require(hitData.ReadFieldId() == 3, "enemy attacker field");
                         if (!long.TryParse(hitData.ReadOptionalString(), out var attacker) || attacker != _enemy) break;
                         _enemyAttacked = true;
-                        var sniper = _encounter!.Targets[_enemy].Sniper;
-                        Console.WriteLine(sniper
+                        var attackingEnemy = _encounter.Targets[_enemy];
+                        Require(attackingEnemy.ActionStarted, "enemy starts its attack animation before dealing damage");
+                        if (_waitingForMeleeAttack) Console.WriteLine("   [OK] Berserker starts its melee animation before the hit");
+                        else Console.WriteLine(attackingEnemy.Sniper
                             ? "   [OK] Sharpshooter starts Sniper Shot, links its orb, and deals damage"
                             : "   [OK] Gunner starts Rapid Shot, links its orb, and deals damage");
                     }
@@ -634,7 +751,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(!health.HasMore && _health == (_lifeState == 1 ? 0 : _startingHealth), "health follows lifecycle state");
                 break;
             case ComponentUpdateOp { ComponentId: Ids.ActorStatsComponent } stats when stats.EntityId == _characterId:
-                CheckActorStats(stats.Data, initialized: true);
+                CheckActorStats(stats.Data, fullSnapshot: false);
                 break;
             case ComponentUpdateOp { ComponentId: InventoryComponent } items
                 when items.EntityId == _characterId && _lootPickup == LootPickup.Claiming:
@@ -735,6 +852,9 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     "position confirmation response");
                 _positionAccepted = true;
                 break;
+            case CommandResponseOp { ComponentId: Ids.PlayerWorldComponent, CommandIndex: 12 } leave:
+                _challenges!.ConfirmFinalePortal(leave);
+                break;
             case CommandResponseOp { ComponentId: Ids.TeleportComponent, CommandIndex: 4 } finished:
                 Require(finished.Status == StatusCode.Success && finished.Data.Length == 0, "teleport finished response");
                 _teleportsCompleted++;
@@ -751,7 +871,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 if (_challenges is not null)
                 {
                     _positionAccepted = false;
-                    if (_teleportsCompleted == 3) return DrawBow(requestId);
+                    if (_teleportsCompleted == 3) return GrabBow(requestId, held: true);
                     var next = _challenges.FinishTeleport(_avatarId);
                     Completed = next is null;
                     if (Completed && !finales)
@@ -816,12 +936,12 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         return parent.ReadInt64();
     }
 
-    private CommandRequestOp DrawBow(long requestId)
+    private CommandRequestOp DrawBow(long requestId, float percent = 0.5f)
     {
         Require(_shoulderBow != 0 && _starterBowEquipped && _starterAbilities && _starterStatusEffects && _maxHealth > 0,
             "starter bow, abilities and status effects initialized");
         var draw = new SchemaWriter();
-        draw.AddFloat(1, 0.5f);
+        draw.AddFloat(1, percent);
         draw.AddFloat(2, -0.25f);
         return WorldCommand(requestId, _shoulderBow, BowComponent, 1, draw.ToArray());
     }
@@ -866,8 +986,15 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
 
     public ZfOp? PollEncounter(long requestId)
     {
-        if (_combatShotPending) return null;
         var now = Environment.TickCount64;
+        if (_challenges?.PollFinalePortal(requestId, now) is { } leave) return leave;
+        if (_releaseHeldChargeAt != 0 && now >= _releaseHeldChargeAt)
+        {
+            _releaseHeldChargeAt = 0;
+            _resetDrawForRelease = true;
+            return DrawBow(requestId, 0);
+        }
+        if (_combatShotPending) return null;
         if (_startIslandsAt != 0)
         {
             if (now < _startIslandsAt) return null;
@@ -895,6 +1022,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         }
         if (_finale?.WaitingForBossTimeout == true) return null;
         if (_encounter is not { } encounter || encounter.Added < encounter.Current.OpeningCount) return null;
+        if (_finale?.WaitingForSkirmishAggro(encounter, _aggroEnemies, now) == true) return null;
         if (revive) return PollRevive(encounter, requestId, now);
         if (!encounter.IsFinale && encounter.ClearedAt != 0 && now >= encounter.ClearedAt + (encounter.GroveFight ? 3500 : 0))
         {
@@ -908,9 +1036,11 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         if (_enemy == 0)
         {
             var checkGunner = encounter.GroveFight && !_testedGunnerAttack;
+            var checkMelee = encounter.GroveFight && _testedGunnerAttack && !_testedMeleeAttack;
             var checkSniper = encounter.GroveSniperFight && !_testedSniperAttack;
             var next = encounter.Targets.FirstOrDefault(entry => entry.Value.Health > 0 &&
                 (!checkGunner || entry.Value.Prefab.EndsWith("-Gunner", StringComparison.Ordinal)) &&
+                (!checkMelee || entry.Value.Prefab.EndsWith("-Melee", StringComparison.Ordinal)) &&
                 (!checkSniper || entry.Value.Sniper));
             if (next.Key == 0) return null;
             _enemy = next.Key;
@@ -921,8 +1051,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _combatShotPending = true;
                 return new DeleteEntityRequestOp { RequestId = requestId, EntityId = _enemy };
             }
-            _waitingForEnemyAttack = checkGunner || checkSniper;
+            _waitingForMeleeAttack = checkMelee;
+            _waitingForEnemyAttack = checkGunner || checkMelee || checkSniper;
             if (_waitingForEnemyAttack) _enemyAttacked = _receivedEnemyOrb = _receivedEnemyOrbLink = false;
+            if (checkMelee) return ChallengeScenario.Move(_avatarId, (x, y, z));
             return _waitingForEnemyAttack
                 ? ChallengeScenario.Move(_avatarId, (x + 6, y, z))
                 : ChallengeScenario.Move(_avatarId, (x, y + 13, z));
@@ -931,13 +1063,16 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         {
             if (!_enemyAttacked) return null;
             _waitingForEnemyAttack = false;
-            if (encounter.Targets[_enemy].Sniper) _testedSniperAttack = true;
+            if (_waitingForMeleeAttack) _testedMeleeAttack = true;
+            else if (encounter.Targets[_enemy].Sniper) _testedSniperAttack = true;
             else _testedGunnerAttack = true;
+            _waitingForMeleeAttack = false;
             _nextCombatShot = now + 170;
             var (x, y, z) = encounter.Targets[_enemy].Position;
             return ChallengeScenario.Move(_avatarId, (x, y + 13, z));
         }
         _combatShotPending = true;
+        if (_chargedShotChecked && !_heldChargeChecked) return SpawnArrow(requestId);
         return CastAirChop(requestId);
     }
 
@@ -978,15 +1113,20 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         return WorldCommand(requestId, _loot, LootComponent, 1, claim.ToArray());
     }
 
-    private ComponentUpdateOp StartFinaleStage()
+    private ComponentUpdateOp? StartFinaleStage()
     {
         _enemy = 0;
         _encounter = _finale!.StartStage();
-        return ChallengeScenario.Move(_avatarId, _finale.Trigger);
+        return _finale.WellFollowsGate ? null : ChallengeScenario.Move(_avatarId, _finale.Trigger);
     }
 
     private CommandRequestOp GrabLoot(long requestId, bool held) =>
         GrabEntity(requestId, _loot, Find("RightHand"), workerId, _characterId, held);
+
+    private long BowGrabber => _bowGrabUpdates == 0 ? _avatarId : Find("LeftHand");
+
+    private CommandRequestOp GrabBow(long requestId, bool held) =>
+        GrabEntity(requestId, _shoulderBow, BowGrabber, workerId, _characterId, held);
 
     internal static CommandRequestOp GrabEntity(long requestId, long entityId, long hand, long worker, long character, bool held)
     {
@@ -1109,12 +1249,13 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private CommandRequestOp ShootArrow(long requestId)
     {
         var shot = new SchemaWriter();
-        shot.AddInt32(1, 1);
-        shot.AddBool(2, true);
-        shot.AddBool(3, true);
-        shot.AddFloat(4, 5);
-        shot.AddInt32(5, 3);
-        shot.AddInt32(6, 2);
+        var explicitCharge = _testChargedShot && !_testHeldCharge;
+        shot.AddInt32(1, explicitCharge ? 2 : 1);
+        shot.AddBool(2, !explicitCharge);
+        shot.AddBool(3, !explicitCharge);
+        shot.AddFloat(4, explicitCharge ? 0 : 5);
+        shot.AddInt32(5, explicitCharge ? 0 : 3);
+        shot.AddInt32(6, explicitCharge ? 0 : 2);
         return WorldCommand(requestId, _shoulderBow, BowComponent, 4, shot.ToArray());
     }
 
@@ -1236,30 +1377,18 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         return reader.ReadInt32();
     }
 
-    private void CheckActorStats(byte[] data, bool initialized)
+    private void CheckActorStats(byte[] data, bool fullSnapshot)
     {
         var reader = new SchemaReader(data);
         Require(reader.ReadFieldId() == 10, "current rage");
         var rage = reader.ReadInt32();
         Require(reader.ReadFieldId() == 12, "current essence");
         reader.ReadInt32();
-        var next = reader.ReadFieldId();
-        var includesBase = next == 13;
-        if (includesBase)
-        {
-            var baseCount = reader.ReadListCount();
-            for (var i = 0; i < baseCount; i++) reader.ReadBytesSpan();
-            next = reader.ReadFieldId();
-        }
-        else Require(initialized, "base stats at spawn");
-
-        Require(next == 15, "total stats");
+        Require(reader.ReadFieldId() == 13, "base stats");
+        var baseCount = reader.ReadListCount();
+        for (var i = 0; i < baseCount; i++) reader.ReadBytesSpan();
+        Require(reader.ReadFieldId() == 15, "total stats");
         var totalCount = reader.ReadListCount();
-        if (!initialized)
-        {
-            Require(rage == 0 && totalCount == 0, "effective resources and stats start unset");
-            return;
-        }
 
         float? moveSpeed = null, stamina = null, maxRage = null;
         for (var i = 0; i < totalCount; i++)
@@ -1276,7 +1405,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         }
         Require(moveSpeed == 10, "neutral movement multiplier");
         Require(stamina > 0, "positive maximum stamina");
-        Require((includesBase || _totalHealth == _startingHealth) && !reader.HasMore, "effective stats published at world entry");
+        Require(_totalHealth > 0 && reader.HasMore == fullSnapshot, "effective stats are published at spawn and refreshed at world entry");
         Require(challenges ? rage > 0 && rage == maxRage : rage == 0, "starting rage matches the class");
     }
 

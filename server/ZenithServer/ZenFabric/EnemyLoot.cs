@@ -91,7 +91,7 @@ internal sealed class EnemyLoot(StoredEntity entity, StoredLootItem item, (float
         });
     }
 
-    internal static byte[] GrabState(long actor, long worker = 0, long hand = 0, bool updateOnly = false)
+    internal static byte[] GrabState(long actor, long worker = 0, long hand = 0, bool updateOnly = false, bool shared = false)
     {
         var writer = new SchemaWriter();
         writer.AddObject(1, grab =>
@@ -102,7 +102,7 @@ internal sealed class EnemyLoot(StoredEntity entity, StoredLootItem item, (float
             CharacterEntities.WriteCombatTarget(grab, 4, hand == 0 ? 0 : actor);
             grab.AddEmptyOption(5);
         });
-        if (!updateOnly) writer.AddInt64List(2, actor == 0 ? [] : [actor]);
+        if (!updateOnly) writer.AddInt64List(2, actor == 0 || shared ? [] : [actor]);
         return writer.ToArray();
     }
 

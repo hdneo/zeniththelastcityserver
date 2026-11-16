@@ -21,13 +21,18 @@ internal static class EnemyRangedAction
         1350, 1, 0, SniperInterruptionInfo());
 
     public static byte[] Start(Attack attack, (float X, float Y, float Z) position,
+        (double X, double Y, double Z) aim, long target, long now) =>
+        Start(attack.Index, [attack.FirstStageSeconds, attack.SecondStageSeconds], attack.InterruptionInfo,
+            position, aim, target, now);
+
+    internal static byte[] Start(int index, float[] stages, byte[] interruptionInfo, (float X, float Y, float Z) position,
         (double X, double Y, double Z) aim, long target, long now)
     {
         var yaw = Math.Atan2(aim.X - position.X, aim.Z - position.Z) * 180 / Math.PI;
         var update = new SchemaWriter();
         update.AddObject(1007, action =>
         {
-            action.AddInt32(1, attack.Index);
+            action.AddInt32(1, index);
             action.AddObject(2, location =>
             {
                 location.AddFloat(1, position.X);
@@ -37,10 +42,9 @@ internal static class EnemyRangedAction
             action.AddFloat(3, (float)((yaw + 360) % 360));
             action.AddEntityId(4, target, isOption: true);
             action.WriteFieldId(5);
-            action.WriteInt32(2);
-            action.WriteFloat(attack.FirstStageSeconds);
-            action.WriteFloat(attack.SecondStageSeconds);
-            action.AddBytes(6, attack.InterruptionInfo);
+            action.WriteInt32(stages.Length);
+            foreach (var duration in stages) action.WriteFloat(duration);
+            action.AddBytes(6, interruptionInfo);
             action.AddBool(7, false);
             action.AddInt64(8, now);
         });
@@ -59,7 +63,7 @@ internal static class EnemyRangedAction
         return update.ToArray();
     }
 
-    private static byte[] SniperInterruptionInfo()
+    internal static byte[] InterruptionInfo(int stages, string name)
     {
         var stage = new SchemaWriter();
         stage.AddBool(1, false);
@@ -68,11 +72,13 @@ internal static class EnemyRangedAction
         stage.AddInt32(4, 1);
         stage.AddEmptyList(5);
         var info = new SchemaWriter();
-        info.AddObjectList(1, [stage, stage]);
+        info.AddObjectList(1, Enumerable.Repeat(stage, stages).ToArray());
         info.AddEmptyList(2);
         info.AddBool(3, false);
-        info.AddString(4, "Sniper Shot Non-Cover");
+        info.AddString(4, name);
         info.AddBool(5, false);
         return info.ToArray();
     }
+
+    private static byte[] SniperInterruptionInfo() => InterruptionInfo(2, "Sniper Shot Non-Cover");
 }

@@ -7,13 +7,15 @@ namespace ZenithServer.ZenFabric;
 
 internal static class EncounterSignals
 {
+    internal const string Prefab = "NOScript";
     internal const uint Activated = 4023;
     private const uint CustomEvent = 4026;
     private const uint Blackboard = 7014;
 
     internal sealed record Anchor(string Id, (float X, float Y, float Z) Position);
 
-    public static StoredEntity Create(ZenFabricRuntime rt, (string Realm, string Area) space, Anchor anchor)
+    public static StoredEntity Create(ZenFabricRuntime rt, (string Realm, string Area) space, Anchor anchor,
+        int? requiredIslands = null)
     {
         var prewarm = new SchemaWriter();
         prewarm.AddString(1, anchor.Id);
@@ -25,10 +27,11 @@ internal static class EncounterSignals
         var ownership = new SchemaWriter();
         ownership.AddBool(1, false);
         ownership.AddBool(2, false);
-        var board = new SchemaWriter();
-        board.AddEmptyList(1);
-        var number = new SchemaWriter();
-        number.AddInt32(1, 0);
+        var board = requiredIslands is { } required ? IslandCounters(0, required) : CounterList([]);
+        var progress = new SchemaWriter();
+        progress.AddFloat(1, 0);
+        var state = new SchemaWriter();
+        state.AddInt32(1, 0);
         var server = ZenFabricRuntime.InternalWorkerEntityId;
         return rt.CreateAreaEntity(space,
         [
@@ -40,14 +43,14 @@ internal static class EncounterSignals
                 [Ids.PositionSet] = server,
                 [Ids.ZSyncSet] = server,
             })),
-            new(Ids.Metadata, StandardComponents.Metadata("NOScript")),
+            new(Ids.Metadata, StandardComponents.Metadata(Prefab)),
             new(Ids.Position, StandardComponents.Position(anchor.Position.X, anchor.Position.Y, anchor.Position.Z)),
             new(Ids.ZSyncComponent, CharacterEntities.ZSyncSnapshot(anchor.Position, 0)),
             new(3016, ownership.ToArray()),
-            new(Blackboard, board.ToArray()),
+            new(Blackboard, board),
             new(Activated, ActiveState(false)),
-            new(4024, number.ToArray()),
-            new(4025, number.ToArray()),
+            new(4024, progress.ToArray()),
+            new(4025, state.ToArray()),
             new(CustomEvent, []),
             new(4042, new byte[] { 1, 0, 0 }), // Empty NOS string
         ]);
@@ -98,9 +101,10 @@ internal static class EncounterSignals
         rt.ReplaceComponentSnapshot(enemy, CharacterEntities.Vfx, enemy.Components[CharacterEntities.Vfx].Data, update.ToArray());
     }
 
-    public static void SetProgress(ZenFabricRuntime rt, StoredEntity entity, int cleared, int required)
+    public static void SetIslandCount(ZenFabricRuntime rt, StoredEntity entity, int cleared, int required)
     {
-        PublishCounters(rt, entity, [Counter("islandsCleared", cleared), Counter("requiredNumIslands", required)]);
+        var update = CounterList([Counter("islandsCleared", cleared)]);
+        rt.ReplaceComponentSnapshot(entity, Blackboard, IslandCounters(cleared, required), update);
     }
 
     public static void SetShardProgress(ZenFabricRuntime rt, StoredEntity entity, int count,
@@ -110,8 +114,13 @@ internal static class EncounterSignals
         coordinates.AddString(1, string.Create(CultureInfo.InvariantCulture, $"({position.X:F3}, {position.Y:F3}, {position.Z:F3})"));
         var location = coordinates.ToArray();
         rt.ReplaceComponentSnapshot(entity, 4042, location, location);
+        SetProgress(rt, entity, count);
+    }
+
+    public static void SetProgress(ZenFabricRuntime rt, StoredEntity entity, float value)
+    {
         var progress = new SchemaWriter();
-        progress.AddFloat(1, count);
+        progress.AddFloat(1, value);
         var data = progress.ToArray();
         rt.ReplaceComponentSnapshot(entity, 4024, data, data);
     }
@@ -130,10 +139,18 @@ internal static class EncounterSignals
 
     private static void PublishCounters(ZenFabricRuntime rt, StoredEntity entity, IReadOnlyList<SchemaWriter> counters)
     {
+        var data = CounterList(counters);
+        rt.ReplaceComponentSnapshot(entity, Blackboard, data, data);
+    }
+
+    private static byte[] IslandCounters(int cleared, int required) =>
+        CounterList([Counter("requiredNumIslands", required), Counter("islandsCleared", cleared)]);
+
+    private static byte[] CounterList(IReadOnlyList<SchemaWriter> counters)
+    {
         var writer = new SchemaWriter();
         writer.AddObjectList(1, counters);
-        var data = writer.ToArray();
-        rt.ReplaceComponentSnapshot(entity, Blackboard, data, data);
+        return writer.ToArray();
     }
 
     private static SchemaWriter Counter(string name, int value)

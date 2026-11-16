@@ -11,7 +11,7 @@
         "anchorPosition": [560.1944, 101.6803, 87.941],
         "center": [559.1493, 106.5201, 86.6667],
         "radius": 62.0,
-        "trigger": [506.1972, 104.1863, 105.4745],
+        "trigger": [507.2254, 112.6731, 105.4732],
         "triggerRadius": 20,
         "checkpoint": [506.1972, 104.1863, 105.4745],
         "startSignals": [
@@ -172,7 +172,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [805.615, 140.4512, 20.1947],
+        "position": [836.0, 140.23, 18.5],
         "levelOffset": 2
       }
     ]
@@ -189,8 +189,8 @@
         "anchorPosition": [374.9941, 52.4603, -108.4709],
         "center": [343.1124, 57.6603, -110.2265],
         "radius": 80.0,
-        "trigger": [327.0938, 62.2503, -110.1472],
-        "triggerRadius": 20,
+        "trigger": [333.1877, 52.0031, -110.9481],
+        "triggerRadius": 24,
         "checkpoint": [327.0938, 62.2503, -110.1472],
         "startSignals": [
           "EnablePE"
@@ -225,6 +225,7 @@
         "waves": [],
         "collection": {
           "collector": [401.7836, 65.4703, -106.9957],
+          "orbDepositRadius": 4,
           "orbs": [
             [446.6009, 64.7203, -104.6239],
             [399.7402, 63.2822, -70.4528],
@@ -299,7 +300,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [560.4131, 107.6683, -64.4377],
+        "position": [588.0, 107.39, -50.5],
         "levelOffset": 2
       }
     ]
@@ -316,8 +317,8 @@
         "anchorPosition": [773.7342, 78.6184, -334.5993],
         "center": [744.3918, 83.8184, -322.0078],
         "radius": 80.0,
-        "trigger": [730.0761, 88.4084, -314.82],
-        "triggerRadius": 20,
+        "trigger": [735.1797, 78.1613, -318.2449],
+        "triggerRadius": 24,
         "checkpoint": [730.0761, 88.4084, -314.82],
         "startSignals": [
           "EnablePE"
@@ -352,6 +353,7 @@
         "waves": [],
         "collection": {
           "collector": [798.39, 91.6284, -345.1796],
+          "orbDepositRadius": 4,
           "orbs": [
             [839.5951, 90.8784, -362.9662],
             [812.7946, 89.4403, -311.5334],
@@ -426,7 +428,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [906.0665, 124.3965, -450.526],
+        "position": [922.0, 124.12, -477.0],
         "levelOffset": 2
       }
     ]
@@ -443,8 +445,8 @@
         "anchorPosition": [627.9555, 92.0782, -232.1917],
         "center": [596.9918, 97.2782, -224.3958],
         "radius": 80.0,
-        "trigger": [581.7201, 101.8682, -219.5608],
-        "triggerRadius": 20,
+        "trigger": [587.3008, 91.621, -222.1361],
+        "triggerRadius": 24,
         "checkpoint": [581.7201, 101.8682, -219.5608],
         "startSignals": [
           "EnablePE"
@@ -479,6 +481,7 @@
         "waves": [],
         "collection": {
           "collector": [653.9735, 105.0882, -238.7424],
+          "orbDepositRadius": 4,
           "orbs": [
             [697.4718, 104.3382, -249.7932],
             [662.8795, 102.9002, -203.2425],
@@ -553,7 +556,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [854.0156, 137.8561, -312.4375],
+        "position": [884.0, 137.58, -319.5],
         "levelOffset": 2
       }
     ]
@@ -570,8 +573,8 @@
         "anchorPosition": [590.3387, 80.5119, -200.419],
         "center": [604.1143, 85.4859, -216.4827],
         "radius": 80.0,
-        "trigger": [561.7207, 82.1219, -174.5977],
-        "triggerRadius": 20,
+        "trigger": [561.5742, 90.8219, -175.0832],
+        "triggerRadius": 27,
         "checkpoint": [561.7207, 82.1219, -174.5977],
         "startSignals": [
           "EnablePE"
@@ -732,7 +735,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [736.5615, 112.9697, -341.2223],
+        "position": [765.0, 108.59, -360.5],
         "levelOffset": 2
       }
     ]
@@ -749,8 +752,8 @@
         "anchorPosition": [362.8349, 49.3122, -464.9253],
         "center": [372.5734, 54.2862, -483.7129],
         "radius": 80.0,
-        "trigger": [340.8778, 50.9222, -433.2456],
-        "triggerRadius": 20,
+        "trigger": [340.6242, 59.6222, -433.6847],
+        "triggerRadius": 27,
         "checkpoint": [340.8778, 50.9222, -433.2456],
         "startSignals": [
           "EnablePE"
@@ -911,7 +914,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [502.8346, 83.5032, -610.4383],
+        "position": [530.5, 83.28, -623.5],
         "levelOffset": 2
       }
     ]
@@ -928,7 +931,7 @@
         "anchorPosition": [755.144, 84.5404, -181.1167],
         "center": [754.288, 89.3802, -182.525],
         "radius": 62.0,
-        "trigger": [699.2212, 87.0464, -171.3311],
+        "trigger": [700.2394, 95.5332, -171.1882],
         "triggerRadius": 20,
         "checkpoint": [699.2212, 87.0464, -171.3311],
         "startSignals": [
@@ -1089,7 +1092,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [1002.2368, 121.5783, -229.6164],
+        "position": [1034.0, 118.12, -243.5],
         "levelOffset": 2
       }
     ]
@@ -1106,8 +1109,8 @@
         "anchorPosition": [478.2006, 37.1446, 11.9839],
         "center": [446.62, 42.3446, 16.6946],
         "radius": 80.0,
-        "trigger": [430.9466, 46.9346, 20.0031],
-        "triggerRadius": 20,
+        "trigger": [436.7537, 36.6874, 17.9896],
+        "triggerRadius": 24,
         "checkpoint": [430.9466, 46.9346, 20.0031],
         "startSignals": [
           "EnablePE"
@@ -1142,6 +1145,7 @@
         "waves": [],
         "collection": {
           "collector": [504.7371, 50.1546, 8.0257],
+          "orbDepositRadius": 4,
           "orbs": [
             [549.1117, 49.4046, 1.3095],
             [510.106, 47.9665, 44.2298],
@@ -1216,7 +1220,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [664.6335, 92.3526, 22.9603],
+        "position": [693.5, 92.08, 33.5],
         "levelOffset": 2
       }
     ]
@@ -1233,8 +1237,8 @@
         "anchorPosition": [357.5576, 22.855, -8.1569],
         "center": [378.6356, 27.829, -6.2786],
         "radius": 80.0,
-        "trigger": [319.9143, 24.465, -16.4457],
-        "triggerRadius": 20,
+        "trigger": [320.2243, 33.165, -16.847],
+        "triggerRadius": 27,
         "checkpoint": [319.9143, 24.465, -16.4457],
         "startSignals": [
           "EnablePE"
@@ -1395,7 +1399,7 @@
       },
       {
         "prefab": "loot_chest_reimagined",
-        "position": [592.746, 66.4914, 3.794],
+        "position": [622.0, 66.22, -6.0],
         "levelOffset": 2
       }
     ]
@@ -1412,8 +1416,8 @@
         "anchorPosition": [-479.6981, 68.9021, 11.2769],
         "center": [-451.2154, 74.1021, 25.7081],
         "radius": 80.0,
-        "trigger": [-436.5178, 78.6921, 32.0786],
-        "triggerRadius": 20,
+        "trigger": [-442.4191, 68.4449, 30.3607],
+        "triggerRadius": 24,
         "checkpoint": [-436.5178, 78.6921, 32.0786],
         "startSignals": [
           "EnablePE"
@@ -1448,6 +1452,7 @@
         "waves": [],
         "collection": {
           "collector": [-503.6315, 81.9121, -0.8492],
+          "orbDepositRadius": 4,
           "orbs": [
             [-543.7095, 81.1621, -21.0477],
             [-487.062, 79.7241, -33.4838],
@@ -1635,7 +1640,7 @@
       },
       {
         "prefab": "loot_chest_threshold_01_reimagined",
-        "position": [-633.3468, 124.2691, -100.0353],
+        "position": [-657.5, 123.84, -118.5],
         "levelOffset": 2
       }
     ]

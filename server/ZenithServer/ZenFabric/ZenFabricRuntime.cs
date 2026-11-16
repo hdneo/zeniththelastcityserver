@@ -21,6 +21,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
 {
     /// <summary>Virtual worker entity ID of the built-in server game logic (C#).</summary>
     public const long InternalWorkerEntityId = 1;
+    private const int SceneEntryDelayMs = 100;
 
     private readonly ServerOptions _opts;
     private readonly AccountStore _accounts;
@@ -103,7 +104,12 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             if (now - lastTick > TimeSpan.FromMilliseconds(100))
             {
                 lastTick = now;
-                try { _logic.Tick(this); } catch (Exception ex) { _log.LogError(ex, "Error in GameLogic.Tick"); }
+                try
+                {
+                    RevealSceneAnchors();
+                    _logic.Tick(this);
+                }
+                catch (Exception ex) { _log.LogError(ex, "Error in GameLogic.Tick"); }
             }
             if (now - lastSave > TimeSpan.FromSeconds(30))
             {
@@ -329,6 +335,8 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         (string, string)? space = area is null ? null : (worker.Realm, area);
         if (worker.SharedSpace == space) return;
         worker.SharedSpace = space;
+        // The world update lets the client register its map's prewarm IDs before the anchors arrive.
+        worker.SceneAnchorsAt = space is null ? 0 : Environment.TickCount64 + SceneEntryDelayMs;
         foreach (var entity in Entities.Entities.Values.Where(e => e.ShareInArea))
         {
             if (entity.VisibleToWorker == worker.WorkerEntityId)
@@ -357,8 +365,15 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
 
     private void MakeVisible(WorkerConnection w, StoredEntity e)
     {
+        var sceneAnchor = e.IsAreaOwned && e.EntityType == EncounterSignals.Prefab;
+        if (sceneAnchor && w.SceneAnchorsAt != 0) return;
         if (!w.VisibleEntities.Add(e.Id)) return;
         Send(w, new AddEntityOp { EntityId = e.Id });
+        if (sceneAnchor)
+        {
+            SendSceneAnchor(w, e);
+            return;
+        }
         foreach (var (cid, c) in e.Components)
         {
             if (!CanSeeComponent(e, w, cid)) continue;
@@ -367,6 +382,42 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
                 Send(w, new ComponentUpdateOp { EntityId = e.Id, ComponentId = cid, Data = u });
         }
         UpdateAuthority(w, e);
+    }
+
+    private void RevealSceneAnchors()
+    {
+        var now = Environment.TickCount64;
+        foreach (var worker in ReadyWorkers)
+        {
+            if (worker.SceneAnchorsAt == 0 || now < worker.SceneAnchorsAt) continue;
+            worker.SceneAnchorsAt = 0;
+            foreach (var entity in Entities.Entities.Values)
+                if (entity.IsAreaOwned && entity.EntityType == EncounterSignals.Prefab && IsVisibleTo(entity, worker))
+                    MakeVisible(worker, entity);
+        }
+    }
+
+    private void SendSceneAnchor(WorkerConnection worker, StoredEntity entity)
+    {
+        // The stock client binds prewarmed scene graphs to the canonical server-set snapshot.
+        foreach (var id in new[] { StarterWeapons.PreWarm, Ids.AuthorityDelegation, Ids.Metadata, Ids.Position })
+            Send(worker, new AddComponentOp { EntityId = entity.Id, Data = new(id, entity.Components[id].Data) });
+
+        foreach (var setId in entity.Delegations.Keys)
+        {
+            var ids = ComponentCatalog.Sets[setId].ComponentIds;
+            Send(worker, new ComponentSetAuthorityChangeOp
+            {
+                EntityId = entity.Id,
+                ComponentSetId = setId,
+                Authority = Authority.NotAuthoritative,
+                CanonicalData = entity.Components.Where(pair => ids.Contains(pair.Key))
+                    .Select(pair => new ComponentData(pair.Key, pair.Value.Data)).ToList(),
+            });
+        }
+        foreach (var (componentId, component) in entity.Components)
+            foreach (var update in component.UpdateLog)
+                Send(worker, new ComponentUpdateOp { EntityId = entity.Id, ComponentId = componentId, Data = update });
     }
 
     /// <summary>Computes authority from AuthorityDelegation and sends changes.</summary>
@@ -498,8 +549,11 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     private void HandleComponentUpdate(WorkerConnection w, ComponentUpdateOp u)
     {
         var e = Entities.Get(u.EntityId);
-        if (e is null || !HasOwnerAccess(e, w)) return;
+        if (e is null) return;
         var auth = AuthoritativeWorkerFor(e, u.ComponentId);
+        var carriesSoul = e.IsAreaOwned && e.EntityType == FinaleSoulCollection.OrbPrefab && IsVisibleTo(e, w) &&
+            auth == w.WorkerEntityId && u.ComponentId is (Ids.Position or Ids.ZSyncComponent);
+        if (!HasOwnerAccess(e, w) && !carriesSoul) return;
         if (e.VisibleToWorker is not null && auth != w.WorkerEntityId) return;
         if (auth != 0 && auth != w.WorkerEntityId)
             _log.LogDebug("Update {Comp} on {Entity} from non-authoritative worker {Worker}", u.ComponentId, e.Id, w.WorkerEntityId);
@@ -518,7 +572,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         req.CallerWorkerEntityId = caller.WorkerEntityId;
         var e = Entities.Get(req.EntityId);
         if (req is { ComponentId: StarterWeapons.Projectile, CommandIndex: 3 } &&
-            e is { IsAreaOwned: true, EntityType: EnemyProjectile.GunnerPrefab or EnemyProjectile.SniperPrefab } &&
+            e is { IsAreaOwned: true, EntityType: { } prefab } && EnemyAttack.ProjectilePrefabs.Contains(prefab) &&
             IsVisibleTo(e, caller))
         {
             // Remote clients report collisions for visual cleanup. Damage is resolved by the server's shot.
@@ -528,7 +582,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         var canInteract = e is { IsAreaOwned: true } && IsVisibleTo(e, caller) &&
             (req is { ComponentId: StarterWeapons.Grabbable or EnemyLoot.Ownership, CommandIndex: 1 } &&
                 e.EntityType == FinaleSoulCollection.OrbPrefab ||
-             req is { ComponentId: FinaleRewardChest.Component, CommandIndex: FinaleRewardChest.OpenCommand } &&
+             req is { ComponentId: IslandRewardChest.Component, CommandIndex: IslandRewardChest.OpenCommand } &&
                 e.EntityType?.StartsWith("loot_chest_", StringComparison.Ordinal) == true);
         if (e is null || !HasOwnerAccess(e, caller) && !canInteract)
         {

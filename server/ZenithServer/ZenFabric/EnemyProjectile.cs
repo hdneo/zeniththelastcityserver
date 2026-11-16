@@ -7,9 +7,6 @@ namespace ZenithServer.ZenFabric;
 
 internal sealed class EnemyProjectile
 {
-    internal const string GunnerPrefab = "Projectile_SmallEnergyOrb_Gunner";
-    internal const string SniperPrefab = "Projectile_SmallEnergyOrb_Sniper";
-    private const float Speed = 20;
     private const float HitRadius = 0.85f;
     private const float PlayerCenter = 1.05f;
 
@@ -20,51 +17,62 @@ internal sealed class EnemyProjectile
     private readonly Vector3 _destination;
     private readonly long _firedAt;
     private readonly double _durationMs;
+    private readonly EnemyAttack.AttackShot _shot;
+    private readonly uint _rotation;
+    private readonly float _arc;
     private Vector3 _previousPosition;
 
-    public EnemyProjectile(ZenFabricRuntime rt, (string Realm, string Area) space, string prefab, long shooter, int damage,
+    public EnemyProjectile(ZenFabricRuntime rt, (string Realm, string Area) space, EnemyAttack.AttackShot shot, long shooter, int damage,
         (float X, float Y, float Z) source, (double X, double Y, double Z) aim, float range, uint rotation, long now)
     {
         Shooter = shooter;
         Damage = damage;
         _firedAt = now;
-        var muzzle = new Vector3(source.X, source.Y + 1.25f, source.Z);
+        _shot = shot;
+        _rotation = rotation;
+        var yaw = (float)Math.Atan2(aim.X - source.X, aim.Z - source.Z);
+        var muzzle = new Vector3(source.X + shot.X * MathF.Cos(yaw) + shot.Z * MathF.Sin(yaw), source.Y + shot.Y,
+            source.Z - shot.X * MathF.Sin(yaw) + shot.Z * MathF.Cos(yaw));
         var direction = PlayerPosition(aim) - muzzle;
         direction = direction.LengthSquared() < 0.001f ? Vector3.UnitZ : Vector3.Normalize(direction);
-        _origin = _previousPosition = muzzle + direction * 0.4f;
-        _destination = _origin + direction * range;
-        _durationMs = range / Speed * 1000;
+        _origin = _previousPosition = muzzle;
+        _destination = shot.Gravity ? new Vector3((float)aim.X, (float)aim.Y + 0.15f, (float)aim.Z) : _origin + direction * range;
+        _arc = shot.Gravity ? Math.Clamp(Vector3.Distance(_origin, _destination) * 0.22f, 1, 5) : 0;
+        _durationMs = Math.Max(100, Vector3.Distance(_origin, _destination) / shot.Speed * 1000);
         var start = (_origin.X, _origin.Y, _origin.Z);
         var end = (_destination.X, _destination.Y, _destination.Z);
         var timestamp = now / 1000d;
 
         Entity = rt.CreateAreaEntity(space,
         [
-            new(Ids.Metadata, StandardComponents.Metadata(prefab)),
+            new(Ids.Metadata, StandardComponents.Metadata(shot.Prefab)),
             new(Ids.Position, StandardComponents.Position(start.X, start.Y, start.Z)),
             new(3016, [1, 0, 0, 2, 0, 0]), // Both transforms are server-owned.
             new(StarterWeapons.Ownable, EmptyOwners()),
             new(StarterWeapons.Projectile, Parameters(shooter, _origin)),
             new(2028, [1, 0, 0, 0, 128, 63]), // Time scale 1.
             new(Ids.ZSyncComponent, CharacterEntities.ZSyncSnapshot(start, 0, rotation: rotation,
-                timestamp: timestamp, motion: (end, Speed))),
+                timestamp: timestamp, motion: shot.Gravity ? null : (end, shot.Speed))),
         ]);
         // The remote transform also subscribes to the linear-motion update.
+        if (shot.Gravity) return;
         var update = new SchemaWriter();
-        CharacterEntities.WriteLinearMotion(update, end, timestamp, Speed);
+        CharacterEntities.WriteLinearMotion(update, end, timestamp, shot.Speed);
         rt.ReplaceComponentSnapshot(Entity, Ids.ZSyncComponent, Entity.Components[Ids.ZSyncComponent].Data, update.ToArray());
     }
 
-    public bool Advance(long now, IEnumerable<WorkerConnection> workers, Func<WorkerConnection, EnemyEncounters.Player?> getPlayer,
+    public bool Advance(ZenFabricRuntime rt, long now, IEnumerable<WorkerConnection> workers,
+        Func<WorkerConnection, EnemyEncounters.Player?> getPlayer,
         out EnemyEncounters.Player? hit)
     {
         var travel = Math.Clamp((now - _firedAt) / _durationMs, 0, 1);
         var current = Vector3.Lerp(_origin, _destination, (float)travel);
+        current.Y += (float)(4 * _arc * travel * (1 - travel));
         var step = current - _previousPosition;
         var stepLength = step.LengthSquared();
         hit = null;
         var first = float.PositiveInfinity;
-        if (stepLength > 0)
+        if (stepLength > 0 && _shot.Fuse == 0)
         {
             foreach (var worker in workers)
             {
@@ -78,9 +86,26 @@ internal sealed class EnemyProjectile
                 hit = player;
             }
         }
+        if (hit is not null) current = _previousPosition + step * first;
+        if (_shot.Gravity && current != _previousPosition)
+        {
+            var pose = (current.X, current.Y, current.Z);
+            var position = StandardComponents.Position(pose.X, pose.Y, pose.Z);
+            rt.ReplaceComponentSnapshot(Entity, Ids.Position, position, position);
+            var update = new SchemaWriter();
+            CharacterEntities.WriteZSyncPose(update, pose, _rotation);
+            update.AddDouble(5, now / 1000d);
+            rt.ReplaceComponentSnapshot(Entity, Ids.ZSyncComponent,
+                CharacterEntities.ZSyncSnapshot(pose, 0, rotation: _rotation, timestamp: now / 1000d), update.ToArray());
+        }
         _previousPosition = current;
-        return hit is not null || travel >= 1;
+        var reachedTarget = hit is not null;
+        if (_shot.Blast > 0) hit = null;
+        return reachedTarget || travel >= 1 && now >= _firedAt + _shot.Fuse;
     }
+
+    public bool InBlast((double X, double Y, double Z) position) => _shot.Blast > 0 &&
+        Vector3.DistanceSquared(PlayerPosition(position), _previousPosition) <= _shot.Blast * _shot.Blast;
 
     private static Vector3 PlayerPosition((double X, double Y, double Z) position) =>
         new((float)position.X, (float)position.Y + PlayerCenter, (float)position.Z);

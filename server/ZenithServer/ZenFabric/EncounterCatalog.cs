@@ -4,7 +4,7 @@ internal static class EncounterCatalog
 {
     internal sealed record EnemyKind(string Prefab, string Name, int Health, int Experience, int Damage, float AttackRange,
         float Leash, float AggroRange = 18, float VerticalReach = 3, float HitRadius = 4, int AttackIntervalMs = 2100,
-        EnemyRangedAction.Attack? RangedAttack = null, float VulnerabilityRatio = 0.75f, int StaggerSeconds = 2)
+        float VulnerabilityRatio = 0.75f, int StaggerSeconds = 2)
     {
         public int MaxVulnerability => (int)(Health * (double)VulnerabilityRatio);
     }
@@ -16,16 +16,17 @@ internal static class EncounterCatalog
     internal sealed record Definition(string Name, (float X, float Y, float Z) Center, float StartRadius,
         Wave[] Waves, EncounterSignals.Anchor? Anchor = null, (float X, float Y, float Z)? Miniboss = null,
         string? ClearEvent = null, bool CountsTowardClear = false, bool BossRushEffects = false,
-        (float X, float Y, float Z)? Checkpoint = null, string? NavigationId = null, IslandFinales.Stage? Finale = null);
+        (float X, float Y, float Z)? Checkpoint = null, string? NavigationId = null, IslandFinales.Stage? Finale = null,
+        IslandFinales.Chest? RewardChest = null);
     internal sealed record ThresholdProgress(EncounterSignals.Anchor Anchor, int RequiredIslands);
 
     // The original server sends these combat islands at enemy level 200.
     private static readonly EnemyKind Berserker = new("EnemyBase-Reimagined-Desert-Gnasher-Melee", "Gnasher Berserker",
         80_000, 720, 60, 2.6f, 24);
     private static readonly EnemyKind Gunner = new("EnemyBase-Reimagined-Desert-Gnasher-Gunner", "Gnasher Gunner",
-        70_000, 600, 45, 14, 22, VerticalReach: 6, AttackIntervalMs: 5700, RangedAttack: EnemyRangedAction.Gunner);
+        70_000, 600, 45, 14, 22, VerticalReach: 6, AttackIntervalMs: 5700);
     private static readonly EnemyKind Sniper = new("EnemyBase-Reimagined-Desert-Gnasher-Sniper", "Gnasher Sniper",
-        70_000, 600, 65, 22, 8, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3400, RangedAttack: EnemyRangedAction.Sniper);
+        70_000, 600, 65, 22, 8, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3400);
     private static readonly EnemyKind Brute = new("EnemyBase-Reimagined-Desert-Gnasher-Brute", "Gnasher Brute",
         120_000, 1080, 80, 3, 24, VulnerabilityRatio: 1.25f);
     private static readonly EnemyKind Aqueos = new("EnemyBase-WaterElemental-Boss-Reimagined", "Ancient Aqueos",
@@ -72,7 +73,8 @@ internal static class EncounterCatalog
                 At(Gunner, -278.9184f, -2.83f, -29.9698f),
                 At(Gunner, -279.3572f, -2.83f, -30.6249f, approach: (-267.53f, -2.83f, -22.97f)),
             ], new("1527494c-00fa-4005-8594-fe3fe3fa942a", (-258.1214f, -6.57f, -15.4524f)),
-            (-255.3112f, -1.94f, 0.6773f), (-251.9111f, -3.57f, -10.6249f)),
+            (-255.3112f, -1.94f, 0.6773f), (-265.6208f, -2.842f, -11.5328f),
+            miniboss: (-251.9111f, -3.57f, -10.6249f)),
         CombatIsland("Wasteland Grove — second combat island", (-259.2027f, 7.72f, 65.3472f), 31,
             [
                 At(Gunner, -263.4586f, 6.72f, 70.2724f),
@@ -85,7 +87,8 @@ internal static class EncounterCatalog
                 At(Berserker, -272.1646f, 7.9758f, 54.8213f),
                 At(Berserker, -268.6366f, 8.0252f, 51.1838f, approach: (-261.53f, 6.72f, 66.9f)),
             ], new("9c017366-76bf-4500-8b39-489e7adab550", (-259.2027f, 2.72f, 65.3472f)),
-            (-252.3261f, 10.46f, 59.1158f), (-248.2996f, 8.9f, 76.3146f)),
+            (-252.3261f, 10.46f, 59.1158f), (-259.2362f, 7.455f, 65.3639f),
+            miniboss: (-248.2996f, 8.9f, 76.3146f)),
         CombatIsland("Wasteland Grove — third combat island", (-385f, 34, 57), 39,
             [
                 At(Berserker, -398.897f, 33.2231f, 41.0832f),
@@ -101,7 +104,7 @@ internal static class EncounterCatalog
                 At(Berserker, -386.3342f, 33.2703f, 36.7414f, approach: (-397.12f, 33.26f, 55.42f)),
                 At(Berserker, -391.5409f, 33.1821f, 73.6381f, approach: (-391.1f, 33.26f, 44.83f)),
             ], new("991fea49-9bf1-4821-a2be-5d93cc8a9a30", (-405.105f, 29.172f, 46.0241f)),
-            (-395.8289f, 36.9117f, 65.9843f)),
+            (-395.8289f, 36.9117f, 65.9843f), (-405.0738f, 33.907f, 46.0448f)),
     ];
 
     private static readonly Definition[] Telos =
@@ -150,11 +153,14 @@ internal static class EncounterCatalog
 
     private static Definition CombatIsland(string name, (float X, float Y, float Z) center, float radius,
         SpawnPoint[] prespawns, SpawnPoint[] reinforcements, EncounterSignals.Anchor anchor,
-        (float X, float Y, float Z) checkpoint,
+        (float X, float Y, float Z) checkpoint, (float X, float Y, float Z) chestPosition,
         (float X, float Y, float Z)? miniboss = null) =>
         new(name, center, radius, [new(prespawns), new(reinforcements, 10 - reinforcements.Length,
             StartEvent: "TurnOnPortals&Spawns")], anchor, miniboss, ClearEvent: "LootChest_Minor",
-            CountsTowardClear: true, Checkpoint: checkpoint);
+            CountsTowardClear: true, Checkpoint: checkpoint, RewardChest: CombatRewardChest(chestPosition));
+
+    internal static IslandFinales.Chest CombatRewardChest((float X, float Y, float Z) position) =>
+        new("loot_chest_reimagined", position, LevelOffset: 2);
 
     public static SpawnPoint PickMiniboss((float X, float Y, float Z) position) =>
         new(position, IslandMinibosses[Random.Shared.Next(IslandMinibosses.Length)], 0xDFF7FDFF);

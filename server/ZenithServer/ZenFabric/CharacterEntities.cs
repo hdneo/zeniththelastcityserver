@@ -140,8 +140,8 @@ internal static class CharacterEntities
                         (entry, value) => entry.AddString(2, value));
                     w.AddUInt32(2, character.Gender);
                 }),
-                new(Ids.ActorStatsComponent, ActorStatsSnapshot(character.Type, stats, initialized: false)),
-                new(PublicActorStats, PublicStatsSnapshot(character.Role, stats, initialized: false, experience: character.Experience)),
+                new(Ids.ActorStatsComponent, ActorStatsSnapshot(character.Type, stats)),
+                new(PublicActorStats, PublicStatsSnapshot(character.Role, stats, experience: character.Experience)),
                 Make(ActorStatusEffects, w => w.AddEmptyList(1)),
                 Make(Combat, w => WriteCombatState(w, character.Type == 4 ? StarterWeapons.MaxAmmo : null)),
                 new(Party, EmptyParty),
@@ -273,12 +273,12 @@ internal static class CharacterEntities
         Item(StarterItemInstance(characterId, slot), itemId, slot, 1, slot, slot is 18 or 19 or 27 ? -1 : 50);
 
     internal static SchemaWriter Item(string instanceId, string itemId, int slot, int bag, int index, float durability,
-        int level = 1, int rarity = 9, IReadOnlyList<SchemaWriter>? statModifiers = null)
+        int level = 1, int rarity = 9, IReadOnlyList<SchemaWriter>? statModifiers = null, int quantity = 1)
     {
         var item = new SchemaWriter();
         item.AddString(1, instanceId);
         item.AddString(2, itemId);
-        item.AddInt32(3, 1); // Quantity
+        item.AddInt32(3, quantity);
         item.AddInt32(4, slot); // Equipment slot
         item.AddInt32(5, 0); // Action slot
         item.AddInt32(6, 0); // Quality
@@ -482,20 +482,18 @@ internal static class CharacterEntities
         writer.AddMap(field, values, (entry, key) => entry.AddInt32(1, key), (entry, value) => entry.AddFloat(2, value));
     }
 
-    private static void WriteCurrentResources(SchemaWriter writer, uint characterType, Dictionary<string, string> stats,
-        bool initialized)
+    private static void WriteCurrentResources(SchemaWriter writer, uint characterType, Dictionary<string, string> stats)
     {
-        writer.AddInt32(10, initialized && characterType == 4 ? (int)ReadStat(stats, "rage") : 0);
+        writer.AddInt32(10, characterType == 4 ? (int)ReadStat(stats, "rage") : 0);
         writer.AddInt32(12, 0); // Current essence
     }
 
-    internal static byte[] ActorStatsSnapshot(uint characterType, Dictionary<string, string> stats, bool initialized)
+    internal static byte[] ActorStatsSnapshot(uint characterType, Dictionary<string, string> stats)
     {
         var writer = new SchemaWriter();
-        WriteCurrentResources(writer, characterType, stats, initialized);
+        WriteCurrentResources(writer, characterType, stats);
         WriteStatMap(writer, 13, stats);
-        if (initialized) WriteStatMap(writer, 15, stats);
-        else writer.AddEmptyList(15);
+        WriteStatMap(writer, 15, stats);
         writer.AddEmptyList(16);
         writer.AddUInt32(20, characterType);
         writer.AddInt32(23, 0);
@@ -505,20 +503,20 @@ internal static class CharacterEntities
         return writer.ToArray();
     }
 
-    internal static byte[] InitializeActorStats(uint characterType, Dictionary<string, string> stats, bool includeBase = false)
+    internal static byte[] InitializeActorStats(uint characterType, Dictionary<string, string> stats)
     {
         var writer = new SchemaWriter();
-        WriteCurrentResources(writer, characterType, stats, initialized: true);
-        if (includeBase) WriteStatMap(writer, 13, stats);
+        WriteCurrentResources(writer, characterType, stats);
+        WriteStatMap(writer, 13, stats);
         WriteStatMap(writer, 15, stats);
         return writer.ToArray();
     }
 
-    internal static byte[] PublicStatsSnapshot(uint role, Dictionary<string, string> stats, bool initialized,
+    internal static byte[] PublicStatsSnapshot(uint role, Dictionary<string, string> stats,
         int experience, int? currentHealth = null)
     {
         var health = StartingHealth(stats);
-        return PublicStatsSnapshot(role, currentHealth ?? health, initialized ? health : 0, ReadStat(stats, "damage"),
+        return PublicStatsSnapshot(role, currentHealth ?? health, health, ReadStat(stats, "damage"),
             ReadStat(stats, "attack"), level: (int)ReadStat(stats, "level", "1"), experience: experience);
     }
 

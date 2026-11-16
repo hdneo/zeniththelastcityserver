@@ -6,7 +6,7 @@ internal static class LootGearCatalog
 {
     private sealed record Catalog(Item[] Items);
     internal sealed record Item(string Id, string Type, bool Hidden, int ClassRestriction, int AllowedEquipmentSlots,
-        bool Equippable, int Rarity);
+        bool Equippable, int Rarity, bool CanScrap = false);
 
     private static readonly Dictionary<string, Item> Items = Load();
 

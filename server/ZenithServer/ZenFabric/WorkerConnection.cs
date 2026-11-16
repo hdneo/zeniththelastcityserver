@@ -26,6 +26,7 @@ public sealed class WorkerConnection
     public Session? Session { get; set; }
     public string Realm { get; set; } = "";
     internal (string Realm, string Area)? SharedSpace { get; set; }
+    internal long SceneAnchorsAt { get; set; }
     public HashSet<long> VisibleEntities { get; } = [];
     /// <summary>Entity -> component sets this worker is currently authoritative for.</summary>
     public Dictionary<long, HashSet<uint>> Authority { get; } = new();

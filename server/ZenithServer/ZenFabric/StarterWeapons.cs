@@ -22,6 +22,9 @@ internal static class StarterWeapons
     internal const string BowItemId = "weapon_bow_reimagined_starter";
     internal const string DesertBowItemId = "weapon_bow_reimagined_desert";
     internal const string ArrowPrefab = "Projectile-BoStaffArrow-Reimagined-Base";
+    internal const int ChargedArrowAmmo = 2;
+    internal const float ChargedDrawPercent = 80;
+    internal const int ArrowChargeMs = 2_000;
     internal const string AirChops = "godstone_airChops";
     internal static readonly (int Slot, int Attachment, string ItemId, string Prefab)[] Grapples =
     [
@@ -227,7 +230,7 @@ internal static class StarterWeapons
         ];
     }
 
-    public static byte[] ArrowState(bool shot, byte[]? stick = null)
+    public static byte[] ArrowState(bool shot, bool charged = false, byte[]? stick = null)
     {
         var w = new SchemaWriter();
         if (stick is null)
@@ -246,7 +249,7 @@ internal static class StarterWeapons
         w.AddBool(2, shot);
         w.AddInt32(3, 0);
         w.AddInt32(4, 0);
-        w.AddBool(5, false);
+        w.AddBool(5, charged);
         return w.ToArray();
     }
 

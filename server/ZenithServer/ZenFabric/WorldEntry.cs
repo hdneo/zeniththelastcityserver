@@ -6,6 +6,7 @@ namespace ZenithServer.ZenFabric;
 
 internal static class WorldEntry
 {
+    public const uint LeaveReimaginedSession = 12;
     public const float OutOfBoundsY = -150; // Stock InstakillOutOfBounds threshold.
     public const string DailyId = "d43f0672-3e63-4fdf-984e-f369a5249ea6";
 
@@ -133,7 +134,8 @@ internal static class WorldEntry
     {
         var current = new SchemaWriter();
         current.AddString(1, area.Id);
-        current.AddString(2, null); // The local area is the template itself.
+        // ClientInstancedAreaNosHelper uses the parent trigger to register the area's scene objects.
+        current.AddString(2, area.Id);
         current.AddEntityId(3, entityId);
         current.AddString(4, area.Name);
         current.AddInt32(5, 1);

@@ -79,12 +79,16 @@ public sealed record StoredCharacter(string Id, string Name, uint Type, uint Rol
 {
     public int Experience { get; init; }
     public IReadOnlyList<StoredLootItem> LootInventory { get; init; } = [];
+    public IReadOnlyList<int> ScrappedStarterSlots { get; init; } = [];
     public IReadOnlyDictionary<int, string> GearLocations { get; init; } = new Dictionary<int, string>();
     // Nonnegative keys are cosmetic bag positions. Negative keys represent equipped cosmetic slots.
     public IReadOnlyDictionary<int, int> CosmeticLocations { get; init; } = new Dictionary<int, int>();
 }
 
-public sealed record StoredLootItem(string InstanceId, string ItemId, int Level, int Rarity);
+public sealed record StoredLootItem(string InstanceId, string ItemId, int Level, int Rarity)
+{
+    public int Quantity { get; init; } = 1;
+}
 
 public sealed record StoredPlayerReport(string ReporteeId, string? Comment, DateTimeOffset SubmittedAt)
 {

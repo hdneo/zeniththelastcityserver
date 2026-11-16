@@ -111,6 +111,7 @@ public static class Ids
     public const uint TeleportComponent = 2017;
     public const uint NetworkedObjectInteractionComponent = 2027;
     public const uint InstancedAreaTriggerComponent = 2048;
+    public const uint EnhancementSystemComponent = 4000;
     public const uint ZSyncComponent = 4004;
     public const uint PlayerWorldComponent = 4007;
     public const uint GuildInterfaceComponent = 5000;

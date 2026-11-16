@@ -4,12 +4,16 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     (string Prefab, int PriorDefeats)[]? finaleSpawns = null)
 {
     internal sealed record Stop((double X, double Y, double Z) Position, int OpeningCount, int DefeatCount,
-        HashSet<string>? EnemyPrefabs = null);
+        HashSet<string>? EnemyPrefabs = null, (double X, double Y, double Z)? ChestPosition = null);
 
     private static readonly Stop[][] Stops =
     [
         [],
-        [new((-232, -3.57, -13.8735), 3, 13), new((-259.2027, 7.72, 65.3472), 3, 13), new((-385, 34, 57), 4, 14)],
+        [
+            new((-232, -3.57, -13.8735), 3, 13, ChestPosition: (-265.6208, -2.842, -11.5328)),
+            new((-259.2027, 7.72, 65.3472), 3, 13, ChestPosition: (-259.2362, 7.455, 65.3639)),
+            new((-385, 34, 57), 4, 14, ChestPosition: (-405.0738, 33.907, 46.0448)),
+        ],
         [new((-12.4, 11.6, 444.2), 2, 5)],
     ];
 
@@ -26,13 +30,14 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         public int MaxVulnerability { get; set; }
         public float StaggerSeconds { get; set; }
         public bool Staggered { get; set; }
-        public bool RangedActionStarted { get; set; }
+        public bool ActionStarted { get; set; }
         public bool Sniper => Prefab.EndsWith("-Sniper", StringComparison.Ordinal);
     }
 
     public Dictionary<long, Target> Targets { get; } = new();
     public int StopIndex { get; private set; }
     public Stop Current => _stops[StopIndex];
+    public int StopCount => _stops.Length;
     public int Added { get; private set; }
     public int Defeated { get; private set; }
     public long ClearedAt { get; private set; }
@@ -43,6 +48,8 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     public bool ObservedStaggerRecovery { get; private set; }
     public bool PortalSignal { get; set; }
     public bool SpawnEffect { get; set; }
+    public long ChestEntity { get; private set; }
+    private bool _chestLootable;
 
     public static EncounterScenario Finale((double X, double Y, double Z) trigger, string[][] waves)
     {
@@ -59,11 +66,27 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
 
     public void NextStop()
     {
+        Require(Current.ChestPosition is null || _chestLootable, "each cleared combat island has a lootable reward chest");
         StopIndex++;
         Targets.Clear();
         Added = Defeated = 0;
-        ClearedAt = 0;
-        PortalSignal = SpawnEffect = false;
+        ClearedAt = ChestEntity = 0;
+        PortalSignal = SpawnEffect = _chestLootable = false;
+    }
+
+    public void RecordChest(long id, (double X, double Y, double Z) position)
+    {
+        Require(ChestEntity == 0 && ClearedAt != 0 && Current.ChestPosition is { } expected &&
+            Math.Abs(position.X - expected.X) < 0.001 && Math.Abs(position.Y - expected.Y) < 0.001 &&
+            Math.Abs(position.Z - expected.Z) < 0.001, "one combat island chest spawns at the authored position after the clear");
+        ChestEntity = id;
+    }
+
+    public void ConfirmLootableChest()
+    {
+        Require(!_chestLootable, "combat island chest publishes its opening component once");
+        _chestLootable = true;
+        Console.WriteLine("   [OK] Combat island reward chest spawned");
     }
 
     public void Add(long id, int health, int vulnerability, float staggerSeconds)
@@ -126,6 +149,14 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         var target = Targets[id];
         var reader = new SchemaReader(data);
         var field = reader.ReadFieldId();
+        if (field == 1007)
+        {
+            var indicator = new SchemaReader(reader.ReadBytesSpan());
+            Require(indicator.ReadFieldId() == 1 && indicator.ReadInt32() is >= 0 and <= 5 &&
+                indicator.ReadFieldId() == 2 && indicator.ReadFloat() > 0 &&
+                indicator.ReadFieldId() == 3 && indicator.ReadFloat() > 0, "enemy sends a valid attack warning");
+            return;
+        }
         if (field == 18)
         {
             Require(target.Vulnerability == 0 && !target.Staggered && reader.ReadInt32() == target.MaxVulnerability &&
@@ -170,7 +201,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         Require(Defeated == Current.DefeatCount && Added == Defeated, "clear signal after every required enemy dies");
         ClearedAt = Environment.TickCount64;
         if (IsFinale) return;
-        Require(PortalSignal && SpawnEffect, "portal opens before the enemy spawn effect is played");
+        Require(SpawnEffect && (route != 2 || PortalSignal), "encounter plays enemy spawn effects");
         var routeName = route == 0 ? "Shifting Isles" : "Wasteland Grove";
         Console.WriteLine(route == 2
             ? "   [OK] Telos cleared after waves of two Fire Titans, two Nature Elementals, and Boulger"
