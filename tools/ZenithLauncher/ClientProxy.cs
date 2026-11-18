@@ -6,7 +6,7 @@ using Zenith.Protocol.Net;
 
 namespace ZenithLauncher;
 
-internal sealed class ClientProxy(Uri server, HttpMessageInvoker http, string? token = null) : IAsyncDisposable
+internal sealed class ClientProxy(Uri server, HttpMessageInvoker http, string? token = null, bool usePublicApi = false) : IAsyncDisposable
 {
     private static readonly byte[] BadRequest = "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n"u8.ToArray();
     private static readonly byte[] BadGateway = "HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n"u8.ToArray();
@@ -63,14 +63,28 @@ internal sealed class ClientProxy(Uri server, HttpMessageInvoker http, string? t
         {
             var buffer = new byte[8192];
             var (received, headerEnd) = await ReadHeadersAsync(clientStream, buffer, opening.Token).ConfigureAwait(false);
-            var host = headerEnd < 0 ? null : ReadConnectHost(buffer, headerEnd);
-            if (host is null)
+            var target = headerEnd < 0 ? null : ReadConnectTarget(buffer, headerEnd);
+            if (target is not { } destination)
             {
                 await clientStream.WriteAsync(BadRequest, opening.Token).ConfigureAwait(false);
                 return;
             }
 
-            var community = host.EndsWith(".zenithmmo.com", StringComparison.OrdinalIgnoreCase) || CommunityHosts.Contains(host);
+            var (host, port) = destination;
+            var legacyCommunity = host.EndsWith(".zenithmmo.com", StringComparison.OrdinalIgnoreCase) || CommunityHosts.Contains(host);
+            var community = usePublicApi
+                ? port == server.Port && host.Equals(server.IdnHost, StringComparison.OrdinalIgnoreCase)
+                : port == 443 && legacyCommunity;
+            if (usePublicApi && legacyCommunity && !community)
+            {
+                await clientStream.WriteAsync(BadGateway, opening.Token).ConfigureAwait(false);
+                return;
+            }
+            if (port != 443 && !community)
+            {
+                await clientStream.WriteAsync(BadRequest, opening.Token).ConfigureAwait(false);
+                return;
+            }
             var initialPayload = buffer.AsMemory(headerEnd, received - headerEnd);
             if (community && token is not null)
             {
@@ -143,16 +157,19 @@ internal sealed class ClientProxy(Uri server, HttpMessageInvoker http, string? t
         return (received, -1);
     }
 
-    private static string? ReadConnectHost(byte[] buffer, int headerEnd)
+    private static (string Host, int Port)? ReadConnectTarget(byte[] buffer, int headerEnd)
     {
         var lineEnd = buffer.AsSpan(0, headerEnd).IndexOf("\r\n"u8);
         var parts = Encoding.ASCII.GetString(buffer, 0, lineEnd).Split(' ');
-        if (parts is not ["CONNECT", var authority, "HTTP/1.0" or "HTTP/1.1"] ||
-            !authority.EndsWith(":443", StringComparison.Ordinal))
+        if (parts is not ["CONNECT", var authority, "HTTP/1.0" or "HTTP/1.1"])
             return null;
 
-        var host = authority[..^4].TrimEnd('.');
-        return Uri.CheckHostName(host) is UriHostNameType.Dns or UriHostNameType.IPv4 ? host : null;
+        var separator = authority.LastIndexOf(':');
+        if (separator <= 0 || !ushort.TryParse(authority.AsSpan(separator + 1), out var port) || port == 0)
+            return null;
+        var host = authority[..separator].TrimEnd('.');
+        return Uri.CheckHostName(host) is UriHostNameType.Dns or UriHostNameType.IPv4 or UriHostNameType.IPv6
+            ? (host.Trim('[', ']'), port) : null;
     }
 
     public async ValueTask DisposeAsync()

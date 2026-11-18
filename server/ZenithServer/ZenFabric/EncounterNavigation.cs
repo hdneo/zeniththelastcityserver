@@ -18,6 +18,7 @@ internal sealed class EncounterNavigation
     private readonly int[] _columnByNode;
     private readonly short[] _heights;
     private readonly byte[][] _links;
+    private readonly int[] _regions;
 
     private EncounterNavigation(Bake map)
     {
@@ -44,6 +45,24 @@ internal sealed class EncounterNavigation
         _columnByNode = columnByNode.ToArray();
         _heights = heights.ToArray();
         _links = links.ToArray();
+        _regions = new int[_heights.Length];
+        var pending = new Queue<int>();
+        for (var start = 0; start < _regions.Length; start++)
+        {
+            if (_regions[start] != 0) continue;
+            var region = start + 1;
+            _regions[start] = region;
+            pending.Enqueue(start);
+            while (pending.TryDequeue(out var cell))
+                for (var direction = 0; direction < Directions.Length; direction++)
+                {
+                    if (_links[cell][direction] == 0) continue;
+                    var next = LinkedNode(cell, direction);
+                    if (_regions[next] != 0) continue;
+                    _regions[next] = region;
+                    pending.Enqueue(next);
+                }
+        }
     }
 
     public static IReadOnlyDictionary<string, EncounterNavigation> Load()
@@ -60,7 +79,8 @@ internal sealed class EncounterNavigation
             _map.OriginZ + column / _map.Width * _map.Step);
     }
 
-    public int? Nearest((double X, double Y, double Z) position, float radius, float vertical)
+    public int? Nearest((double X, double Y, double Z) position, float radius, float vertical, int? reachableFrom = null,
+        Predicate<int>? canUse = null)
     {
         var centerX = (position.X - _map.OriginX) / _map.Step;
         var centerZ = (position.Z - _map.OriginZ) / _map.Step;
@@ -71,6 +91,7 @@ internal sealed class EncounterNavigation
         var maxZ = Math.Min(_map.Height - 1, (int)Math.Floor(centerZ + reach));
         var bestDistance = double.PositiveInfinity;
         int? best = null;
+        var region = reachableFrom is { } start ? _regions[start] : 0;
         for (var z = minZ; z <= maxZ; z++)
         for (var x = minX; x <= maxX; x++)
         {
@@ -83,7 +104,8 @@ internal sealed class EncounterNavigation
             {
                 var dy = position.Y - _heights[node] / 100f;
                 var distance = horizontal + dy * dy;
-                if (Math.Abs(dy) > vertical || distance >= bestDistance) continue;
+                if (Math.Abs(dy) > vertical || distance >= bestDistance || region != 0 && _regions[node] != region) continue;
+                if (canUse is not null && !canUse(node)) continue;
                 bestDistance = distance;
                 best = node;
             }
@@ -121,7 +143,7 @@ internal sealed class EncounterNavigation
             if (_links[from][direction] == 0) return false;
             x = nextX;
             z = nextZ;
-            from = _columns[z * _map.Width + x] + _links[from][direction] - 1;
+            from = LinkedNode(from, direction);
         }
         return from == to;
     }
@@ -152,11 +174,8 @@ internal sealed class EncounterNavigation
 
             for (var direction = 0; direction < Directions.Length; direction++)
             {
-                var layer = _links[cell][direction];
-                if (layer == 0) continue;
-                var offset = Directions[direction];
-                var nextColumn = _columnByNode[cell] + offset.X + offset.Z * _map.Width;
-                var next = _columns[nextColumn] + layer - 1;
+                if (_links[cell][direction] == 0) continue;
+                var next = LinkedNode(cell, direction);
                 var nextCost = cost + (direction < 4 ? 10 : 14);
                 if (visited.TryGetValue(next, out var previous) && previous.Cost <= nextCost || !canEnter(next))
                     continue;
@@ -168,6 +187,13 @@ internal sealed class EncounterNavigation
         var route = new Stack<int>();
         for (var cell = closest; cell != start; cell = visited[cell].Previous) route.Push(cell);
         return new Queue<int>(route);
+    }
+
+    private int LinkedNode(int cell, int direction)
+    {
+        var offset = Directions[direction];
+        var nextColumn = _columnByNode[cell] + offset.X + offset.Z * _map.Width;
+        return _columns[nextColumn] + _links[cell][direction] - 1;
     }
 
     private int GridDistance(int first, int second)

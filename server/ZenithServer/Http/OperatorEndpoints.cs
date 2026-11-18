@@ -85,6 +85,28 @@ internal static class OperatorEndpoints
             accounts.Update(account, a => a.Ban = null);
             return Results.NoContent();
         });
+
+        routes.MapGet("/accounts/{id}/titles", (AccountStore accounts, string id) =>
+            accounts.FindById(id) is { } account ? Results.Json(accounts.ReadTitles(account)) : Results.NotFound());
+        routes.MapPut("/accounts/{id}/titles/{titleId}", [RequestSizeLimit(8192)]
+            (AccountStore accounts, CharacterCommands characters, ZenFabricRuntime runtime, string id, string titleId, TitleDraft draft) =>
+        {
+            var title = new PlayerTitle(draft.Title?.Trim() ?? "", draft.Description?.Trim() ?? "", draft.Color?.Trim() ?? "");
+            if (!PlayerTitle.IsValidId(titleId) || !title.IsValid)
+                return Results.BadRequest(new { error = "Use a title ID of up to 128 letters, digits, dots, underscores or hyphens; plain title text (80 characters), description (500), and optional #RRGGBB or #RRGGBBAA color" });
+            if (accounts.FindById(id) is not { } account) return Results.NotFound();
+            accounts.GrantTitle(account, titleId, title);
+            runtime.Post(() => characters.RefreshTitles(runtime, account.PlayFabId));
+            return Results.NoContent();
+        });
+        routes.MapDelete("/accounts/{id}/titles/{titleId}",
+            (AccountStore accounts, CharacterCommands characters, ZenFabricRuntime runtime, string id, string titleId) =>
+        {
+            if (accounts.FindById(id) is not { } account) return Results.NotFound();
+            accounts.RevokeTitle(account, titleId);
+            runtime.Post(() => characters.RefreshTitles(runtime, account.PlayFabId));
+            return Results.NoContent();
+        });
     }
 
     private static byte[] Hash(string text) => SHA256.HashData(Encoding.UTF8.GetBytes(text));
@@ -92,4 +114,5 @@ internal static class OperatorEndpoints
     private sealed record NewsDraft(string? Title, string? Content, DateTimeOffset? Time);
     private sealed record ReportReview(string? Status, string? Note);
     private sealed record BanRequest(string? Reason, DateTimeOffset? ExpiresAt);
+    private sealed record TitleDraft(string? Title, string? Description, string? Color);
 }

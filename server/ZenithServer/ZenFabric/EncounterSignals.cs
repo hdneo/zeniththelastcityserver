@@ -47,6 +47,7 @@ internal static class EncounterSignals
             new(Ids.Position, StandardComponents.Position(anchor.Position.X, anchor.Position.Y, anchor.Position.Z)),
             new(Ids.ZSyncComponent, CharacterEntities.ZSyncSnapshot(anchor.Position, 0)),
             new(3016, ownership.ToArray()),
+            new(CharacterEntities.Vfx, NoSpawnEffectOverride()),
             new(Blackboard, board),
             new(Activated, ActiveState(false)),
             new(4024, progress.ToArray()),
@@ -62,7 +63,7 @@ internal static class EncounterSignals
         rt.ReplaceComponentSnapshot(entity, Activated, state, state);
     }
 
-    public static void SendEvent(ZenFabricRuntime rt, StoredEntity entity, string name)
+    public static void SendEvent(ZenFabricRuntime rt, StoredEntity entity, string name, bool replay = true)
     {
         var update = new SchemaWriter();
         update.AddObject(1001, payload =>
@@ -77,10 +78,11 @@ internal static class EncounterSignals
         var history = entity.Components[CustomEvent].UpdateLog.ToArray();
         rt.ReplaceComponentSnapshot(entity, CustomEvent, [], data);
         entity.Components[CustomEvent].UpdateLog.AddRange(history);
-        entity.Components[CustomEvent].UpdateLog.Add(data);
+        if (replay) entity.Components[CustomEvent].UpdateLog.Add(data);
     }
 
-    public static void PlaySpawnEffect(ZenFabricRuntime rt, StoredEntity enemy, (float X, float Y, float Z) position)
+    public static void PlayEffect(ZenFabricRuntime rt, StoredEntity entity, string bank, uint index,
+        (float X, float Y, float Z) position, float? yaw = null)
     {
         var update = new SchemaWriter();
         update.AddObject(1001, effect =>
@@ -88,17 +90,34 @@ internal static class EncounterSignals
             effect.AddObject(1, location =>
             {
                 location.AddObject(1, absolute => CharacterEntities.IntAbsolute(absolute, position.X, position.Y, position.Z));
-                for (uint field = 2; field <= 9; field++) location.AddEmptyOption(field);
+                if (yaw is { } angle)
+                {
+                    location.AddObject(2, normal => CharacterEntities.IntAbsolute(normal, 0, 1, 0), isOption: true);
+                    location.AddFloat(3, (angle % 360 + 360) % 360, isOption: true);
+                }
+                else
+                {
+                    location.AddEmptyOption(2);
+                    location.AddEmptyOption(3);
+                }
+                for (uint field = 4; field <= 9; field++) location.AddEmptyOption(field);
             });
-            effect.AddUInt32(2, 13); // BasicPlayerActions effect used at the stock enemy spawn.
-            effect.AddString(3, "BasicPlayerActions");
+            effect.AddUInt32(2, index);
+            effect.AddString(3, bank);
             effect.AddBool(4, true);
             effect.AddString(5, null);
             effect.AddEntityId(6, 0);
             effect.AddFloat(7, 1);
             effect.AddInt64(8, -1);
         });
-        rt.ReplaceComponentSnapshot(enemy, CharacterEntities.Vfx, enemy.Components[CharacterEntities.Vfx].Data, update.ToArray());
+        rt.ReplaceComponentSnapshot(entity, CharacterEntities.Vfx, entity.Components[CharacterEntities.Vfx].Data, update.ToArray());
+    }
+
+    private static byte[] NoSpawnEffectOverride()
+    {
+        var snapshot = new SchemaWriter();
+        snapshot.AddEmptyOption(1);
+        return snapshot.ToArray();
     }
 
     public static void SetIslandCount(ZenFabricRuntime rt, StoredEntity entity, int cleared, int required)

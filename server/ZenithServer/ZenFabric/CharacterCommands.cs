@@ -14,6 +14,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
     private static readonly string[] Classes = ["", "blade_master", "essence_mage", "cyber_ninja", "classless"];
     private static readonly string[] Roles = ["DPS", "TANK", "SUPPORT", "CROSS_ROLE"];
     private readonly CharacterProgression _progression = new();
+    private readonly CharacterSkillTree _skillTree = new(options.ZenFabric.SkillPointLevelInterval);
     private readonly Dictionary<long, ActiveSpawn> _activeSpawns = new();
     private readonly EnemyLootTable _loot = new(lootOptions);
     private readonly DailyRotation _daily = new(clock, options.ZenFabric.ShiftingIslesLayout);
@@ -44,6 +45,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public int MaxHealth { get; set; } = StartingHealth;
         public int Experience { get; set; }
         public int Level { get; set; }
+        public IReadOnlyDictionary<Guid, int> SkillRanks { get; set; } = new Dictionary<Guid, int>();
+        public (long Id, uint Command, Guid Node)? LastSkillTreeRequest { get; set; }
+        public int ManaTenths { get; set; }
+        public int MaxManaTenths { get; set; }
+        public long NextManaRegenAt { get; set; }
         public int PendingExperience { get; set; }
         public long ExperienceSource { get; set; }
         public long RetryExperienceAt { get; set; }
@@ -83,6 +89,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public bool Hit { get; set; }
     }
 
+    private sealed class ActiveAirChop(long entityId, long expires, bool depleted) : ActiveProjectile(entityId, expires)
+    {
+        public bool Depleted { get; } = depleted;
+    }
+
     private sealed class ActiveArrow(Guid cast, long entityId, long expires, int bowDamage) : ActiveProjectile(entityId, expires)
     {
         public Guid Cast { get; } = cast;
@@ -112,7 +123,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         }
         spawn.CurrentPosition = position;
         if (spawn.Life == LifeState.Downed) return;
-        if (position.Y >= WorldEntry.OutOfBoundsY)
+        var waterCheckpoint = spawn.Area?.Daily is not null ? _enemies.WaterCheckpoint(caller, position) : null;
+        if (position.Y >= WorldEntry.OutOfBoundsY && waterCheckpoint is null)
         {
             if (spawn.Area is { } area)
             {
@@ -126,9 +138,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         if (rt.Entities.Get(spawn.CharacterEntityId) is not { } character) return;
 
         // A fall out of the map forces checkpoint recovery. Combat deaths wait for the player's request.
+        if (waterCheckpoint is { } recovery) spawn.Checkpoint = recovery;
         DownPlayer(rt, spawn, character, forceCheckpoint: true);
         SetHealth(rt, spawn, character, 0);
-        log.LogInformation("Character {CharacterId} fell below the world at Y={Height:F1}", character.Id, position.Y);
+        log.LogInformation("Character {CharacterId} fell {Hazard} at Y={Height:F1}", character.Id,
+            waterCheckpoint is null ? "below the world" : "into skirmish water", position.Y);
     }
 
     public bool RecoverCharacter(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req, StoredEntity character)
@@ -575,6 +589,9 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 rt.DeleteEntity(cast.Value.EntityId, null);
                 spawn.AirChops.Remove(cast.Key);
             }
+            if (spawn.ManaTenths < spawn.MaxManaTenths && now >= spawn.NextManaRegenAt &&
+                CanFight(spawn) && rt.Entities.Get(spawn.CharacterEntityId) is { } manaOwner)
+                RegenerateMana(rt, spawn, manaOwner, now);
             if (spawn.Arrows.Count != 0)
                 foreach (var arrow in spawn.Arrows.Values.Where(arrow => arrow.Expires <= now).ToArray())
                     RemoveArrow(rt, spawn, arrow);
@@ -689,6 +706,9 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             var maxHealth = CharacterEntities.StartingHealth(stats);
             if (spawn.Health > 0) spawn.Health = Math.Clamp(spawn.Health + maxHealth - spawn.MaxHealth, 1, maxHealth);
             spawn.MaxHealth = maxHealth;
+            var maxMana = CharacterEntities.StartingMana(spawn.CharacterType, stats) * 10;
+            spawn.ManaTenths = Math.Clamp(spawn.ManaTenths + maxMana - spawn.MaxManaTenths, 0, maxMana);
+            spawn.MaxManaTenths = maxMana;
             delta.AddInt32(9, spawn.Health);
         }
         delta.AddInt32(19, spawn.Experience);
@@ -698,8 +718,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             delta.AddFloat(32, float.Parse(stats["attack"], CultureInfo.InvariantCulture));
             delta.AddInt32(33, spawn.Level);
             rt.ReplaceComponentSnapshot(character, Ids.ActorStatsComponent,
-                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats),
-                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats));
+                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats, spawn.ManaTenths / 10),
+                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats, spawn.ManaTenths / 10));
         }
         delta.AddObject(1004, xp =>
         {
@@ -714,6 +734,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         });
         rt.ReplaceComponentSnapshot(character, CharacterEntities.PublicActorStats,
             CharacterEntities.PublicStatsSnapshot(spawn.Role, stats, spawn.Experience, spawn.Health), delta.ToArray());
+        if (spawn.CharacterType == 4 && _skillTree.PointsAt(spawn.Level) != _skillTree.PointsAt(previousLevel))
+            PublishSkillTree(rt, spawn, character);
     }
 
     private void DamagePlayer(ZenFabricRuntime rt, EnemyEncounters.Player player, long attacker, int damage)
@@ -1008,7 +1030,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             var (castId, handPosition) = ReadAirChop(ref info);
             var now = Environment.TickCount64;
             var alreadySpawned = spawn.AirChops.ContainsKey(castId);
-            var canSpawn = spawn.WorldEntered && spawn.Life == LifeState.Alive && spawn.TeleportDestination is null &&
+            var manaCost = CharacterSkillTree.TempestBladesManaTenths(spawn.SkillRanks);
+            var canSpawn = CanFight(spawn) && spawn.ManaTenths >= manaCost &&
                 now >= spawn.NextAirChop && spawn.AirChops.Count < 20 &&
                 Math.Abs(spawn.CurrentPosition.X) <= 20_000 && Math.Abs(spawn.CurrentPosition.Y) <= 20_000 &&
                 Math.Abs(spawn.CurrentPosition.Z) <= 20_000;
@@ -1017,8 +1040,13 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 var position = AirChopOrigin(handPosition, spawn.CurrentPosition);
                 var projectile = rt.CreateEntity(0, StarterWeapons.AirChopProjectile(caller.WorkerEntityId, character.Id,
                     castId, position), caller.WorkerEntityId, shareInArea: true);
-                spawn.AirChops.Add(castId, new(projectile.Id, now + 3500) { LaunchPosition = position });
+                spawn.AirChops.Add(castId, new ActiveAirChop(projectile.Id, now + 3500, depleted: false)
+                {
+                    LaunchPosition = position,
+                });
                 spawn.NextAirChop = now + 120;
+                spawn.NextManaRegenAt = now + ManaRegenDelayMs;
+                SetMana(rt, spawn, character, spawn.ManaTenths - manaCost);
             }
 
             var result = new SchemaWriter();
@@ -1029,6 +1057,60 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         {
             rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, ex.Message);
         }
+        return true;
+    }
+
+    public bool TryCreateDepletedAirChop(ZenFabricRuntime rt, WorkerConnection caller, CreateEntityRequestOp request)
+    {
+        var type = request.Components.FirstOrDefault(component => component.ComponentId == Ids.Metadata);
+        if (type is null) return false;
+        try
+        {
+            if (StandardComponents.ReadMetadata(type.Data) != StarterWeapons.AirChopPrefab) return false;
+        }
+        catch (SchemaFormatException) { return false; }
+
+        var response = new CreateEntityResponseOp { RequestId = request.RequestId, Status = StatusCode.PermissionDenied,
+            Message = "Depleted Tempest Blade is unavailable" };
+        var now = Environment.TickCount64;
+        var prewarm = request.Components.FirstOrDefault(component => component.ComponentId == StarterWeapons.PreWarm);
+        var location = request.Components.FirstOrDefault(component => component.ComponentId == Ids.Position);
+        try
+        {
+            if (_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) && spawn.CharacterType == 4 &&
+                CanFight(spawn) && prewarm is not null && location is not null)
+            {
+                var reader = new SchemaReader(prewarm.Data);
+                if (Guid.TryParseExact(ReadString(ref reader, 1), "D", out var cast))
+                {
+                    if (spawn.AirChops.GetValueOrDefault(cast) is ActiveAirChop { Depleted: true } existing)
+                        response.EntityId = existing.EntityId;
+                    else if (!spawn.AirChops.ContainsKey(cast) && spawn.NextAirChop <= now && spawn.AirChops.Count < 20 &&
+                        spawn.ManaTenths < CharacterSkillTree.TempestBladesManaTenths(spawn.SkillRanks) &&
+                        StandardComponents.ReadPosition(location.Data) is { } origin &&
+                        double.IsFinite(origin.X) && double.IsFinite(origin.Y) && double.IsFinite(origin.Z))
+                    {
+                        var position = AirChopOrigin(((float)origin.X, (float)origin.Y, (float)origin.Z), spawn.CurrentPosition);
+                        // Keep the stock callback's cast GUID. Build ownership and damage from server state.
+                        var entity = rt.CreateEntity(0, StarterWeapons.AirChopProjectile(caller.WorkerEntityId,
+                            spawn.CharacterEntityId, cast, position), caller.WorkerEntityId, shareInArea: true);
+                        spawn.AirChops.Add(cast, new ActiveAirChop(entity.Id, now + 3500, depleted: true)
+                        {
+                            LaunchPosition = position,
+                        });
+                        spawn.NextAirChop = now + 120;
+                        response.EntityId = entity.Id;
+                    }
+                }
+            }
+        }
+        catch (SchemaFormatException) { }
+        if (response.EntityId != 0)
+        {
+            response.Status = StatusCode.Success;
+            response.Message = string.Empty;
+        }
+        rt.Send(caller, response);
         return true;
     }
 
@@ -1105,7 +1187,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             var now = Environment.TickCount64;
             if (successful && CanFight(spawn) && !shot.Hit && shot.Expires > now && shot.LaunchPosition is { } origin)
             {
-                var damage = 9_000;
+                var damage = shot is ActiveAirChop { Depleted: true } ? 4_500 : 9_000;
                 if (shot is ActiveArrow arrow)
                 {
                     // Keep the regular encounter damage and scale the charged impact by the
@@ -1114,6 +1196,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     var baseDamage = arrow.Charged ? normalDamage * (100 + 200) / (100 + 25) : normalDamage;
                     damage = baseDamage * arrow.BowDamage / GearStats.StarterBowDamage;
                 }
+                damage = damage * (100 + CharacterSkillTree.AbilityPowerPercent(spawn.SkillRanks)) / 100;
                 shot.Hit = _enemies.Hit(rt, caller, target, spawn.CharacterEntityId, damage,
                     impact, origin, isArrow ? 45 : 30, now, out var defeat);
                 if (defeat is not null) AwardDefeat(rt, caller, defeat, now);
@@ -1578,8 +1661,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             // Also send the values to stat listeners that bound while the scene was loading.
             var stats = _progression.Stats(Classes[spawn.CharacterType], spawn.Level);
             rt.ReplaceComponentSnapshot(character, Ids.ActorStatsComponent,
-                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats),
-                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats));
+                CharacterEntities.ActorStatsSnapshot(spawn.CharacterType, stats, spawn.ManaTenths / 10),
+                CharacterEntities.InitializeActorStats(spawn.CharacterType, stats, spawn.ManaTenths / 10));
             var health = new SchemaWriter();
             health.AddInt32(9, spawn.Health);
             health.AddInt32(29, spawn.MaxHealth);
@@ -1648,7 +1731,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         ReadUInt32(ref reader, 6); // The saved roster supplies the class, role and display name.
         ReadString(ref reader, 9);
         ReadString(ref reader, 3);
-        var platform = ReadUInt32(ref reader, 4);
+        var platform = PlayerIdentity.ReadPlatform(ReadUInt32(ref reader, 4));
         ReadString(ref reader, 5); // Vivox
         RequireField(ref reader, 7);
         reader.ReadUInt64(); // PSN account
@@ -1696,15 +1779,21 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         var position = CharacterEntities.SpawnPosition(options.ZenFabric.CharacterSpawn, infiniteRealms);
         var level = _progression.LevelAt(character.Experience);
         var stats = _progression.Stats(Classes[character.Type], level);
+        var mana = CharacterEntities.StartingMana(character.Type, stats) * 10;
         var wallet = infiniteRealms ? accounts.ReadCosmeticWallet(account) : new CosmeticWallet(0, []);
         var gear = new CharacterGear(character);
+        var skillTree = infiniteRealms ? CharacterSkillTree.WriteProgress(character.Role, _skillTree.PointsAt(level), character.SkillRanks) : null;
         var graph = CharacterEntities.Build(firstId, player.Id, caller.WorkerEntityId, account.PlayFabId, character,
-            platform, position, stats, wallet, gear, accounts.ReadRelations(account), InvitationSnapshot(account, character.Id));
+            platform, account.Username, accounts.ReadTitles(account), position, stats, wallet, gear,
+            accounts.ReadRelations(account), InvitationSnapshot(account, character.Id), skillTree);
         var spawn = new ActiveSpawn(character.Id, character.Type, character.Role, player.Id, graph.Select(e => e.Id).ToArray(), position,
-            areaEntities, CharacterEntities.StartingHealth(stats), platform)
+            areaEntities, CharacterEntities.StartingHealth(stats), (uint)platform)
         {
             Level = level,
             Experience = character.Experience,
+            SkillRanks = character.SkillRanks,
+            ManaTenths = mana,
+            MaxManaTenths = mana,
             EquippedBow = gear.At(-StarterWeapons.ShoulderSlot),
         };
         _activeSpawns.Add(caller.WorkerEntityId, spawn);
@@ -1717,8 +1806,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 rt.CreateEntity(entityId, WorldEntry.AreaTrigger(area), caller.WorkerEntityId);
             foreach (var entity in graph) rt.CreateEntity(entity.Id, entity.Components, caller.WorkerEntityId, shareInArea: true);
             rt.ReplaceComponentSnapshot(player, Ids.PlayerCharacterComponent,
-                CharacterEntities.PlayerLinks(firstId, firstId + 1, player.Id),
-                CharacterEntities.PlayerLinks(firstId, firstId + 1, player.Id, linksOnly: true));
+                CharacterEntities.PlayerLinks(firstId, firstId + 1, player.Id, runtime: PlayerIdentity.Runtime(platform)),
+                CharacterEntities.PlayerLinks(firstId, firstId + 1, player.Id, runtime: PlayerIdentity.Runtime(platform)));
             rt.ReplaceComponentSnapshot(rt.Entities.Get(spawn.AvatarId)!, Ids.PlayerAvatarComponent,
                 CharacterEntities.AvatarLinks(player.Id, spawn.LeftHandId, spawn.RightHandId, spawn.HeadId),
                 CharacterEntities.AvatarLinks(player.Id, spawn.LeftHandId, spawn.RightHandId, spawn.HeadId, partsOnly: true));

@@ -2,7 +2,7 @@
 
 C# / .NET 8. One process with:
 
-- **HTTP/HTTPS** (Kestrel): Skywave login (Oculus `…rift` and Steam `…steam`), Nexus (status, realm list, join), PlayFab emulation, stubs for everything else. HTTPS certificates per host name from its own CA (`data/certs`).
+- **HTTP/HTTPS** (Kestrel): Skywave login (Oculus `…rift` and Steam `…steam`), Nexus (status, realm list, join), PlayFab emulation, stubs for everything else. HTTPS uses the public certificate configured by the operator or the local development CA in `data/certs`.
 - **ZenFabric runtime** (LiteNetLib 1.0.1.1 with window size 512, UDP): handshake, encryption, entity database, shared and worker-scoped visibility, authority via `AuthorityDelegation`, command routing, entity queries, ping/pong and logging.
 - **Game logic** implements login status, player creation, clock sync, a persistent character roster and travel between Infinite Realms areas. Players in the same area and realm receive each other's public character and tracked body parts. The owner receives the full character state.
 
@@ -29,7 +29,59 @@ Settings in `server/ZenithServer/appsettings.json` (section `Zenith`) or via env
 
 The JSON backend keeps accounts in `data/accounts.json`, persistent entities in `data/world.json`, and announcements in `data/news.json`. The data directory also holds `zenfabric_rsa.pem`, optional `titledata.json`, and `logs/http.jsonl`.
 
-Connecting the game: [04_Server_Addresses.md](04_Server_Addresses.md).
+See the [Windows player guide](04_Server_Addresses.md) to connect to a public server and the [local development guide](Local_Development_Client.md) to test with the original client.
+
+## Public server for the Windows launcher
+
+Use `docker-compose.yaml` in the published server directory. It uses host networking on Linux and mounts `./data` into the server container. Set the deployment variables in the shell or an untracked `.env` next to the Compose file. [Compose configuration](../docker-compose.yaml)
+
+| Variable | Value |
+| --- | --- |
+| `ZENITH_VOICE_URL` | Public LiveKit URL, such as `wss://voice.zenith.jazzy.land` |
+| `ZENITH_VOICE_API_KEY` | An operator-generated LiveKit API key |
+| `ZENITH_VOICE_API_SECRET` | A random secret of at least 32 bytes. Use `openssl rand -hex 32` to generate one. |
+
+Set `Zenith:PublicHost` to the hostname clients use for ZenFabric UDP. The supplied Compose file enables launcher sign-in and uses UDP `7777` for ZenFabric. It also sets `Zenith:Http:ReverseProxyTls` to `true`, so Kestrel listens only on loopback HTTP at `127.0.0.1:8888` and NGINX owns the public certificate and renewal.
+
+In the existing HTTPS virtual host for the game hostname, change the Zenith upstream to `http://127.0.0.1:8888`. NGINX must supply the scheme and client IP from the actual request. Keep this HTTP listener reachable only from the server host. Avoid caching authenticated game responses. [ASP.NET Core behind NGINX](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-8.0)
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8888;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_cache off;
+}
+```
+
+Distribute the updated launcher once when switching from the WebSocket tunnel. It installs a compatible mod and gives it the signed-in session for the selected HTTPS origin. The mod sends the session as a request header to game APIs and voice grants on that origin. NGINX forwards those requests to Kestrel. Zenith checks the session on each request.
+
+For a deployment that terminates TLS in Kestrel, set `ReverseProxyTls` to `false`, enable the HTTPS listener, and set `Zenith:Http:PublicCertificatePath` to the public hostname's PFX including its private key and chain. Set `Zenith:Http:PublicCertificatePassword` if needed. The launcher uses the authenticated WebSocket tunnel in this mode.
+
+Point the voice hostname at the server and forward its HTTPS and WebSocket traffic to `127.0.0.1:7880`. Allow public TCP `7881` and UDP `7882` to reach LiveKit directly. The supplied Compose config uses ICE/TCP fallback. Networks that block direct media connectivity may also need TURN. [LiveKit port reference](https://docs.livekit.io/transport/self-hosting/ports-firewall/)
+
+Deploy the updated server build so voice grants include the identities used to locate speakers' avatars. Bring up both services with `docker compose up -d`. Check `https://<game-host>/api/launcher/config` from a player network. With the supplied Compose file, it should report `usePublicApi: true`, `directApiSession: true`, and `voiceEnabled: true`. Give players the [Windows launcher bundle](04_Server_Addresses.md#build-the-player-bundle) and the game API hostname.
+
+To verify voice, join the same area using two launcher accounts. Test microphone mute, deafen, and the volume and device controls while another player is speaking. Stand on either side of the other player, turn your head, move beyond audible range, and cross a gate. Unplug and reconnect both selected devices, then check world entry with LiveKit stopped. Check `BepInEx/LogOutput.log` for the API origin and plugin load. Party and guild voice channels need further integration. The LiveKit .NET dependency emits a net6.0 compatibility warning, so verify that it loads under the shipped BepInEx version before rollout.
+
+### Publish a client mod update
+
+Deploy a ZenithServer build with the update endpoints and give players the launcher bundle with **Install or update mod** once. The supplied Compose file sets `Zenith__ClientUpdatesDirectory` to `/app/client-updates`, so put the release in `./client-updates` beside `docker-compose.yaml`. In a non-Compose deployment, set `ClientUpdatesDirectory` under `Zenith` in `appsettings.json`. The server reports `modUpdatesEnabled: true` when public API mode and an update directory are configured. The directory must contain `latest.json` and the archive it names for a release to be available.
+
+Build a fresh mod archive with the .NET 8 SDK. Point `ZENITH_BEPINEX_CORE` at the extracted BepInEx build 793 `BepInEx/core` directory. The launcher publish script also produces the mod archive when building a player bundle.
+
+```powershell
+$env:ZENITH_BEPINEX_CORE = 'C:\path\to\BepInEx\core'
+dotnet build tools/ZenithClientMod -c Release
+./tools/publish-zenith-client-update.ps1 -OutputDirectory ./client-updates
+```
+
+Copy the hash-named ZIP to the server's `client-updates` directory first. Then place `latest.json` in the same directory using a rename so readers see the complete manifest. If building on the server, the script publishes the files in this order. Keep the previous ZIP available for downloads already in flight. The server reads this directory per request, so future mod releases take effect without rebuilding the launcher or restarting ZenithServer.
+
+Check `https://<game-host>/api/launcher/mod` for the current manifest once the server is online. It contains the ZIP byte size and SHA-256. Treat the release directory as a software distribution path and grant write access only to release operators.
+
+If `/api/launcher/config` returns `403` after switching to loopback HTTP, check the NGINX upstream and `X-Forwarded-Proto` header. If the launcher config reports `directApiSession: false`, check that the running server uses the current Compose file with `Zenith__Http__ReverseProxyTls`. If `modUpdatesEnabled` is `true` and the manifest returns `404`, check that `client-updates/latest.json` is in the app mount.
 
 ## MySQL storage
 
@@ -53,7 +105,7 @@ MySQL stores one record per account, including characters, preferences, PlayFab 
 
 Friend invitations are account-wide and appear on the recipient's selected character. Accepting adds both players to each other's lists. Blocking removes an existing friendship or invitation and prevents a new invitation in either direction. Unblocking allows a fresh invitation. The stock client uses saved mute and block relations for its player controls. Live voice transport still depends on the client’s external voice service.
 
-The PlayFab report call saves the reporter, target, timestamp, and comment. The operator can review reports and apply permanent or time-limited account bans. A ban ends active game connections and prevents that account from signing in or joining a realm. Use [launcher authentication](04_Server_Addresses.md#windows-launcher-window) for a shared server with account bans. The local compatibility login accepts platform identifiers without verifying ownership.
+The PlayFab report call saves the reporter, target, timestamp, and comment. The operator can review reports and apply permanent or time-limited account bans. A ban ends active game connections and prevents that account from signing in or joining a realm. Use [launcher authentication](#public-server-for-the-windows-launcher) for a shared server with account bans. The local compatibility login accepts platform identifiers without verifying ownership.
 
 Set `Zenith__OperatorToken` to a private random token in the server environment before starting it. Send `Authorization: Bearer <token>` to the server's HTTPS listener. The operator routes work directly on that listener when launcher authentication is enabled.
 
@@ -63,6 +115,30 @@ Set `Zenith__OperatorToken` to a private random token in the server environment 
 | `PUT /api/operator/reports/{reporterId}/{index}` | Review a report with `{"status":"resolved","note":"Reviewed"}` or use `dismissed`. Use the `ReporterId` and `Index` returned by the report list. |
 | `PUT /api/operator/accounts/{id}/ban` | Ban by PlayFab ID with `{"reason":"Reason for the ban"}`. Include a future ISO 8601 `expiresAt` for a temporary ban. |
 | `DELETE /api/operator/accounts/{id}/ban` | Lift the account ban. |
+
+## Player nameplates and titles
+
+Player nameplates use the saved character name and the account's public username. Spawn requests cannot replace either with client-supplied text. `CharacterCredentials` includes the VR platform for the stock platform icon and a public store display name for the client's platform-permission fallback. Platform permissions remain controlled by the client. `PlayerCharacter.PlayerRuntimePlatform` uses a separate device mapping: PCVR is `3`, while `0` means Quest 1. Invalid VR platform values are rejected. The character and avatar both carry the saved name, and remote players receive the guild and party reader components even when membership is empty.
+
+Titles are unlocked per account and selected per character. They are stored with the account in either JSON or MySQL. The stock inventory title dropdown reads the unlocked titles from `PlayerAccountPersistence.Titles`; selecting an entry sends `PlayerWorldPersistence.SetTitle` (component `1151`, command `8`, string field `1`). An empty or null ID clears the title. The server rejects titles the account has not unlocked. The credentials title and colour update for players already present, and updated snapshots supply the same title to late joiners and after area changes or reconnecting. The unlocked title list and selected title ID remain owner-only.
+
+Use the existing HTTPS operator authentication to grant, edit, inspect or revoke titles. These grants supply the available titles until gameplay rewards grant them; no official achievement catalogue is automatically unlocked.
+
+| Request | Purpose |
+| --- | --- |
+| `GET /api/operator/accounts/{id}/titles` | List the account's unlocked titles, keyed by title ID. |
+| `PUT /api/operator/accounts/{id}/titles/{titleId}` | Grant or edit a title with `{"title":"Explorer","description":"Explore the world","color":"#AABBCC"}`. Active players receive the change immediately. |
+| `DELETE /api/operator/accounts/{id}/titles/{titleId}` | Revoke a title and clear it from characters that selected it. |
+
+Title IDs accept 1–128 letters, digits, dots, underscores or hyphens. Title text accepts up to 80 characters and descriptions up to 500; markup and control characters are rejected. Colours may be empty, `#RRGGBB` or `#RRGGBBAA`.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:Zenith__OperatorToken" }
+$title = @{ title = "Explorer"; description = "Explore the world"; color = "#AABBCC" } | ConvertTo-Json
+Invoke-RestMethod -Method Put -Uri "https://localhost/api/operator/accounts/PLAYFAB_ID/titles/explorer" -Headers $headers -ContentType application/json -Body $title
+```
+
+Run `dotnet test server/ZenithServer.Tests -c Release` for platform mappings, title persistence and validation, and a real UDP replication scenario with an owner, another player, a late joiner and a reconnecting owner. The scenario checks title selection, clearing, editing, revocation, unauthorized commands, area visibility, and private-component filtering.
 
 ## Publishing launch news
 
@@ -151,6 +227,14 @@ Edit `Zenith:EnemyLoot` in `server/ZenithServer/appsettings.json` and restart th
 The regular pool includes five Desert armor pieces and the Desert bow. The boss pool adds the Branded Reaper, Frozen Soul, Druidic Warrior, and Pirate armor sets. The named sets retain their client-defined rarity. Use the [build 56557 item catalog](data/item_catalog-56557.json) to find IDs. The server accepts visible armor that classless characters can equip in the five armor slots and the starter or Desert bow.
 
 Gear drops carry armor, damage, and primary-stat rolls from the build 56557 item progression tables. A drop keeps the same rolls when claimed, moved or reloaded. Existing saved drops receive rolls from their item instance IDs. Starter gear uses the client's bundled base stats, and equipped bows contribute their damage to server-side arrows.
+
+### Infinite Realms skill points
+
+Characters earn one point per level after level 1 by default. The server calculates the total from saved XP, so existing characters receive the points for their current level. Set `Zenith:ZenFabric:SkillPointLevelInterval` to change the number of levels per point. Each rank costs one point. Rank reductions and resets refund the points on this server.
+
+Open the skill tree from the forearm disc. **Fury** in the Base Arrow branch applies the stock five-rank ability-power bonus to the server's projectile damage calculation. **Tempestuous** in the Tempest Blades branch reduces its 10-mana cost by 30%, 35%, 40%, 45%, or 50%. The server saves both nodes' ranks with the character. The other nodes require their respective gameplay effects before they can be purchased.
+
+Run `--character SkillProbe --skill-tree` with ZenithTestClient to check that a new character cannot spend points. On an isolated server, use a level 4 save at 24,000 XP with no ranks to exercise purchases, refunds, request replay, and mana cost. Run it again with that character to verify saved ranks. The `--challenges` scenario also checks projectile impacts against the current Fury rank.
 
 ## Neo City cosmetic kiosk
 

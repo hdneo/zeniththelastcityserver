@@ -47,7 +47,6 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     public bool IsFinale => finaleSpawns is not null;
     public bool ObservedStaggerRecovery { get; private set; }
     public bool PortalSignal { get; set; }
-    public bool SpawnEffect { get; set; }
     public long ChestEntity { get; private set; }
     private bool _chestLootable;
 
@@ -71,7 +70,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         Targets.Clear();
         Added = Defeated = 0;
         ClearedAt = ChestEntity = 0;
-        PortalSignal = SpawnEffect = _chestLootable = false;
+        PortalSignal = _chestLootable = false;
     }
 
     public void RecordChest(long id, (double X, double Y, double Z) position)
@@ -201,7 +200,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         Require(Defeated == Current.DefeatCount && Added == Defeated, "clear signal after every required enemy dies");
         ClearedAt = Environment.TickCount64;
         if (IsFinale) return;
-        Require(SpawnEffect && (route != 2 || PortalSignal), "encounter plays enemy spawn effects");
+        Require(PortalSignal, "encounter sends the stock portal spawn cue");
         var routeName = route == 0 ? "Shifting Isles" : "Wasteland Grove";
         Console.WriteLine(route == 2
             ? "   [OK] Telos cleared after waves of two Fire Titans, two Nature Elementals, and Boulger"

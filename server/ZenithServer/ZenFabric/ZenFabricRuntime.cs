@@ -482,6 +482,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
 
     private void HandleCreateEntity(WorkerConnection w, CreateEntityRequestOp c)
     {
+        if (_logic.TryCreateEntity(this, w, c)) return;
         if (c.EntityId != 0 && Entities.Get(c.EntityId) is not null)
         {
             Send(w, new CreateEntityResponseOp { RequestId = c.RequestId, Status = StatusCode.ApplicationError, Message = $"Entity {c.EntityId} already exists", EntityId = c.EntityId });

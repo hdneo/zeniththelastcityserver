@@ -26,6 +26,13 @@ public sealed partial class AccountStore
                 account.BlockedPlayerIds.ToArray(), ReportedIds(account));
     }
 
+    internal HashSet<string> VoiceExclusions(Account account)
+    {
+        lock (_lock)
+            return _byId.Values.Where(other => account.MutedPlayerIds.Contains(other.PlayFabId) ||
+                BlockedBetween(account, other)).Select(other => other.PlayFabId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
     internal bool ChangeRelation(Account account, string targetId, string relation, bool add)
     {
         lock (_lock)

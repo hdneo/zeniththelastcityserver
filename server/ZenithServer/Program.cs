@@ -1,6 +1,7 @@
 using System.Net;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 using Zenith.Protocol.Net;
 using ZenithServer;
 using ZenithServer.Accounts;
@@ -21,19 +22,25 @@ using ZenithServer.ZenFabric;
 
 var builder = WebApplication.CreateBuilder(args);
 var opts = builder.Configuration.GetSection("Zenith").Get<ServerOptions>() ?? new ServerOptions();
+if (opts.ZenFabric.SkillPointLevelInterval < 1)
+    throw new InvalidOperationException("Zenith:ZenFabric:SkillPointLevelInterval must be at least 1.");
 var httpAddress = IPAddress.Parse(opts.Http.BindAddress);
 // Older configurations enabled launcher authentication by setting a separate relay port.
 if (builder.Configuration["Zenith:Auth:RequireLauncherSignIn"] is null &&
     builder.Configuration.GetValue<int>("Zenith:Auth:LauncherRelayPort") > 0)
     opts.Auth.RequireLauncherSignIn = true;
 
+var reverseProxyTls = opts.Http.ReverseProxyTls;
+if (reverseProxyTls && (!IPAddress.IsLoopback(httpAddress) || opts.Http.HttpPort <= 0 || !opts.Auth.RequireLauncherSignIn))
+    throw new InvalidOperationException("Reverse proxy TLS requires a loopback HTTP listener and launcher sign-in.");
+
 LauncherAccess? launcherAccess = null;
 if (opts.Auth.RequireLauncherSignIn)
 {
-    if (opts.Http.HttpsPort <= 0)
+    if (!reverseProxyTls && opts.Http.HttpsPort <= 0)
         throw new InvalidOperationException("Launcher access needs HTTPS.");
 
-    launcherAccess = new LauncherAccess(new IPEndPoint(httpAddress, opts.Http.HttpsPort));
+    launcherAccess = new LauncherAccess(reverseProxyTls ? null : new IPEndPoint(httpAddress, opts.Http.HttpsPort));
     opts.Auth.AllowUnknownIdentityTokens = false;
     opts.Http.LogBodies = false;
     opts.ZenFabric.CapturePackets = false;
@@ -60,14 +67,30 @@ var lootOptions = builder.Configuration.GetSection("Zenith:EnemyLoot")
 opts.DataDirectory = Path.GetFullPath(opts.DataDirectory);
 Directory.CreateDirectory(opts.DataDirectory);
 
-var ca = LocalCertificateAuthority.LoadOrCreate(Path.Combine(opts.DataDirectory, "certs"));
+var publicCertificateChain = new X509Certificate2Collection();
+var usePublicCertificate = !reverseProxyTls && !string.IsNullOrWhiteSpace(opts.Http.PublicCertificatePath);
+if (usePublicCertificate)
+    publicCertificateChain.Import(opts.Http.PublicCertificatePath!, opts.Http.PublicCertificatePassword, X509KeyStorageFlags.DefaultKeySet);
+var publicCertificate = publicCertificateChain.SingleOrDefault(certificate => certificate.HasPrivateKey);
+if (usePublicCertificate && (publicCertificate is null || launcherAccess is null))
+    throw new InvalidOperationException("Public API TLS needs a certificate with a private key and launcher sign-in.");
+if (publicCertificate is not null)
+{
+    if (publicCertificate.Extensions.OfType<X509BasicConstraintsExtension>().Any(extension => extension.CertificateAuthority))
+        throw new InvalidOperationException("Zenith:Http:PublicCertificatePath points to a CA certificate. Use the public hostname's server certificate and its private key.");
+
+    publicCertificateChain.Remove(publicCertificate);
+}
+var ca = !reverseProxyTls && publicCertificate is null
+    ? LocalCertificateAuthority.LoadOrCreate(Path.Combine(opts.DataDirectory, "certs")) : null;
+var voice = VoiceEndpoints.Create(opts.Voice, launcherAccess is not null);
 var jsonStorage = new JsonGameStorage(opts.DataDirectory);
 var mysqlConnection = builder.Configuration.GetConnectionString("ZenithMySql");
 
 builder.Services.AddSingleton(opts);
 builder.Services.AddSingleton(lootOptions);
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddSingleton(ca);
+if (ca is not null) builder.Services.AddSingleton(ca);
 builder.Services.AddSingleton<IGameStorage>(services => string.IsNullOrWhiteSpace(mysqlConnection)
     ? jsonStorage
     : new MySqlGameStorage(mysqlConnection, jsonStorage, services.GetRequiredService<ILogger<MySqlGameStorage>>()));
@@ -81,22 +104,41 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamin
 builder.WebHost.ConfigureKestrel(k =>
 {
     if (opts.Http.HttpPort > 0) k.Listen(httpAddress, opts.Http.HttpPort);
-    if (opts.Http.HttpsPort > 0)
+    if (!reverseProxyTls && opts.Http.HttpsPort > 0)
         k.Listen(httpAddress, opts.Http.HttpsPort, l =>
         {
-            l.UseHttps(h => h.ServerCertificateSelector = (_, sni) =>
-                ca.GetServerCertificate(string.IsNullOrWhiteSpace(sni) ? opts.PublicHost : sni));
+            if (publicCertificate is not null)
+                l.UseHttps(h =>
+                {
+                    h.ServerCertificate = publicCertificate;
+                    h.ServerCertificateChain = publicCertificateChain;
+                });
+            else
+                l.UseHttps(h => h.ServerCertificateSelector = (_, sni) =>
+                    ca!.GetServerCertificate(string.IsNullOrWhiteSpace(sni) ? opts.PublicHost : sni));
             launcherAccess?.AttachIdentity(l);
         });
 });
 
 var app = builder.Build();
+if (reverseProxyTls)
+    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+        ForwardLimit = 1,
+    });
 if (launcherAccess is null)
     app.UseWhen(ctx => !ctx.Request.Path.StartsWithSegments(OperatorEndpoints.Path), branch => branch.UseMiddleware<HttpLogging>());
 else
 {
-    launcherAccess.Map(app);
-    app.UseWhen(ctx => LauncherAccess.GetAccount(ctx) is not null && !ctx.Request.Path.StartsWithSegments(OperatorEndpoints.Path),
+    var usePublicApi = reverseProxyTls || publicCertificate is not null;
+    var modUpdatesEnabled = usePublicApi && !string.IsNullOrWhiteSpace(opts.ClientUpdatesDirectory);
+    launcherAccess.Map(app, usePublicApi, voiceEnabled: voice is not null, modUpdatesEnabled);
+    if (modUpdatesEnabled)
+        ClientModUpdates.Map(app, opts.ClientUpdatesDirectory!);
+    app.UseWhen(ctx => LauncherAccess.GetAccount(ctx) is not null &&
+        !ctx.Request.Path.StartsWithSegments(OperatorEndpoints.Path) &&
+        !ctx.Request.Path.Equals(VoiceEndpoints.TokenPath, StringComparison.OrdinalIgnoreCase),
         branch => branch.UseMiddleware<HttpLogging>());
 }
 
@@ -104,10 +146,14 @@ GameApiEndpoints.Map(app);
 ClientBootstrapEndpoints.Map(app);
 PlayFabEndpoints.Map(app);
 OperatorEndpoints.Map(app);
-var rootCertificate = ca.Root.Export(X509ContentType.Cert);
-app.MapGet(LauncherAccess.CertificatePath, (HttpContext ctx) => ctx.Request.IsHttps
-    ? Results.File(rootCertificate, "application/pkix-cert", "zenith-local-ca.cer")
-    : Results.StatusCode(StatusCodes.Status403Forbidden));
+voice?.Map(app);
+if (ca is not null)
+{
+    var rootCertificate = ca.Root.Export(X509ContentType.Cert);
+    app.MapGet(LauncherAccess.CertificatePath, (HttpContext ctx) => ctx.Request.IsHttps
+        ? Results.File(rootCertificate, "application/pkix-cert", "zenith-local-ca.cer")
+        : Results.StatusCode(StatusCodes.Status403Forbidden));
+}
 
 // Everything unknown: 200 + empty JSON, marked as not implemented in http.jsonl.
 app.MapFallback((HttpContext ctx) => Results.Json(new { }));
@@ -115,12 +161,14 @@ app.MapFallback((HttpContext ctx) => Results.Json(new { }));
 app.Lifetime.ApplicationStarted.Register(() =>
 {
     var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("ZenithServer");
-    log.LogInformation("HTTP  : {Bind}:{Http} / HTTPS :{Https}", opts.Http.BindAddress, opts.Http.HttpPort, opts.Http.HttpsPort);
+    log.LogInformation("HTTP  : {Bind}:{Http} / HTTPS :{Https}", opts.Http.BindAddress, opts.Http.HttpPort,
+        reverseProxyTls ? 0 : opts.Http.HttpsPort);
     log.LogInformation("Data  : {Dir}", opts.DataDirectory);
     log.LogInformation("Game storage: {Backend}", string.IsNullOrWhiteSpace(mysqlConnection) ? "JSON files" : "MySQL");
     foreach (var article in ClientBootstrapEndpoints.PublishedNews(app.Services.GetRequiredService<IGameStorage>()))
         log.LogInformation("News: {Title}", article.Title.ReplaceLineEndings(" "));
-    log.LogInformation("Root CA for HTTPS (import it once yourself, see docs/04_Server_Addresses.md): {Cer}", ca.RootCerPath);
+    if (ca is not null)
+        log.LogInformation("Root CA for HTTPS (import it once yourself, see docs/04_Server_Addresses.md): {Cer}", ca.RootCerPath);
 });
 
 app.Run();

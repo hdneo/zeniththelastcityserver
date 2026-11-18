@@ -2,6 +2,8 @@ namespace ZenithServer.ZenFabric;
 
 internal static class EncounterCatalog
 {
+    internal const string CombatPortalStart = "TurnOnPortals&Spawns";
+
     internal sealed record EnemyKind(string Prefab, string Name, int Health, int Experience, int Damage, float AttackRange,
         float Leash, float AggroRange = 18, float VerticalReach = 3, float HitRadius = 4, int AttackIntervalMs = 2100,
         float VulnerabilityRatio = 0.75f, int StaggerSeconds = 2)
@@ -26,7 +28,7 @@ internal static class EncounterCatalog
     private static readonly EnemyKind Gunner = new("EnemyBase-Reimagined-Desert-Gnasher-Gunner", "Gnasher Gunner",
         70_000, 600, 45, 14, 22, VerticalReach: 6, AttackIntervalMs: 5700);
     private static readonly EnemyKind Sniper = new("EnemyBase-Reimagined-Desert-Gnasher-Sniper", "Gnasher Sniper",
-        70_000, 600, 65, 22, 8, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3400);
+        70_000, 600, 65, 22, 16, AggroRange: 27, VerticalReach: 10, AttackIntervalMs: 3900);
     private static readonly EnemyKind Brute = new("EnemyBase-Reimagined-Desert-Gnasher-Brute", "Gnasher Brute",
         120_000, 1080, 80, 3, 24, VulnerabilityRatio: 1.25f);
     private static readonly EnemyKind Aqueos = new("EnemyBase-WaterElemental-Boss-Reimagined", "Ancient Aqueos",
@@ -156,7 +158,7 @@ internal static class EncounterCatalog
         (float X, float Y, float Z) checkpoint, (float X, float Y, float Z) chestPosition,
         (float X, float Y, float Z)? miniboss = null) =>
         new(name, center, radius, [new(prespawns), new(reinforcements, 10 - reinforcements.Length,
-            StartEvent: "TurnOnPortals&Spawns")], anchor, miniboss, ClearEvent: "LootChest_Minor",
+            StartEvent: CombatPortalStart)], anchor, miniboss, ClearEvent: "LootChest_Minor",
             CountsTowardClear: true, Checkpoint: checkpoint, RewardChest: CombatRewardChest(chestPosition));
 
     internal static IslandFinales.Chest CombatRewardChest((float X, float Y, float Z) position) =>

@@ -11,6 +11,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     private const uint Animation = 1002;
     private const uint Lootable = 2011;
     private const int UpdateIntervalMs = 100;
+    private const int SpawnEffectLeadMs = 800;
     private const int CloseSpawnPortalsAfterMs = 1500;
     private const float InitialStaggerScalar = 2;
     private const float ThresholdGateRadius = 12;
@@ -20,6 +21,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public Definition Definition { get; set; } = definition;
         public EncounterNavigation? Navigation { get; } = navigation;
         public PriorityQueue<SpawnPoint, long> Replacements { get; } = new();
+        public PriorityQueue<(SpawnPoint Point, bool CountsForWave), long> PendingSpawns { get; } = new();
         public int WaveIndex { get; set; } = -1;
         public long StartWaveAt { get; set; }
         public long EnableBossPortalsAt { get; set; }
@@ -41,8 +43,9 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     }
 
     private sealed class AreaRun(IReadOnlyList<Definition> definitions, IslandFinales.Route? finale,
-        IReadOnlyDictionary<string, EncounterNavigation> navigation)
+        IReadOnlyDictionary<string, EncounterNavigation> navigation, EncounterCollision collision)
     {
+        public EncounterCollision Collision { get; } = collision;
         public Encounter[] Encounters { get; } = definitions.Concat(finale?.Encounters ?? []).Select(definition =>
             new Encounter(definition, navigation.GetValueOrDefault(definition.NavigationId ?? definition.Anchor?.Id ?? ""))).ToArray();
         public IslandFinales.Route? Finale { get; } = finale;
@@ -69,6 +72,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public (float X, float Y, float Z) Position { get; set; } = spawn.Position;
         public int? NavigationCell { get; set; }
         public int? RouteGoal { get; set; }
+        public int? RouteStart { get; set; }
         public Queue<int> Route { get; set; } = [];
         public long PlanRouteAt { get; set; }
         public int Health { get; set; } = spawn.Kind.Health;
@@ -87,8 +91,6 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         public int ComboState { get; set; }
         public int ComboSteps { get; set; }
         public long RemoveAt { get; set; }
-        public long SpawnEffectAt { get; set; }
-        public long MoveAfterSpawnAt { get; set; }
         public float Speed { get; set; }
         public uint Rotation { get; set; } = spawn.Rotation;
         public double TransformTimestamp { get; set; } = now / 1000d;
@@ -99,6 +101,8 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     {
         public int NextCue { get; set; }
         public int NextWarning { get; set; }
+        public int NextEffect { get; set; }
+        public Dictionary<EnemyAttack.AttackCue, (float X, float Y, float Z)> AreaCenters { get; } = [];
     }
 
     internal readonly record struct Player(long WorkerId, long CharacterId, (double X, double Y, double Z) Position);
@@ -108,13 +112,19 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     private readonly Dictionary<(string Realm, string Area), AreaRun> _areas = new();
     private readonly Dictionary<long, Enemy> _byId = new();
     private readonly IReadOnlyDictionary<string, EncounterNavigation> _navigation = EncounterNavigation.Load();
+    private readonly Dictionary<string, WeakReference<EncounterCollision>> _collision = new(StringComparer.Ordinal);
     private long _nextUpdate;
 
     public void Enter(ZenFabricRuntime rt, WorkerConnection worker, WorldEntry.Area? area)
     {
         if (worker.SharedSpace is not { } space || _areas.ContainsKey(space)) return;
         if (area is null || ForArea(area) is not { } definitions) return;
-        var run = new AreaRun(definitions, IslandFinales.For(area.Prefab), _navigation);
+        if (!_collision.TryGetValue(area.Prefab, out var cached) || !cached.TryGetTarget(out var collision))
+        {
+            collision = EncounterCollision.Load(area);
+            _collision[area.Prefab] = new(collision);
+        }
+        var run = new AreaRun(definitions, IslandFinales.For(area.Prefab), _navigation, collision);
         _areas.Add(space, run);
         if (ProgressForArea(area) is { } progress)
         {
@@ -144,6 +154,15 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                 if (wave.EndEvent is { } endEvent)
                     EncounterSignals.SendEvent(rt, pinnacle, endEvent);
         }
+    }
+
+    public (float X, float Y, float Z)? WaterCheckpoint(WorkerConnection worker, (double X, double Y, double Z) position)
+    {
+        if (worker.SharedSpace is not { } space || !_areas.TryGetValue(space, out var run) ||
+            !run.Collision.IsInWater(position)) return null;
+        return run.Encounters.Where(encounter => encounter.Definition.Checkpoint is not null &&
+                encounter.Definition.Finale is { Boss: false, Collect: null } && IsInArena(encounter.Definition, position))
+            .MinBy(encounter => HorizontalDistanceSquared(encounter.Definition.Center, position))?.Definition.Checkpoint;
     }
 
     public bool Hit(ZenFabricRuntime rt, WorkerConnection worker, long target, long attacker, int damage,
@@ -294,9 +313,9 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         foreach (var worker in workers)
         {
             if (getPlayer(worker) is not { } player || !IsInArena(encounter.Definition, player.Position) ||
-                !tracksParticipants && Math.Abs(player.Position.Y - enemy.Position.Y) > Math.Max(kind.VerticalReach, 7)) continue;
+                !tracksParticipants && Math.Abs(player.Position.Y - enemy.Position.Y) > Math.Max(kind.VerticalReach, 12)) continue;
             var distance = DistanceSquared(player.Position, enemy.Position);
-            var nearEnemy = distance <= kind.AggroRange * kind.AggroRange;
+            var nearEnemy = HorizontalDistanceSquared(player.Position, enemy.Position) <= kind.AggroRange * kind.AggroRange;
             if (!nearEnemy && !encounter.Alerted && !tracksParticipants) continue;
 
             var score = player.CharacterId == enemy.Target ? distance * 0.8 : distance;
@@ -357,12 +376,6 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         long now, Action<Player, long, int> damagePlayer)
     {
         var kind = enemy.Spawn.Kind;
-        if (enemy.SpawnEffectAt != 0 && now >= enemy.SpawnEffectAt)
-        {
-            EncounterSignals.PlaySpawnEffect(rt, enemy.Entity!, enemy.Spawn.Position);
-            enemy.SpawnEffectAt = 0;
-        }
-        if (now < enemy.MoveAfterSpawnAt) return;
         if (target is not null) enemy.Encounter.Alerted = true;
         UpdateTarget(rt, enemy, target?.CharacterId ?? 0, now);
         if (enemy.StaggerStartedAt is { } stagger)
@@ -377,11 +390,12 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             rt.ReplaceComponentSnapshot(enemy.Entity!, CharacterEntities.PublicActorStats, Stats(enemy), update.ToArray());
             enemy.NextAttack = Math.Max(enemy.NextAttack, now + 900);
         }
-        if (enemy.Approaching && enemy.Spawn.Approach is { } approach)
+        if (enemy.Approaching && target is null && enemy.Spawn.Approach is { } approach)
         {
             enemy.Approaching = !Chase(rt, enemy, approach, now, followApproach: true);
             return;
         }
+        enemy.Approaching = false;
 
         if (enemy.Action is { } action)
         {
@@ -399,7 +413,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
 
         if (target is { } victim)
         {
-            var attack = SelectAttack(enemy, victim, now, out var inRange);
+            var attack = SelectAttack(run.Collision, enemy, victim, now, out var inRange);
             if (attack is not null)
             {
                 Move(rt, enemy, enemy.Position, victim.Position, 0);
@@ -423,25 +437,29 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         var destination = target is { } tracked
             ? tracked.Position
             : ((double)home.X, home.Y, (double)home.Z);
-        Chase(rt, enemy, destination, now, followApproach: target is null);
+        Chase(rt, enemy, destination, now, followApproach: target is null, collision: run.Collision);
     }
 
-    private static EnemyAttack? SelectAttack(Enemy enemy, Player victim, long now, out bool inRange)
+    private static EnemyAttack? SelectAttack(EncounterCollision collision, Enemy enemy, Player victim, long now, out bool inRange)
     {
         var kind = enemy.Spawn.Kind;
         var distance = HorizontalDistanceSquared(enemy.Position, victim.Position);
         var vertical = Math.Abs(victim.Position.Y - enemy.Position.Y);
         var health = enemy.Health / (float)kind.Health;
-        var onGround = vertical <= kind.VerticalReach && CanReachForMelee(enemy, victim.Position);
         var ready = new List<EnemyAttack>();
+        bool? reachable = null;
+        bool? hasSight = null;
         inRange = false;
         foreach (var attack in enemy.Attacks)
         {
             if (enemy.ComboSteps == 0 ? attack.Node > 1 : attack.Node < 2 || attack.From != enemy.ComboState ||
                 enemy.ComboSteps >= 3 && attack.Node != 3) continue;
             if (vertical > kind.VerticalReach || distance > attack.Range * attack.Range ||
-                distance < attack.MinRange * attack.MinRange || health < attack.MinHealth || health > attack.MaxHealth ||
-                !onGround && attack.RequiresGroundContact) continue;
+                distance < attack.MinRange * attack.MinRange || health < attack.MinHealth || health > attack.MaxHealth) continue;
+            if (attack.RequiresGroundContact && !(reachable ??= CanReachForMelee(collision, enemy, victim.Position)))
+                continue;
+            if (!attack.RequiresGroundContact && !(hasSight ??= collision.HasLineOfSight(enemy.Position, victim.Position)))
+                continue;
             inRange = true;
             if (now < enemy.AttackReadyAt.GetValueOrDefault(attack.Index) ||
                 now - enemy.CombatStartedAt < attack.InitialDelay || enemy.ComboSteps == 0 && now < enemy.NextAttack) continue;
@@ -483,12 +501,20 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         if (!moved) SetSpeed(rt, enemy, 0);
 
         var entity = enemy.Entity!;
+        while (action.NextEffect < attack.Effects.Length && attack.Effects[action.NextEffect].EffectAt <= elapsed)
+        {
+            var cue = attack.Effects[action.NextEffect++];
+            var area = cue.Area!;
+            var (x, y, z) = AttackCenter(run.Collision, cue, action, enemy.Position);
+            EncounterSignals.PlayEffect(rt, entity, area.VfxBank!, area.VfxIndex, (x, y + area.VfxHeight, z),
+                action.Yaw * 180 / MathF.PI + area.Rotation);
+        }
         while (action.NextWarning < attack.Warnings.Length && attack.Warnings[action.NextWarning].WarnAt <= elapsed)
         {
             var warning = attack.Warnings[action.NextWarning++];
             if (warning.At <= elapsed) continue;
             var area = warning.Area!;
-            var update = EnemyAttack.Warn(area, AreaCenter(area, action, enemy.Position), action.Yaw,
+            var update = EnemyAttack.Warn(area, AttackCenter(run.Collision, warning, action, enemy.Position), action.Yaw,
                 (warning.At - elapsed) / 1000f);
             rt.ReplaceComponentSnapshot(entity, CharacterEntities.PublicActorStats,
                 entity.Components[CharacterEntities.PublicActorStats].Data, update);
@@ -503,7 +529,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                 var cue = attack.Cues[action.NextCue++];
                 if (cue.Shot is { } projectile)
                 {
-                    var shot = new EnemyProjectile(rt, space, projectile, entity.Id, damage, enemy.Position,
+                    var shot = new EnemyProjectile(rt, space, run.Collision, projectile, entity.Id, damage, enemy.Position,
                         victim?.Position ?? action.Target.Position, attack.Range + 4, enemy.Rotation, now);
                     run.Shots.Add(shot);
                     rt.ReplaceComponentSnapshot(entity, CharacterEntities.Combat, entity.Components[CharacterEntities.Combat].Data,
@@ -511,16 +537,16 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                 }
                 else if (cue.Area is { } area)
                 {
-                    var center = AreaCenter(area, action, enemy.Position);
+                    var center = AttackCenter(run.Collision, cue, action, enemy.Position);
                     foreach (var worker in workers)
                     {
                         if (getPlayer(worker) is not { } player || !InAttackArea(area, action.Yaw, center, player.Position) ||
-                            !hit.Add(player.CharacterId)) continue;
+                            !run.Collision.HasLineOfSight(center, player.Position) || !hit.Add(player.CharacterId)) continue;
                         if (area.Push != 0) PushPlayer(rt, player, area.PushFromCaster ? enemy.Position : center, area);
                         damagePlayer(player, entity.Id, damage);
                     }
                 }
-                else if (victim is { } player && CanMeleeHit(enemy, action, player) && hit.Add(player.CharacterId))
+                else if (victim is { } player && CanMeleeHit(run.Collision, enemy, action, player) && hit.Add(player.CharacterId))
                     damagePlayer(player, entity.Id, damage);
             }
         }
@@ -615,6 +641,11 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             }
             return;
         }
+        while (encounter.PendingSpawns.TryPeek(out var pending, out var spawnAt) && now >= spawnAt)
+        {
+            encounter.PendingSpawns.Dequeue();
+            Spawn(rt, space, run, pending.Point, encounter, now, pending.CountsForWave);
+        }
 
         if (encounter.WaveIndex == definition.Waves.Length)
         {
@@ -633,7 +664,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             if (encounter.SpawnMinibossAt != 0 && now >= encounter.SpawnMinibossAt && definition.Miniboss is { } miniboss)
             {
                 encounter.SpawnMinibossAt = 0;
-                Spawn(rt, space, run, PickMiniboss(miniboss), encounter, now, portal: true, countsForWave: false);
+                BeginSpawn(rt, space, run, PickMiniboss(miniboss), encounter, now, effect: true, countsForWave: false);
             }
             return;
         }
@@ -651,10 +682,12 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
             encounter.Alive = wave.Spawns.Length;
             encounter.RemainingReplacements = wave.Replacements;
             if (definition.BossRushEffects && encounter.SignalEntity is { } bossRush)
-                EncounterSignals.SendEvent(rt, bossRush, "SpawnEffectsSpawn");
+                EncounterSignals.SendEvent(rt, bossRush, "SpawnEffectsSpawn", replay: false);
+            var useSpawnEffect = !definition.BossRushEffects && wave.StartEvent != EncounterCatalog.CombatPortalStart &&
+                wave.EndEvent is null &&
+                (wave.StartEvent is not null || definition.Finale is not null);
             foreach (var spawn in wave.Spawns)
-                Spawn(rt, space, run, spawn, encounter, now,
-                    portal: wave.StartEvent is not null || definition.BossRushEffects || definition.Finale is not null);
+                BeginSpawn(rt, space, run, spawn, encounter, now, effect: useSpawnEffect);
             if (encounter.PortalCloseEvent is not null) encounter.CloseWavePortalsAt = now + CloseSpawnPortalsAfterMs;
             return;
         }
@@ -663,7 +696,8 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         {
             encounter.Replacements.Dequeue();
             encounter.Alive++;
-            Spawn(rt, space, run, replacement, encounter, now, portal: true);
+            BeginSpawn(rt, space, run, replacement, encounter, now,
+                effect: wave.StartEvent != EncounterCatalog.CombatPortalStart);
         }
 
         if (encounter.Alive != 0 || encounter.Replacements.Count != 0) return;
@@ -732,6 +766,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         encounter.Souls?.Remove(rt);
         encounter.Souls = null;
         encounter.Replacements.Clear();
+        encounter.PendingSpawns.Clear();
         encounter.StartWaveAt = encounter.EnableBossPortalsAt = 0;
         CloseWavePortals(rt, encounter);
         encounter.WaveIndex = encounter.Definition.Waves.Length;
@@ -778,13 +813,8 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         encounter.StartWaveAt = now + wave.DelayMs;
         if (wave.StartEvent is { } message && encounter.SignalEntity is { } portal)
         {
-            // The persistent combat-island portals rely on the stock spawner's local clear state.
-            // The per-enemy spawn effect also works for server-managed replacements.
-            if (message != "TurnOnPortals&Spawns")
-            {
-                EncounterSignals.SendEvent(rt, portal, message);
-                encounter.PortalCloseEvent = wave.EndEvent;
-            }
+            EncounterSignals.SendEvent(rt, portal, message);
+            encounter.PortalCloseEvent = wave.EndEvent;
             encounter.StartWaveAt += 500;
         }
         if (!definition.BossRushEffects || encounter.SignalEntity is not { } signal) return;
@@ -792,7 +822,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         encounter.StartWaveAt += 2000;
         EncounterSignals.SetBossRushWave(rt, signal, encounter.WaveIndex, definition.Waves.Select(wave => wave.Spawns.Length).ToArray());
         if (encounter.WaveIndex == 0) EncounterSignals.SendEvent(rt, signal, "StartInstance");
-        EncounterSignals.SendEvent(rt, signal, "SpawnEffectsPre");
+        EncounterSignals.SendEvent(rt, signal, "SpawnEffectsPre", replay: false);
     }
 
     private static void CloseWavePortals(ZenFabricRuntime rt, Encounter encounter)
@@ -811,23 +841,30 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         encounter.Replacements.Enqueue(spawn, now + 2000);
     }
 
+    private void BeginSpawn(ZenFabricRuntime rt, (string Realm, string Area) space, AreaRun run, SpawnPoint spawn,
+        Encounter encounter, long now, bool effect, bool countsForWave = true)
+    {
+        if (!effect || encounter.SignalEntity is not { } signal)
+        {
+            Spawn(rt, space, run, spawn, encounter, now, countsForWave);
+            return;
+        }
+        EncounterSignals.PlayEffect(rt, signal, "VFX_Telos_SpawnExplosion", 4, spawn.Position);
+        encounter.PendingSpawns.Enqueue((spawn, countsForWave), now + SpawnEffectLeadMs);
+    }
+
     private void Spawn(ZenFabricRuntime rt, (string Realm, string Area) space, AreaRun run, SpawnPoint spawn,
-        Encounter encounter, long now, bool portal, bool countsForWave = true)
+        Encounter encounter, long now, bool countsForWave)
     {
         var enemy = new Enemy(spawn, encounter, countsForWave, now);
         if (encounter.Navigation is { } navigation &&
-            navigation.Nearest(spawn.Position, radius: 3, vertical: 3) is { } cell)
+            navigation.Nearest(spawn.Position, radius: 6, vertical: 5) is { } cell)
         {
             enemy.NavigationCell = cell;
             enemy.Position = navigation.Point(cell);
         }
         else log.LogWarning("Enemy spawn at {Position} is outside the navigation mesh for {Encounter}",
             spawn.Position, encounter.Definition.Name);
-        if (portal)
-        {
-            enemy.SpawnEffectAt = now + 500;
-            enemy.MoveAfterSpawnAt = now + 800;
-        }
         var entity = rt.CreateAreaEntity(space, Components(enemy));
         enemy.Entity = entity;
         run.Enemies.Add(enemy);
@@ -870,7 +907,7 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
     private static (float Duration, double Start)? CombatVulnerability(Enemy enemy) =>
         enemy.StaggerStartedAt is { } start ? (enemy.Spawn.Kind.StaggerSeconds, start / 1000d) : null;
 
-    private static bool CanMeleeHit(Enemy enemy, ActiveAttack action, Player player)
+    private static bool CanMeleeHit(EncounterCollision collision, Enemy enemy, ActiveAttack action, Player player)
     {
         var kind = enemy.Spawn.Kind;
         var maxReach = action.Definition.Movement.Length == 0 ? action.Definition.Range :
@@ -879,17 +916,23 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         var dz = player.Position.Z - enemy.Position.Z;
         var forward = dx * Math.Sin(action.Yaw) + dz * Math.Cos(action.Yaw);
         return Math.Abs(player.Position.Y - enemy.Position.Y) <= kind.VerticalReach &&
-            dx * dx + dz * dz <= maxReach * maxReach && forward >= -0.5 && CanReachForMelee(enemy, player.Position);
+            dx * dx + dz * dz <= maxReach * maxReach && forward >= -0.5 &&
+            CanReachForMelee(collision, enemy, player.Position);
     }
 
-    private static (float X, float Y, float Z) AreaCenter(EnemyAttack.AttackArea area, ActiveAttack action,
-        (float X, float Y, float Z) source)
+    private static (float X, float Y, float Z) AttackCenter(EncounterCollision collision, EnemyAttack.AttackCue cue,
+        ActiveAttack action, (float X, float Y, float Z) source)
     {
+        if (action.AreaCenters.TryGetValue(cue, out var center)) return center;
+        var area = cue.Area!;
         var sin = MathF.Sin(action.Yaw);
         var cos = MathF.Cos(action.Yaw);
         (double X, double Y, double Z) origin = area.Targeted ? action.Target.Position : source;
-        return ((float)origin.X + area.X * cos + area.Z * sin, (float)origin.Y + area.Y,
+        center = ((float)origin.X + area.X * cos + area.Z * sin, (float)origin.Y + area.Y,
             (float)origin.Z - area.X * sin + area.Z * cos);
+        if (area.Y == 0) center = collision.GroundNear(center);
+        action.AreaCenters.Add(cue, center);
+        return center;
     }
 
     private static bool InAttackArea(EnemyAttack.AttackArea area, float facing,
@@ -926,23 +969,28 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
         rt.ReplaceComponentSnapshot(character, CharacterEntities.Combat, character.Components[CharacterEntities.Combat].Data, update);
     }
 
-    private static bool CanReachForMelee(Enemy enemy, (double X, double Y, double Z) target) =>
-        enemy.Encounter.Navigation is { } navigation && enemy.NavigationCell is { } from &&
-        navigation.Nearest(target, radius: 1, vertical: 3) is { } to && navigation.CanWalkDirect(from, to);
+    private static bool CanReachForMelee(EncounterCollision collision, Enemy enemy, (double X, double Y, double Z) target)
+    {
+        if (!collision.HasLineOfSight(enemy.Position, target)) return false;
+        if (enemy.Encounter.Navigation is not { } navigation || enemy.NavigationCell is not { } from) return true;
+        var ground = navigation.Nearest(target, radius: 1, vertical: 1.5f);
+        return ground is null || navigation.CanWalkDirect(from, ground.Value);
+    }
 
     private static bool Chase(ZenFabricRuntime rt, Enemy enemy, (double X, double Y, double Z) target, long now,
-        bool followApproach, float speed = 3.6f)
+        bool followApproach, float speed = 3.6f, EncounterCollision? collision = null)
     {
         var pursuingParticipant = !followApproach && enemy.Target != 0 && enemy.Encounter.Definition.Finale is not null;
         if (enemy.Encounter.Navigation is not { } navigation || enemy.NavigationCell is not { } cell ||
-            navigation.Nearest(target, radius: 3, vertical: pursuingParticipant ? 16 : 8) is not { } goal)
+            navigation.Nearest(target, radius: 8, vertical: followApproach ? 8 : 16, reachableFrom: cell) is not { } goal)
         {
             SetSpeed(rt, enemy, 0);
             return true;
         }
 
         var origin = navigation.Point(cell);
-        if (enemy.Position == origin && enemy.RouteGoal != goal && now >= enemy.PlanRouteAt)
+        if (enemy.Position == origin && now >= enemy.PlanRouteAt &&
+            (enemy.RouteGoal != goal || enemy.Route.Count == 0 && enemy.RouteStart != cell))
         {
             var home = enemy.Spawn.Approach ?? enemy.Spawn.Position;
             var arena = enemy.Encounter.Definition;
@@ -954,7 +1002,18 @@ internal sealed class EnemyEncounters(double minibossChance, int regularDropEver
                     WithinOrReturning(next, origin, arena.Center, arena.StartRadius + 5);
             }
             enemy.Route = navigation.FindRoute(cell, goal, CanEnter);
+            var routeEnd = enemy.Route.Count > 0 ? enemy.Route.Last() : cell;
+            if (!followApproach && enemy.Target != 0 && collision is not null &&
+                !collision.HasLineOfSight(navigation.Point(routeEnd), target) &&
+                navigation.Nearest(target, radius: 8, vertical: enemy.Spawn.Kind.VerticalReach, reachableFrom: cell,
+                    canUse: candidate => candidate != cell && candidate != routeEnd && CanEnter(candidate) &&
+                        collision.HasLineOfSight(navigation.Point(candidate), target)) is { } vantage)
+            {
+                var route = navigation.FindRoute(cell, vantage, CanEnter);
+                if (route.Count > 0 && route.Last() == vantage) enemy.Route = route;
+            }
             enemy.RouteGoal = goal;
+            enemy.RouteStart = cell;
             enemy.PlanRouteAt = now + 600;
         }
         if (!enemy.Route.TryPeek(out var nextCell))

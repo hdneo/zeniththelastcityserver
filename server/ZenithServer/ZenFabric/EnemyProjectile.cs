@@ -20,9 +20,12 @@ internal sealed class EnemyProjectile
     private readonly EnemyAttack.AttackShot _shot;
     private readonly uint _rotation;
     private readonly float _arc;
+    private readonly EncounterCollision _collision;
     private Vector3 _previousPosition;
+    private bool _stopped;
 
-    public EnemyProjectile(ZenFabricRuntime rt, (string Realm, string Area) space, EnemyAttack.AttackShot shot, long shooter, int damage,
+    public EnemyProjectile(ZenFabricRuntime rt, (string Realm, string Area) space, EncounterCollision collision,
+        EnemyAttack.AttackShot shot, long shooter, int damage,
         (float X, float Y, float Z) source, (double X, double Y, double Z) aim, float range, uint rotation, long now)
     {
         Shooter = shooter;
@@ -30,6 +33,7 @@ internal sealed class EnemyProjectile
         _firedAt = now;
         _shot = shot;
         _rotation = rotation;
+        _collision = collision;
         var yaw = (float)Math.Atan2(aim.X - source.X, aim.Z - source.Z);
         var muzzle = new Vector3(source.X + shot.X * MathF.Cos(yaw) + shot.Z * MathF.Sin(yaw), source.Y + shot.Y,
             source.Z - shot.X * MathF.Sin(yaw) + shot.Z * MathF.Cos(yaw));
@@ -40,7 +44,9 @@ internal sealed class EnemyProjectile
         _arc = shot.Gravity ? Math.Clamp(Vector3.Distance(_origin, _destination) * 0.22f, 1, 5) : 0;
         _durationMs = Math.Max(100, Vector3.Distance(_origin, _destination) / shot.Speed * 1000);
         var start = (_origin.X, _origin.Y, _origin.Z);
-        var end = (_destination.X, _destination.Y, _destination.Z);
+        var visibleEnd = shot.Gravity ? _destination
+            : Vector3.Lerp(_origin, _destination, collision.Trace(_origin, _destination));
+        var end = (visibleEnd.X, visibleEnd.Y, visibleEnd.Z);
         var timestamp = now / 1000d;
 
         Entity = rt.CreateAreaEntity(space,
@@ -65,13 +71,15 @@ internal sealed class EnemyProjectile
         Func<WorkerConnection, EnemyEncounters.Player?> getPlayer,
         out EnemyEncounters.Player? hit)
     {
+        hit = null;
+        if (_stopped) return now >= _firedAt + _shot.Fuse;
         var travel = Math.Clamp((now - _firedAt) / _durationMs, 0, 1);
         var current = Vector3.Lerp(_origin, _destination, (float)travel);
         current.Y += (float)(4 * _arc * travel * (1 - travel));
         var step = current - _previousPosition;
         var stepLength = step.LengthSquared();
-        hit = null;
-        var first = float.PositiveInfinity;
+        var terrain = _collision.Trace(_previousPosition, current);
+        var first = terrain;
         if (stepLength > 0 && _shot.Fuse == 0)
         {
             foreach (var worker in workers)
@@ -80,13 +88,21 @@ internal sealed class EnemyProjectile
                 var center = PlayerPosition(player.Position);
                 if (!float.IsFinite(center.X) || !float.IsFinite(center.Y) || !float.IsFinite(center.Z)) continue;
                 var fraction = Math.Clamp(Vector3.Dot(center - _previousPosition, step) / stepLength, 0, 1);
-                if (fraction >= first ||
-                    Vector3.DistanceSquared(center, _previousPosition + step * fraction) > HitRadius * HitRadius) continue;
+                if (fraction > first || terrain < 1 && fraction >= terrain ||
+                    Vector3.DistanceSquared(center, _previousPosition + step * fraction) > HitRadius * HitRadius ||
+                    _collision.Trace(_previousPosition, center) < 1) continue;
                 first = fraction;
                 hit = player;
             }
         }
         if (hit is not null) current = _previousPosition + step * first;
+        else if (terrain < 1)
+        {
+            // Keep the blast on the same side of the surface as the incoming projectile.
+            var beforeImpact = Math.Max(0, terrain - 0.03f / MathF.Sqrt(stepLength));
+            current = _previousPosition + step * beforeImpact;
+            _stopped = true;
+        }
         if (_shot.Gravity && current != _previousPosition)
         {
             var pose = (current.X, current.Y, current.Z);
@@ -101,11 +117,16 @@ internal sealed class EnemyProjectile
         _previousPosition = current;
         var reachedTarget = hit is not null;
         if (_shot.Blast > 0) hit = null;
-        return reachedTarget || travel >= 1 && now >= _firedAt + _shot.Fuse;
+        return reachedTarget || (_stopped || travel >= 1) && now >= _firedAt + _shot.Fuse;
     }
 
-    public bool InBlast((double X, double Y, double Z) position) => _shot.Blast > 0 &&
-        Vector3.DistanceSquared(PlayerPosition(position), _previousPosition) <= _shot.Blast * _shot.Blast;
+    public bool InBlast((double X, double Y, double Z) position)
+    {
+        if (_shot.Blast <= 0) return false;
+        var target = PlayerPosition(position);
+        return Vector3.DistanceSquared(target, _previousPosition) <= _shot.Blast * _shot.Blast &&
+            _collision.Trace(_previousPosition, target) == 1;
+    }
 
     private static Vector3 PlayerPosition((double X, double Y, double Z) position) =>
         new((float)position.X, (float)position.Y + PlayerCenter, (float)position.Z);

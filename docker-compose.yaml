@@ -1,0 +1,38 @@
+services:
+  zenith:
+    image: mcr.microsoft.com/dotnet/aspnet:8.0
+    network_mode: host
+    working_dir: /app
+    command: ["dotnet", "ZenithServer.dll"]
+    restart: unless-stopped
+    environment:
+      Zenith__PublicHost: example.com
+      Zenith__DataDirectory: /var/lib/zenith
+      Zenith__ClientUpdatesDirectory: /app/client-updates
+      Zenith__Http__BindAddress: "127.0.0.1"
+      Zenith__Http__HttpPort: "8888"
+      Zenith__Http__HttpsPort: "0"
+      Zenith__Http__ReverseProxyTls: "true"
+      Zenith__Auth__RequireLauncherSignIn: "true"
+      Zenith__ZenFabric__BindAddress: "0.0.0.0"
+      Zenith__ZenFabric__Port: "7777"
+      Zenith__Voice__Url: "${ZENITH_VOICE_URL:?Set ZENITH_VOICE_URL}"
+      Zenith__Voice__ApiKey: "${ZENITH_VOICE_API_KEY:?Set ZENITH_VOICE_API_KEY}"
+      Zenith__Voice__ApiSecret: "${ZENITH_VOICE_API_SECRET:?Set ZENITH_VOICE_API_SECRET}"
+    volumes:
+      - .:/app:ro
+      - ./data:/var/lib/zenith
+
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: "${ZENITH_VOICE_API_KEY:?Set ZENITH_VOICE_API_KEY}: ${ZENITH_VOICE_API_SECRET:?Set ZENITH_VOICE_API_SECRET}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        bind_addresses: ["127.0.0.1"]
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: true

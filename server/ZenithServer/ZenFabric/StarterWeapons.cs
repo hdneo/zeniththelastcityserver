@@ -26,6 +26,7 @@ internal static class StarterWeapons
     internal const float ChargedDrawPercent = 80;
     internal const int ArrowChargeMs = 2_000;
     internal const string AirChops = "godstone_airChops";
+    internal const string AirChopPrefab = "Projectile_AirChops";
     internal static readonly (int Slot, int Attachment, string ItemId, string Prefab)[] Grapples =
     [
         (19, 4, "hookshot_sport_variant_lefthand", "hookshot_sport_variant-lefthand"),
@@ -45,7 +46,7 @@ internal static class StarterWeapons
     private static readonly byte[] ProjectileDefaultsAfterOwner = Convert.FromHexString(
         "080000000000000000000900000a00000b00000c00010000803f0d00000e00000f0000");
 
-    public static byte[] Godstones()
+    public static byte[] Godstones(byte[] skillTree)
     {
         var w = new SchemaWriter();
         w.AddEmptyList(1); // Etherdisks
@@ -58,7 +59,7 @@ internal static class StarterWeapons
         });
         WriteCooldowns(w);
         w.AddStringList(4, [AirChops, "godstone_arrow_reimagined_base"]);
-        w.AddEmptyList(5); // Skill tree progress
+        w.WriteRaw(skillTree);
         return w.ToArray();
     }
 
@@ -199,7 +200,7 @@ internal static class StarterWeapons
         return
         [
             Prewarm(cast),
-            ..Physical("Projectile_AirChops", workerId, actorId, position, position),
+            ..Physical(AirChopPrefab, workerId, actorId, position, position),
             new(Projectile, projectile.ToArray()),
             TimeScale(),
         ];

@@ -30,6 +30,7 @@ public sealed class Account
     public AccountBan? Ban { get; set; }
     public int? LocalZennies { get; set; }
     public List<string> CosmeticItems { get; set; } = [];
+    public Dictionary<string, PlayerTitle> Titles { get; set; } = new(StringComparer.Ordinal);
 
     internal Account Copy()
     {
@@ -45,6 +46,7 @@ public sealed class Account
         copy.BlockedPlayerIds = [..BlockedPlayerIds];
         copy.ReportedPlayerIds = ReportedPlayerIds?.ToList();
         copy.CosmeticItems = [..CosmeticItems];
+        copy.Titles = new(Titles, StringComparer.Ordinal);
         return copy;
     }
 
@@ -71,13 +73,16 @@ public sealed class Account
         Ban = original.Ban;
         LocalZennies = original.LocalZennies;
         CosmeticItems = original.CosmeticItems;
+        Titles = original.Titles;
     }
 }
 
 public sealed record StoredCharacter(string Id, string Name, uint Type, uint Role, uint Gender,
     IReadOnlyDictionary<uint, string> Appearance)
 {
+    public string TitleId { get; init; } = "";
     public int Experience { get; init; }
+    public IReadOnlyDictionary<Guid, int> SkillRanks { get; init; } = new Dictionary<Guid, int>();
     public IReadOnlyList<StoredLootItem> LootInventory { get; init; } = [];
     public IReadOnlyList<int> ScrappedStarterSlots { get; init; } = [];
     public IReadOnlyDictionary<int, string> GearLocations { get; init; } = new Dictionary<int, string>();

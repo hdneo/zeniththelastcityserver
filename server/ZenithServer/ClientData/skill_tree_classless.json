@@ -1,0 +1,184 @@
+[
+  {"pointsRequired": 0, "graphId": "c6c2dfb1-b19f-4a2d-8079-97109bd43146", "group": "Basic", "levelCap": 100, "tree":
+    {"id": "", "root": true, "branches": [
+      {"id": "a6eb5a03-d547-4184-8424-ac70cc79d144", "split": true, "branches": [
+        {"id": "34578a12-c0cc-4bf3-a650-2699e3b02c76", "ability": "godstone_airChops", "startUnlocked": true, "branches": [
+          {"id": "f153dade-54ff-4586-8dac-490cc05c327b", "modifier": 5084, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76", "branches": [
+            {"id": "14ecc2f3-b4d8-4470-8ac8-600a8ee6c4cf", "modifier": 5025, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76", "branches": [
+              {"id": "a524c38f-bc87-4671-b00c-9d8a1d9443f6", "modifier": 5044, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"},
+              {"id": "9c214cfd-9027-4b55-a894-d0199101a114", "modifier": 5062, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"}
+            ]},
+            {"id": "f4d62705-de72-4962-b562-5386c266ea4f", "modifier": 5091, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76", "branches": [
+              {"id": "5ff8dc3e-637b-4805-9054-c13e49538bd7", "modifier": 5044, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"},
+              {"id": "8922d37a-0370-49e8-a160-ba1ca1d61068", "modifier": 5082, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"}
+            ]},
+            {"id": "baae8218-299a-4f6b-9c48-7ac908e993fd", "modifier": 5037, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76", "branches": [
+              {"id": "30d66b61-b7d2-4e33-bc55-961b2d22759b", "modifier": 5044, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"},
+              {"id": "fecbf60c-c839-4c59-83d0-6a6b88e8704e", "modifier": 5061, "targetItem": "godstone_airChops", "targetNode": "34578a12-c0cc-4bf3-a650-2699e3b02c76"}
+            ]}
+          ]}
+        ]},
+        {"id": "a0d1ac34-f892-4465-8c66-fca4d2ba647d", "ability": "godstone_arrow_reimagined_base", "startUnlocked": true, "branches": [
+          {"id": "a7a1bae8-24f8-4ea5-a0b9-176018a12d87", "modifier": 5076, "targetItem": "godstone_arrow_reimagined_base", "targetNode": "a0d1ac34-f892-4465-8c66-fca4d2ba647d", "branches": [
+            {"id": "0584fba6-fe80-43b3-83c5-bd678a020441", "ability": "godstone_arrow_reimagined_secondary_multi", "branches": [
+              {"id": "a2712621-97db-4996-bb7f-a09814c6f6af", "modifier": 5079, "targetItem": "godstone_arrow_reimagined_secondary_multi", "targetNode": "0584fba6-fe80-43b3-83c5-bd678a020441", "branches": [
+                {"id": "cf82af20-67cc-4a80-b7aa-f0385d65b05f", "modifier": 5071, "targetItem": "godstone_arrow_reimagined_secondary_multi", "targetNode": "0584fba6-fe80-43b3-83c5-bd678a020441", "branches": [
+                  {"id": "517c6017-1867-4426-8a6d-df9b1ca9e5ad", "ability": "godstone_weaponEnchantment"}
+                ]}
+              ]}
+            ]},
+            {"id": "3f1c5d28-5e00-431b-b9d1-b675948c8fc3", "ability": "godstone_cn_Invigorator_arrow", "branches": [
+              {"id": "a2712621-97db-4996-bb7f-a09814c6f6af", "modifier": 5079, "targetItem": "godstone_arrow_reimagined_secondary_multi", "targetNode": "0584fba6-fe80-43b3-83c5-bd678a020441", "branches": [
+                {"id": "cf82af20-67cc-4a80-b7aa-f0385d65b05f", "modifier": 5071, "targetItem": "godstone_arrow_reimagined_secondary_multi", "targetNode": "0584fba6-fe80-43b3-83c5-bd678a020441", "branches": [
+                  {"id": "517c6017-1867-4426-8a6d-df9b1ca9e5ad", "ability": "godstone_weaponEnchantment"}
+                ]}
+              ]}
+            ]}
+          ]}
+        ]}
+      ]}
+    ]}
+  },
+  {"pointsRequired": 2, "graphId": "f69e3b3c-0d50-4fb9-8807-b4c7a0ee630e", "group": "Core", "levelCap": 100, "tree":
+    {"id": "", "root": true, "branches": [
+      {"id": "94ed7065-5346-4c19-a471-da84412cd901", "split": true, "branches": [
+        {"id": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "ability": "godstone_pushing_magic", "branches": [
+          {"id": "752dd39c-e576-4029-bf9c-cee1dcd4a55c", "modifier": 5081, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+            {"id": "a13b4d18-a27c-4aad-ae3a-52643fca3872", "modifier": 5042, "allowMultiselect": true, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+              {"id": "4e50d67f-5bb7-41d8-9192-e7943c40dc32", "modifier": 5073, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                {"id": "7d8c6ee4-16e9-403e-a81c-3d94f04dfb36", "modifier": 5065, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                  {"id": "e178ee8d-f53d-4a75-a052-013d343ab025", "modifier": 5064, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c"}
+                ]},
+                {"id": "e9ec9609-dfab-4fe2-8066-c3c706b913fe", "modifier": 5045, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                  {"id": "e178ee8d-f53d-4a75-a052-013d343ab025", "modifier": 5064, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c"}
+                ]}
+              ]}
+            ]},
+            {"id": "fa7a1e52-112f-4d63-ab0c-bed489da6cc2", "modifier": 5043, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+              {"id": "0804334a-0498-4e20-a400-a3a5a48bc5c1", "modifier": 5074, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                {"id": "47ac97f6-e03b-48db-908e-38080167139a", "modifier": 5066, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                  {"id": "9e2c4cf2-e4b1-4fd6-b9e7-784f6e09e7d4", "modifier": 5063, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c"}
+                ]},
+                {"id": "c68efa73-aa03-4547-8d2d-14e3b514dfdd", "modifier": 5065, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c", "branches": [
+                  {"id": "9e2c4cf2-e4b1-4fd6-b9e7-784f6e09e7d4", "modifier": 5063, "targetItem": "godstone_pushing_magic", "targetNode": "5760aec2-c42b-4b11-b82d-29a16dd2a21c"}
+                ]}
+              ]}
+            ]}
+          ]}
+        ]},
+        {"id": "b3abb8f7-a29f-4b77-a536-839c089f1145", "ability": "godstone_throwable_magic", "branches": [
+          {"id": "987533f4-3f3c-4658-8485-b857049d2a2d", "modifier": 5073, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+            {"id": "9e80f4f7-c8f4-4c03-b533-40960215b70d", "modifier": 5030, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+              {"id": "9b6e7609-1be8-4377-bce6-ee7a8dd21def", "modifier": 5075, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "3e646e79-7adf-40e6-a496-e1f8a02bb585", "modifier": 5060, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]},
+              {"id": "f05e7d58-e0df-4985-82b7-9656f76038b9", "modifier": 5074, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "3e646e79-7adf-40e6-a496-e1f8a02bb585", "modifier": 5060, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]}
+            ]},
+            {"id": "a038bd24-2141-4cd0-b19d-bb437d6bb32b", "modifier": 5040, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+              {"id": "6055cee6-229b-40ca-8962-abf402b18037", "modifier": 5076, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "15efe9ea-2fec-496a-a47b-665857e1c320", "modifier": 5072, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]},
+              {"id": "3b7790db-5053-47e9-9a6e-77f6c2bf6a0e", "modifier": 5047, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "15efe9ea-2fec-496a-a47b-665857e1c320", "modifier": 5072, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]}
+            ]},
+            {"id": "5950b82b-61f7-4ecb-ba2a-acc007014067", "modifier": 5090, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+              {"id": "1a51cce6-6047-4f7b-aa6f-4380ee855545", "modifier": 5065, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "98380d2e-6791-419e-9304-f06d2b4d3e42", "modifier": 5068, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]},
+              {"id": "7cc1b2c9-5d56-4af1-b132-7230538f7311", "modifier": 5073, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145", "branches": [
+                {"id": "98380d2e-6791-419e-9304-f06d2b4d3e42", "modifier": 5068, "targetItem": "godstone_throwable_magic", "targetNode": "b3abb8f7-a29f-4b77-a536-839c089f1145"}
+              ]}
+            ]}
+          ]}
+        ]},
+        {"id": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "ability": "godstone_piercing_magic", "branches": [
+          {"id": "9122fb9d-56a0-49c5-a23b-90823e18a0aa", "modifier": 5081, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+            {"id": "b5be85a6-475c-4b3f-abb0-7f8809ed7c61", "modifier": 5034, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+              {"id": "c3b1a456-dfdd-4ea3-b0f7-ce2e64e8a259", "modifier": 5022, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+                {"id": "f2457bff-cae6-4984-93b1-9f25eab93f5c", "modifier": 5069, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"},
+                {"id": "a348a085-93f9-47ba-9685-d74140d5ab87", "modifier": 5068, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"}
+              ]}
+            ]},
+            {"id": "9b166f6a-e7fc-44dd-bf70-7e12bcd47b1b", "modifier": 5041, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+              {"id": "23baceec-6657-43d7-9f29-e4252dece0de", "modifier": 5031, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+                {"id": "364e4fc8-989e-44a2-b00c-47a28cc3d7ea", "modifier": 5067, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"},
+                {"id": "3427eda3-c60d-43ad-8cc6-adc0563dd529", "modifier": 5070, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"}
+              ]}
+            ]},
+            {"id": "bc035e25-e7de-4478-a582-7bf401634d2f", "modifier": 5092, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+              {"id": "e4e9ec0c-6d3b-47f4-af5f-eea2f177cc0d", "modifier": 5031, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1", "branches": [
+                {"id": "1782ca4e-58ec-4fac-b391-f0a49b95fffb", "modifier": 5082, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"},
+                {"id": "78630819-022f-486f-aad3-9e97abbf8499", "modifier": 5062, "targetItem": "godstone_piercing_magic", "targetNode": "8de1d87e-88bb-4f35-8311-016cfbc16ab1"}
+              ]}
+            ]}
+          ]}
+        ]}
+      ]}
+    ]}
+  },
+  {"pointsRequired": 5, "graphId": "e1d1e2d7-62fa-49f3-9387-efbcdaa72c3b", "group": "Utility", "levelCap": 100, "tree":
+    {"id": "", "root": true, "branches": [
+      {"id": "007ae369-a928-41f5-a6bc-c4e163b34fae", "split": true, "branches": [
+        {"id": "c73cb699-3225-4310-b054-8f1a5d3bb231", "ability": "godstone_utility_heal", "branches": [
+          {"id": "9b74a8c0-a68d-4202-b379-68eda049dc18", "modifier": 5077, "targetItem": "godstone_utility_heal", "targetNode": "c73cb699-3225-4310-b054-8f1a5d3bb231", "branches": [
+            {"id": "355a7922-bc6e-49b0-9365-28ab3600dd0b", "modifier": 5051, "allowMultiselect": true, "targetItem": "godstone_utility_heal", "targetNode": "c73cb699-3225-4310-b054-8f1a5d3bb231", "branches": [
+              {"id": "0619f3fb-585a-4a99-96fe-47bd0890d5cd", "modifier": 5049, "targetItem": "godstone_utility_heal", "targetNode": "c73cb699-3225-4310-b054-8f1a5d3bb231"}
+            ]},
+            {"id": "b8a61d84-d58f-42fd-b46d-c546f7a12d20", "modifier": 5078, "targetItem": "godstone_utility_heal", "targetNode": "c73cb699-3225-4310-b054-8f1a5d3bb231", "branches": [
+              {"id": "0619f3fb-585a-4a99-96fe-47bd0890d5cd", "modifier": 5049, "targetItem": "godstone_utility_heal", "targetNode": "c73cb699-3225-4310-b054-8f1a5d3bb231"}
+            ]}
+          ]}
+        ]},
+        {"id": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38", "ability": "godstone_utility_defense", "branches": [
+          {"id": "a51dce6a-40a1-45c3-aad9-ec2e048fed25", "modifier": 5074, "targetItem": "godstone_utility_defense", "targetNode": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38", "branches": [
+            {"id": "13edf7a2-c681-4968-8aa1-88bb4cb86d8e", "modifier": 5052, "allowMultiselect": true, "targetItem": "godstone_utility_defense", "targetNode": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38", "branches": [
+              {"id": "cc257a28-fa7b-41f9-9494-bc080b0f8017", "modifier": 5048, "targetItem": "godstone_utility_defense", "targetNode": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38"}
+            ]},
+            {"id": "8f28c564-d734-4ec6-be45-5fca07004efa", "modifier": 5081, "targetItem": "godstone_utility_defense", "targetNode": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38", "branches": [
+              {"id": "cc257a28-fa7b-41f9-9494-bc080b0f8017", "modifier": 5048, "targetItem": "godstone_utility_defense", "targetNode": "ad1e69a5-1e07-4ec3-a33c-39c66ad3fd38"}
+            ]}
+          ]}
+        ]},
+        {"id": "8165110a-ecd9-412c-aa5e-b5c06e62bee4", "ability": "godstone_utility_ap", "branches": [
+          {"id": "a86a6e74-ace7-402e-9bfb-d1598e6bc888", "modifier": 5076, "targetItem": "godstone_utility_ap", "targetNode": "8165110a-ecd9-412c-aa5e-b5c06e62bee4", "branches": [
+            {"id": "b11732f6-24ea-4aa9-9c17-2e63551534cb", "modifier": 5047, "allowMultiselect": true, "targetItem": "godstone_utility_ap", "targetNode": "8165110a-ecd9-412c-aa5e-b5c06e62bee4", "branches": [
+              {"id": "4e0aace0-7b94-4f5c-8e29-b7852b43a441", "modifier": 5050, "targetItem": "godstone_utility_ap", "targetNode": "8165110a-ecd9-412c-aa5e-b5c06e62bee4"}
+            ]},
+            {"id": "d61fa989-73ba-420b-a3b3-905b4902ee8b", "modifier": 5081, "targetItem": "godstone_utility_ap", "targetNode": "8165110a-ecd9-412c-aa5e-b5c06e62bee4", "branches": [
+              {"id": "4e0aace0-7b94-4f5c-8e29-b7852b43a441", "modifier": 5050, "targetItem": "godstone_utility_ap", "targetNode": "8165110a-ecd9-412c-aa5e-b5c06e62bee4"}
+            ]}
+          ]}
+        ]}
+      ]}
+    ]}
+  },
+  {"pointsRequired": 9, "graphId": "b92604ac-7c23-475e-9a3d-4d984e6b8d85", "group": "Ultimate", "levelCap": 100, "tree":
+    {"id": "", "root": true, "branches": [
+      {"id": "5b741fe0-566a-4d8e-87de-68e592bfbaa8", "split": true, "branches": [
+        {"id": "ce8f6a70-bab3-4152-bbb1-2bde39412e43", "ability": "godstone_ultimate_godlike", "branches": [
+          {"id": "da62e82c-4b29-4aef-a186-3148cfb4e4f8", "modifier": 5076, "allowMultiselect": true, "targetItem": "godstone_ultimate_godlike", "targetNode": "ce8f6a70-bab3-4152-bbb1-2bde39412e43", "branches": [
+            {"id": "c88468e5-564f-4a61-b1f7-f4b3f5400f73", "modifier": 5081, "targetItem": "godstone_ultimate_godlike", "targetNode": "ce8f6a70-bab3-4152-bbb1-2bde39412e43", "branches": [
+              {"id": "8d46b7b0-43b3-401f-a28a-68a2ef09ad25", "modifier": 5059, "targetItem": "godstone_ultimate_godlike", "targetNode": "ce8f6a70-bab3-4152-bbb1-2bde39412e43"}
+            ]},
+            {"id": "c178fc16-d623-492b-b929-e2e441efd17e", "modifier": 5082, "targetItem": "godstone_ultimate_godlike", "targetNode": "ce8f6a70-bab3-4152-bbb1-2bde39412e43", "branches": [
+              {"id": "8d46b7b0-43b3-401f-a28a-68a2ef09ad25", "modifier": 5059, "targetItem": "godstone_ultimate_godlike", "targetNode": "ce8f6a70-bab3-4152-bbb1-2bde39412e43"}
+            ]}
+          ]}
+        ]},
+        {"id": "67a35336-c3a6-4790-991d-3ead54893d6b", "ability": "godstone_ultimate_angelicaura", "branches": [
+          {"id": "b28b08bf-5876-424d-b312-14ac322203fe", "modifier": 5077, "allowMultiselect": true, "targetItem": "godstone_ultimate_angelicaura", "targetNode": "67a35336-c3a6-4790-991d-3ead54893d6b", "branches": [
+            {"id": "b1a1fdd1-2f75-40ed-a216-7319094cfd52", "modifier": 5081, "targetItem": "godstone_ultimate_angelicaura", "targetNode": "67a35336-c3a6-4790-991d-3ead54893d6b", "branches": [
+              {"id": "7129f731-bc59-499e-97b8-4d78c36302d8", "modifier": 5053, "targetItem": "godstone_ultimate_angelicaura", "targetNode": "67a35336-c3a6-4790-991d-3ead54893d6b"}
+            ]},
+            {"id": "8ea01f0b-617c-4b4a-8b4c-5d9f7a4ca804", "modifier": 5083, "targetItem": "godstone_ultimate_angelicaura", "targetNode": "67a35336-c3a6-4790-991d-3ead54893d6b", "branches": [
+              {"id": "7129f731-bc59-499e-97b8-4d78c36302d8", "modifier": 5053, "targetItem": "godstone_ultimate_angelicaura", "targetNode": "67a35336-c3a6-4790-991d-3ead54893d6b"}
+            ]}
+          ]}
+        ]}
+      ]}
+    ]}
+  }
+]

@@ -14,6 +14,7 @@ public interface IGameLogic
     void OnWorkerReady(ZenFabricRuntime rt, WorkerConnection worker);
     void OnWorkerDisconnected(ZenFabricRuntime rt, WorkerConnection worker);
     void OnComponentUpdate(ZenFabricRuntime rt, WorkerConnection worker, ComponentUpdateOp update);
+    bool TryCreateEntity(ZenFabricRuntime rt, WorkerConnection caller, CreateEntityRequestOp request) => false;
     /// <summary>true = command was handled (a response must have been sent).</summary>
     bool TryHandleCommand(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp request);
     void Tick(ZenFabricRuntime rt);
@@ -80,6 +81,9 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
     public void OnComponentUpdate(ZenFabricRuntime rt, WorkerConnection worker, ComponentUpdateOp update) =>
         characters.OnMovement(rt, worker, update);
 
+    public bool TryCreateEntity(ZenFabricRuntime rt, WorkerConnection caller, CreateEntityRequestOp request) =>
+        characters.TryCreateDepletedAirChop(rt, caller, request);
+
     public bool TryHandleCommand(ZenFabricRuntime rt, WorkerConnection caller, CommandRequestOp req)
     {
         var e = rt.Entities.Get(req.EntityId);
@@ -132,6 +136,9 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
             case (Ids.ActorStatsComponent, 15) when e.VisibleToWorker == caller.WorkerEntityId:
             case (StarterWeapons.Godstone, 9) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.TryStarterAbility(rt, caller, req, e);
+            case (StarterWeapons.Godstone, CharacterSkillTree.Unlock or CharacterSkillTree.LevelUp
+                or CharacterSkillTree.Reset or CharacterSkillTree.LevelDown) when e.VisibleToWorker == caller.WorkerEntityId:
+                return characters.HandleSkillTree(rt, caller, req, e);
             case (StarterWeapons.Projectile, 3) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleProjectileHit(rt, caller, req, e);
             case (StarterWeapons.Projectile, 4) when e.VisibleToWorker == caller.WorkerEntityId:
@@ -140,6 +147,9 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.CharacterCredentialsComponent, 2) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleSocialCommand(rt, caller, req, e);
+            case (Ids.CharacterCredentialsComponent, NameplateCommands.GetAvailableTitles):
+            case (Ids.PlayerWorldPersistenceComponent, NameplateCommands.SetTitle):
+                return characters.HandleNameplateCommand(rt, caller, req, e);
             case (Ids.PlayerWorldComponent, 2 or 4 or 10 or WorldEntry.LeaveReimaginedSession) when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.TeleportComponent, 1 or 3 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.TryHandleWorldEntry(rt, caller, req, e);

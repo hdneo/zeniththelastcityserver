@@ -11,11 +11,12 @@ using ZenithServer.Accounts;
 
 namespace ZenithServer.Http;
 
-internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
+internal sealed partial class LauncherAccess(IPEndPoint? httpsListener)
 {
     internal const string CertificatePath = "/api/launcher/certificate";
+    private const string SessionHeader = "X-Zenith-Session";
 
-    private readonly IPEndPoint _relayTarget = new(httpsListener.Address switch
+    private readonly IPEndPoint? _relayTarget = httpsListener is null ? null : new(httpsListener.Address switch
     {
         var address when address.Equals(IPAddress.Any) => IPAddress.Loopback,
         var address when address.Equals(IPAddress.IPv6Any) => IPAddress.IPv6Loopback,
@@ -36,9 +37,12 @@ internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
         });
     }
 
-    public void Map(WebApplication app)
+    public void Map(WebApplication app, bool usePublicApi, bool voiceEnabled, bool modUpdatesEnabled)
     {
-        app.UseWebSockets();
+        var accounts = app.Services.GetRequiredService<AccountStore>();
+        var sessions = app.Services.GetRequiredService<IMemoryCache>();
+        var directApiSession = _relayTarget is null;
+        if (!directApiSession) app.UseWebSockets();
         app.Use(async (ctx, next) =>
         {
             var path = ctx.Request.Path;
@@ -49,8 +53,18 @@ internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
             }
             var launcherRoute = path.Equals("/api/launcher/session", StringComparison.OrdinalIgnoreCase) ||
                                 path.Equals("/api/launcher/register", StringComparison.OrdinalIgnoreCase) ||
-                                path.Equals(CertificatePath, StringComparison.OrdinalIgnoreCase) ||
-                                path.Equals("/api/launcher/tunnel", StringComparison.OrdinalIgnoreCase);
+                                path.Equals("/api/launcher/config", StringComparison.OrdinalIgnoreCase) ||
+                                (!directApiSession && (path.Equals(CertificatePath, StringComparison.OrdinalIgnoreCase) ||
+                                    path.Equals("/api/launcher/tunnel", StringComparison.OrdinalIgnoreCase))) ||
+                                (modUpdatesEnabled && path.StartsWithSegments(ClientModUpdates.Route, StringComparison.OrdinalIgnoreCase));
+            if (directApiSession && ctx.Request.IsHttps && !path.StartsWithSegments("/api/launcher", StringComparison.OrdinalIgnoreCase) &&
+                ctx.Request.Headers.TryGetValue(SessionHeader, out var session) && session.Count == 1 &&
+                session[0] is { Length: 43 } token && sessions.TryGetValue<Account>(token, out var player) && player is not null)
+            {
+                ctx.Features.Set(new LauncherIdentity(player));
+                ctx.Request.Headers.Remove(SessionHeader);
+                ctx.Response.Headers.CacheControl = "private, no-store";
+            }
             if (ctx.Request.IsHttps && (GetAccount(ctx) is not { } account
                     ? launcherRoute
                     : !AccountStore.IsBanned(account) && !path.StartsWithSegments("/api/launcher", StringComparison.OrdinalIgnoreCase)))
@@ -62,8 +76,11 @@ internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
         });
         app.UseRateLimiter();
 
-        var accounts = app.Services.GetRequiredService<AccountStore>();
-        var sessions = app.Services.GetRequiredService<IMemoryCache>();
+        app.MapGet("/api/launcher/config", (HttpContext ctx) =>
+        {
+            ctx.Response.Headers.CacheControl = "no-store";
+            return Results.Json(new { usePublicApi, voiceEnabled, modUpdatesEnabled, directApiSession });
+        });
 
         app.MapPost("/api/launcher/register", [RequestSizeLimit(8192)] (Credentials credentials) =>
         {
@@ -97,6 +114,8 @@ internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
             return Results.Json(new { token });
         }).RequireRateLimiting("launcher-sign-in");
 
+        if (_relayTarget is not { } relayTarget) return;
+
         app.MapGet("/api/launcher/tunnel", async (HttpContext ctx) =>
         {
             var bearer = ctx.Request.Headers.Authorization.ToString();
@@ -112,8 +131,8 @@ internal sealed partial class LauncherAccess(IPEndPoint httpsListener)
                 return;
             }
 
-            using var relay = new TcpClient(_relayTarget.AddressFamily);
-            await relay.ConnectAsync(_relayTarget.Address, _relayTarget.Port, ctx.RequestAborted);
+            using var relay = new TcpClient(relayTarget.AddressFamily);
+            await relay.ConnectAsync(relayTarget.Address, relayTarget.Port, ctx.RequestAborted);
             var connection = ((IPEndPoint)relay.Client.RemoteEndPoint!, (IPEndPoint)relay.Client.LocalEndPoint!);
             if (!_connections.TryAdd(connection, account))
             {

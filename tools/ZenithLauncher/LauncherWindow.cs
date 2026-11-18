@@ -4,14 +4,13 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 
 namespace ZenithLauncher;
 
 internal sealed class LauncherWindow : Form
 {
-    private const string GameExecutable = "UnityClient@Windows.exe";
+    private const string GameExecutable = GameModInstaller.GameExecutable;
     private static readonly HttpClient Http = new(new HttpClientHandler { AllowAutoRedirect = false })
     {
         Timeout = TimeSpan.FromSeconds(15),
@@ -23,13 +22,12 @@ internal sealed class LauncherWindow : Form
     private readonly TextBox _password = new() { AccessibleName = "Password", UseSystemPasswordChar = true, MaxLength = 1024 };
     private readonly CheckBox _rememberPassword = new() { Text = "&Remember password", AutoSize = true };
     private readonly Button _browse = new() { Text = "&Browse…" };
-    private readonly Button _installCertificate = new() { Text = "&Install server certificate…" };
-    private readonly Button _removeCertificate = new() { Text = "Remove server cer&tificate…" };
+    private readonly Button _updateMod = new() { Text = "&Install or update mod" };
     private readonly Button _createAccount = new() { Text = "&Create account…" };
     private readonly Button _play = new() { Text = "&Play" };
     private readonly Label _status = new() { AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+    private readonly HashSet<string> _trustedModSources;
     private byte[]? _savedPassword;
-    private readonly List<InstalledServerCertificate> _installedCertificates;
     private bool _busy;
 
     public LauncherWindow()
@@ -41,10 +39,10 @@ internal sealed class LauncherWindow : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(500, 269);
+        ClientSize = new Size(500, 253);
 
         var settings = LauncherSettings.Load();
-        _installedCertificates = [.. settings?.InstalledCertificates ?? []];
+        _trustedModSources = new HashSet<string>(settings?.TrustedModSources ?? [], StringComparer.OrdinalIgnoreCase);
         _game.Text = settings?.Game ?? FindGame();
         _server.Text = settings?.Server ?? "127.0.0.1";
         _username.Text = settings?.Username ?? "";
@@ -62,18 +60,16 @@ internal sealed class LauncherWindow : Form
         AddField("&Username", _username, 80, 406);
         AddField("Pass&word", _password, 113, 406);
         _rememberPassword.Location = new Point(82, 140);
-        _status.SetBounds(12, 163, 476, 27);
-        _installCertificate.SetBounds(12, 195, 176, 27);
-        _removeCertificate.SetBounds(198, 195, 185, 27);
-        _createAccount.SetBounds(258, 230, 130, 27);
-        _play.SetBounds(398, 230, 90, 27);
-        Controls.AddRange([_rememberPassword, _status, _installCertificate, _removeCertificate, _createAccount, _play]);
+        _status.SetBounds(12, 163, 476, 45);
+        _updateMod.SetBounds(12, 213, 175, 27);
+        _createAccount.SetBounds(258, 213, 130, 27);
+        _play.SetBounds(398, 213, 90, 27);
+        Controls.AddRange([_rememberPassword, _status, _updateMod, _createAccount, _play]);
         AcceptButton = _play;
 
         _browse.Click += (_, _) => Browse();
-        _installCertificate.Click += async (_, _) => await InstallCertificateAsync();
-        _removeCertificate.Click += async (_, _) => await RemoveCertificatesAsync();
         _createAccount.Click += (_, _) => CreateAccount();
+        _updateMod.Click += async (_, _) => await UpdateModAsync();
         _play.Click += async (_, _) => await PlayAsync();
         _server.TextChanged += (_, _) =>
         {
@@ -124,219 +120,6 @@ internal sealed class LauncherWindow : Form
         _play.Focus();
     }
 
-    private async Task InstallCertificateAsync()
-    {
-        if (_busy || ReadServer() is not { } server) return;
-
-        SetBusy(true);
-        _status.Text = "Getting server certificate…";
-        try
-        {
-            using var certificate = await DownloadCertificateAsync(server) ?? await ChooseCertificateAsync(server);
-            if (certificate is null)
-            {
-                _status.Text = "Certificate installation cancelled.";
-                return;
-            }
-
-            using var roots = new X509Store(StoreName.Root, StoreLocation.CurrentUser);
-            roots.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-            var fingerprint = certificate.GetCertHashString(HashAlgorithmName.SHA256);
-            using var alreadyInstalled = ServerCertificate.FindInstalled(roots, fingerprint);
-            if (alreadyInstalled is not null)
-            {
-                _status.Text = "This certificate is already installed.";
-                return;
-            }
-            roots.Close();
-
-            var answer = MessageBox.Show(this,
-                $"Trust this CA for {server.Authority}?\r\n\r\n{certificate.Subject}\r\nSHA-256: {fingerprint}\r\n\r\n" +
-                "Compare this fingerprint with the one provided by your server operator. " +
-                "Windows apps that use your account’s trust store could trust certificates issued by this CA for any website.",
-                "Install server certificate", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
-            if (answer != DialogResult.Yes)
-            {
-                _status.Text = "Certificate installation cancelled.";
-                return;
-            }
-
-            roots.Open(OpenFlags.ReadWrite | OpenFlags.OpenExistingOnly);
-            using var installedWhileConfirming = ServerCertificate.FindInstalled(roots, fingerprint);
-            if (installedWhileConfirming is not null)
-            {
-                _status.Text = "This certificate is already installed.";
-                return;
-            }
-
-            roots.Add(certificate);
-            using var added = ServerCertificate.FindInstalled(roots, fingerprint);
-            if (added is null)
-            {
-                _status.Text = "Windows did not install the certificate.";
-                return;
-            }
-
-            var entry = new InstalledServerCertificate(server.Authority, fingerprint);
-            _installedCertificates.RemoveAll(item => item.Sha256 == fingerprint);
-            _installedCertificates.Add(entry);
-            if (!SavePreferences())
-            {
-                roots.Remove(added);
-                _installedCertificates.Remove(entry);
-                _status.Text = "Settings could not be saved. Certificate installation was undone.";
-                return;
-            }
-            _status.Text = "Certificate installed for your Windows account.";
-        }
-        catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
-        {
-            _status.Text = "Could not install this CA certificate.";
-            MessageBox.Show(this, ex.Message, "Install server certificate", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-        finally
-        {
-            SetBusy(false);
-        }
-    }
-
-    private async Task RemoveCertificatesAsync()
-    {
-        if (_busy || ReadServer() is not { } server) return;
-
-        SetBusy(true);
-        _status.Text = "Checking server certificate…";
-        try
-        {
-            using var roots = new X509Store(StoreName.Root, StoreLocation.CurrentUser);
-            roots.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-            var fingerprints = _installedCertificates
-                .Where(item => item is not null && string.Equals(item.Server, server.Authority, StringComparison.OrdinalIgnoreCase))
-                .Select(item => item.Sha256)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Where(fingerprint =>
-                {
-                    using var installed = ServerCertificate.FindInstalled(roots, fingerprint);
-                    return installed is not null;
-                })
-                .ToArray();
-            if (fingerprints.Length == 0)
-            {
-                // Earlier builds and manual installs can leave a trusted CA without a launcher record.
-                using var certificate = await DownloadCertificateAsync(server) ?? await ChooseCertificateAsync(server);
-                if (certificate is null)
-                {
-                    _status.Text = "Certificate removal cancelled.";
-                    return;
-                }
-                fingerprints = [certificate.GetCertHashString(HashAlgorithmName.SHA256)];
-            }
-
-            using var machineRoots = new X509Store(StoreName.Root, StoreLocation.LocalMachine);
-            machineRoots.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-            var removable = new List<string>();
-            var machineCopyFound = false;
-            foreach (var fingerprint in fingerprints)
-            {
-                using var machineCopy = ServerCertificate.FindInstalled(machineRoots, fingerprint);
-                if (machineCopy is not null)
-                {
-                    machineCopyFound = true;
-                    continue;
-                }
-
-                using var installed = ServerCertificate.FindInstalled(roots, fingerprint);
-                if (installed is not null) removable.Add(fingerprint);
-            }
-            if (removable.Count == 0)
-            {
-                _status.Text = machineCopyFound
-                    ? "Certificate is trusted machine-wide. Use Windows Certificate Manager."
-                    : "No matching certificate is installed for your Windows account.";
-                return;
-            }
-
-            var answer = MessageBox.Show(this,
-                $"Remove the CA certificates for {server.Authority} from your Windows account?\r\n\r\n" +
-                $"SHA-256 fingerprints:\r\n{string.Join("\r\n", removable)}\r\n\r\n" +
-                "This can also affect other apps or servers that use the same certificates.",
-                "Remove server certificates", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
-            if (answer != DialogResult.Yes)
-            {
-                _status.Text = "Certificate removal cancelled.";
-                return;
-            }
-
-            roots.Close();
-            roots.Open(OpenFlags.ReadWrite | OpenFlags.OpenExistingOnly);
-            var removalBlocked = false;
-            foreach (var fingerprint in removable)
-            {
-                using var machineCopy = ServerCertificate.FindInstalled(machineRoots, fingerprint);
-                if (machineCopy is not null)
-                {
-                    machineCopyFound = true;
-                    continue;
-                }
-
-                using var installed = ServerCertificate.FindInstalled(roots, fingerprint);
-                if (installed is not null) roots.Remove(installed);
-                using var remaining = ServerCertificate.FindInstalled(roots, fingerprint);
-                if (remaining is not null)
-                {
-                    removalBlocked = true;
-                    continue;
-                }
-                _installedCertificates.RemoveAll(item => item is not null &&
-                    string.Equals(item.Sha256, fingerprint, StringComparison.OrdinalIgnoreCase));
-            }
-            _status.Text = !SavePreferences() ? "Could not update launcher settings."
-                : removalBlocked ? "Windows kept a certificate in the trust store."
-                : machineCopyFound ? "A machine-wide certificate is still trusted."
-                : "Server certificates removed from your Windows account.";
-        }
-        catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
-        {
-            SavePreferences();
-            _status.Text = "Could not remove the server certificate.";
-            MessageBox.Show(this, ex.Message, "Remove server certificates", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-        finally
-        {
-            SetBusy(false);
-        }
-    }
-
-    private static async Task<X509Certificate2?> DownloadCertificateAsync(Uri server)
-    {
-        using var timeout = new CancellationTokenSource(Http.Timeout);
-        try
-        {
-            using var response = await Http.GetAsync(new Uri(server, "/api/launcher/certificate"),
-                HttpCompletionOption.ResponseHeadersRead, timeout.Token);
-            if (!response.IsSuccessStatusCode || response.Content.Headers.ContentType?.MediaType != "application/pkix-cert")
-                return null;
-
-            await using var stream = await response.Content.ReadAsStreamAsync(timeout.Token);
-            return await ServerCertificate.ReadAsync(stream, timeout.Token);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException) { return null; }
-    }
-
-    private async Task<X509Certificate2?> ChooseCertificateAsync(Uri server)
-    {
-        using var picker = new OpenFileDialog
-        {
-            Title = $"Select the public .cer from {server.Authority}",
-            Filter = "Certificate (*.cer)|*.cer",
-            FileName = "zenith-local-ca.cer",
-        };
-        if (picker.ShowDialog(this) != DialogResult.OK) return null;
-
-        await using var stream = File.OpenRead(picker.FileName);
-        return await ServerCertificate.ReadAsync(stream);
-    }
-
     private Uri? ReadServer()
     {
         var address = _server.Text.Trim();
@@ -350,46 +133,20 @@ internal sealed class LauncherWindow : Form
         return null;
     }
 
-    private async Task<bool> CheckServerCertificateAsync(Uri server)
+    private string? ReadGame()
     {
-        _status.Text = "Checking server certificate…";
-        try
-        {
-            using var certificate = await DownloadCertificateAsync(server) ?? await ChooseCertificateAsync(server);
-            if (certificate is null)
-            {
-                _status.Text = "Could not check the certificate. Use Install server certificate.";
-                return false;
-            }
+        var game = _game.Text.Trim().Trim('"');
+        if (File.Exists(game) && Path.GetExtension(game).Equals(".exe", StringComparison.OrdinalIgnoreCase))
+            return Path.GetFullPath(game);
 
-            using var roots = new X509Store(StoreName.Root, StoreLocation.CurrentUser);
-            roots.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-            using var installed = ServerCertificate.FindInstalled(roots, certificate.GetCertHashString(HashAlgorithmName.SHA256));
-            if (installed is not null) return true;
-
-            _status.Text = "Server certificate missing. Select Install server certificate.";
-            return false;
-        }
-        catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
-        {
-            _status.Text = "Could not verify the server certificate.";
-            return false;
-        }
+        _status.Text = "Choose the Zenith game executable.";
+        _game.Focus();
+        return null;
     }
 
     private async Task PlayAsync()
     {
-        if (_busy) return;
-
-        var game = _game.Text.Trim().Trim('"');
-        if (!File.Exists(game) || !Path.GetExtension(game).Equals(".exe", StringComparison.OrdinalIgnoreCase))
-        {
-            _status.Text = "Choose the Zenith game executable.";
-            _game.Focus();
-            return;
-        }
-
-        if (ReadServer() is not { } server) return;
+        if (_busy || ReadGame() is not { } game || ReadServer() is not { } server) return;
 
         var username = _username.Text.Trim();
         var password = _password.Text;
@@ -403,11 +160,20 @@ internal sealed class LauncherWindow : Form
         SetBusy(true);
         try
         {
-            if (!await CheckServerCertificateAsync(server)) return;
+            _status.Text = "Connecting to server…";
+            var configuration = await ReadConfigurationAsync(server);
+            var usePublicApi = configuration?.UsePublicApi == true;
+            var directApiSession = configuration is { UsePublicApi: true, DirectApiSession: true };
 
-            _password.Clear();
-            game = Path.GetFullPath(game);
             _game.Text = game;
+            var gameDirectory = Path.GetDirectoryName(game)!;
+            if (usePublicApi && username.Length == 0)
+            {
+                _status.Text = "This server requires launcher sign-in.";
+                _username.Focus();
+                return;
+            }
+            _password.Clear();
             string? token = null;
             var settingsSaved = true;
             if (username.Length != 0)
@@ -437,18 +203,38 @@ internal sealed class LauncherWindow : Form
                 password = "";
             }
 
+            using var gameLock = usePublicApi ? GameModInstaller.LockGame(game) : null;
+            if (usePublicApi)
+            {
+                var release = await GetTrustedReleaseAsync(server, configuration!.ModUpdatesEnabled, directApiSession);
+                await InstallModAsync(game, server, release, directApiSession);
+            }
+
             _status.Text = "Starting Zenith…";
-            await using var proxy = new ClientProxy(server, Http, token);
-            var proxyAddress = proxy.Start();
+            await using var proxy = directApiSession ? null : new ClientProxy(server, Http, token, usePublicApi);
             var start = new ProcessStartInfo(game)
             {
                 UseShellExecute = false,
-                WorkingDirectory = Path.GetDirectoryName(game)!,
+                WorkingDirectory = gameDirectory,
             };
-            start.Environment["HTTPS_PROXY"] = proxyAddress.AbsoluteUri.TrimEnd('/');
-            start.Environment["NO_PROXY"] = "";
+            if (proxy is not null)
+            {
+                start.Environment["HTTPS_PROXY"] = proxy.Start().AbsoluteUri.TrimEnd('/');
+                start.Environment["NO_PROXY"] = "";
+            }
+            start.Environment.Remove("ZENITH_API_ORIGIN");
+            start.Environment.Remove("ZENITH_VOICE_ENABLED");
+            start.Environment.Remove("ZENITH_API_SESSION");
+            if (usePublicApi)
+            {
+                start.Environment["ZENITH_API_ORIGIN"] = server.GetLeftPart(UriPartial.Authority);
+                if (directApiSession) start.Environment["ZENITH_API_SESSION"] = token!;
+                if (configuration!.VoiceEnabled)
+                    start.Environment["ZENITH_VOICE_ENABLED"] = "1";
+            }
 
             using var process = Process.Start(start) ?? throw new InvalidOperationException("Zenith did not start.");
+            gameLock?.Dispose();
             if (username.Length == 0) settingsSaved = SavePreferences();
             _status.Text = settingsSaved
                 ? "Game running."
@@ -458,13 +244,18 @@ internal sealed class LauncherWindow : Form
         }
         catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.SecureConnectionError)
         {
-            _status.Text = "HTTPS certificate error. Use Install server certificate.";
+            _status.Text = "Windows could not verify the HTTPS certificate. Check the server hostname.";
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode is { } statusCode)
+        {
+            _status.Text = $"The server returned HTTP {(int)statusCode}. Try again once the server is available.";
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
             _status.Text = "Could not sign in over HTTPS.";
         }
-        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or SocketException or IOException)
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or SocketException or IOException or
+            UnauthorizedAccessException or InvalidDataException or BadImageFormatException)
         {
             _status.Text = $"Could not start Zenith. {ex.Message}";
         }
@@ -474,12 +265,78 @@ internal sealed class LauncherWindow : Form
         }
     }
 
+    private async Task UpdateModAsync()
+    {
+        if (_busy || ReadGame() is not { } game || ReadServer() is not { } server) return;
+
+        SetBusy(true);
+        try
+        {
+            _status.Text = "Connecting to server…";
+            var configuration = await ReadConfigurationAsync(server);
+            var usePublicApi = configuration?.UsePublicApi == true;
+            var directApiSession = configuration is { UsePublicApi: true, DirectApiSession: true };
+            var release = await GetTrustedReleaseAsync(server, usePublicApi && configuration!.ModUpdatesEnabled, directApiSession);
+
+            using var gameLock = GameModInstaller.LockGame(game);
+            var updated = await InstallModAsync(game, server, release, directApiSession);
+            _status.Text = !usePublicApi ? "Mod ready. The server needs public API TLS to use it."
+                : updated ? "Zenith mod updated from the server."
+                : "The Zenith mod is ready.";
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException or
+            Win32Exception or InvalidOperationException or IOException or UnauthorizedAccessException or
+            InvalidDataException or BadImageFormatException)
+        {
+            _status.Text = $"Could not prepare the Zenith mod. {ex.Message}";
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+    }
+
+    private async Task<ClientModRelease?> GetTrustedReleaseAsync(Uri server, bool enabled, bool directApiSession)
+    {
+        if (!enabled) return null;
+
+        _status.Text = "Checking for Zenith mod updates…";
+        var release = await ClientModRelease.CheckAsync(Http, server);
+        if (release is null || (directApiSession && release.AssemblyMajor < GameModInstaller.DirectSessionAssemblyMajor)) return null;
+
+        var origin = server.GetLeftPart(UriPartial.Authority);
+        if (_trustedModSources.Contains(origin)) return release;
+
+        var answer = MessageBox.Show(this,
+            $"Allow {origin} to install future Zenith mod updates automatically? Updates can run code on this PC.",
+            "Trust this mod update source?", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+        if (answer != DialogResult.Yes) return null;
+
+        _trustedModSources.Add(origin);
+        SavePreferences();
+        return release;
+    }
+
+    private Task<bool> InstallModAsync(string game, Uri server, ClientModRelease? release, bool directApiSession)
+    {
+        var progress = new Progress<string>(message => _status.Text = message);
+        return Task.Run(() => GameModInstaller.EnsureInstalledAsync(game, Http, server, release, directApiSession, progress));
+    }
+
+    private static async Task<LauncherConfiguration?> ReadConfigurationAsync(Uri server)
+    {
+        using var response = await Http.GetAsync(new Uri(server, "/api/launcher/config"));
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<LauncherConfiguration>()
+            ?? throw new JsonException("The launcher configuration is empty.");
+    }
+
     private void SetBusy(bool busy)
     {
         _busy = busy;
         _game.Enabled = _server.Enabled = _username.Enabled = _password.Enabled =
-            _rememberPassword.Enabled = _browse.Enabled = _installCertificate.Enabled =
-            _removeCertificate.Enabled = _createAccount.Enabled = _play.Enabled = !busy;
+            _rememberPassword.Enabled = _browse.Enabled = _updateMod.Enabled = _createAccount.Enabled = _play.Enabled = !busy;
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -516,10 +373,8 @@ internal sealed class LauncherWindow : Form
 
     private bool SavePreferences(string? verifiedPassword = null)
     {
-        var settings = new LauncherSettings(_game.Text.Trim(), _server.Text.Trim(), _username.Text.Trim(), _savedPassword)
-        {
-            InstalledCertificates = [.. _installedCertificates],
-        };
+        var settings = new LauncherSettings(_game.Text.Trim(), _server.Text.Trim(), _username.Text.Trim(), _savedPassword,
+            _trustedModSources.ToArray());
         try
         {
             if (_rememberPassword.Checked && verifiedPassword is not null)
@@ -532,4 +387,5 @@ internal sealed class LauncherWindow : Form
     }
 
     private sealed record SignInResponse(string? Token);
+    private sealed record LauncherConfiguration(bool UsePublicApi, bool VoiceEnabled, bool ModUpdatesEnabled, bool DirectApiSession);
 }

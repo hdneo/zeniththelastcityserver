@@ -4,12 +4,9 @@ using System.Text.Json;
 
 namespace ZenithLauncher;
 
-internal sealed record InstalledServerCertificate(string Server, string Sha256);
-
-internal sealed record LauncherSettings(string? Game, string? Server, string? Username, byte[]? SavedPassword)
+internal sealed record LauncherSettings(string? Game, string? Server, string? Username, byte[]? SavedPassword,
+    string[]? TrustedModSources = null)
 {
-    public InstalledServerCertificate[]? InstalledCertificates { get; init; }
-
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly string SettingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ZenithLauncher", "settings.json");

@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <InternalsVisibleTo Include="ZenithServer.Tests" />
     <ProjectReference Include="../../shared/LiteNetLib/LiteNetLib.csproj" />
   </ItemGroup>
 
@@ -21,6 +22,7 @@
     <None Update="data\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
     <Content Update="data\**\*" CopyToPublishDirectory="Never" />
     <Content Update="ClientData\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ClientData\Collision\*.bin.gz" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\docs\data\item_catalog-56557.json" Link="ClientData\item_catalog-56557.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>

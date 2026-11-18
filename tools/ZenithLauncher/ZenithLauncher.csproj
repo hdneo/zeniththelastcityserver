@@ -9,5 +9,8 @@
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
     <ProjectReference Include="../../shared/Zenith.Protocol/Zenith.Protocol.csproj" />
+    <EmbeddedResource Include="BepInExPackage.json" LogicalName="ZenithLauncher.BepInExPackage.json" />
+    <EmbeddedResource Include="$(ZenithClientModArchive)" LogicalName="ZenithLauncher.ZenithClientMod.zip"
+                      Condition="'$(ZenithClientModArchive)' != ''" />
   </ItemGroup>
 </Project>

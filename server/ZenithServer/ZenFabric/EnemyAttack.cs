@@ -11,12 +11,14 @@ internal sealed record EnemyAttack(int Index, string Name, float Weight, float R
     internal int DamageCues { get; set; }
     internal bool RequiresGroundContact { get; set; }
     internal AttackCue[] Warnings { get; set; } = [];
+    internal AttackCue[] Effects { get; set; } = [];
 
-    internal sealed record AttackCue(int At, AttackArea? Area = null, AttackShot? Shot = null, int WarnAt = -1);
+    internal sealed record AttackCue(int At, AttackArea? Area = null, AttackShot? Shot = null, int WarnAt = -1, int EffectAt = -1);
 
     internal sealed record AttackArea(int Shape, float Radius, float Inner, float Angle, float Length, float Width,
         float Height, float X, float Y, float Z, float Rotation, bool Targeted, string Effect, int Indicator,
-        float Push = 0, float PushSpeed = 0, float PullStop = 0, bool PushFromCaster = false);
+        float Push = 0, float PushSpeed = 0, float PullStop = 0, bool PushFromCaster = false,
+        string? VfxBank = null, uint VfxIndex = 0, float VfxHeight = 0);
 
     internal sealed record AttackShot(string Prefab, int Parameter, int Index, float Speed, float X, float Y, float Z,
         bool Gravity = false, int Fuse = 0, float Blast = 0);
@@ -50,6 +52,8 @@ internal sealed record EnemyAttack(int Index, string Name, float Weight, float R
                 attack.RequiresGroundContact = attack.Cues.All(cue => cue.Area is null && cue.Shot is null);
                 attack.Warnings = attack.Cues.Where(cue => cue.Area is not null && cue.WarnAt >= 0)
                     .OrderBy(cue => cue.WarnAt).ToArray();
+                attack.Effects = attack.Cues.Where(cue => cue.Area?.VfxBank is not null && cue.EffectAt >= 0)
+                    .OrderBy(cue => cue.EffectAt).ToArray();
                 attack.DamageCues = attack.Cues.Select(cue => cue.Shot is null ? (cue.At, 0, 0) :
                     (cue.At, cue.Shot.Parameter + 1, cue.Shot.Index + 1)).Distinct().Count();
             }

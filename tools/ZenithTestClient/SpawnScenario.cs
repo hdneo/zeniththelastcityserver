@@ -3,7 +3,7 @@ using Zenith.Protocol.Schema;
 using Zenith.Protocol.ZenFabric;
 
 internal sealed class SpawnScenario(string accountId, string ticket, string characterId, string name, long playerId, long workerId,
-    bool challenges, bool shop, bool revive, bool finales, bool finaleTimeout)
+    bool challenges, bool shop, bool revive, bool finales, bool finaleTimeout, bool skillTree)
 {
     private const uint VfxComponent = 1013;
     private const uint PublicActorStats = 4021;
@@ -49,6 +49,12 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private readonly ChallengeScenario? _challenges = challenges
         ? new(playerId, firstRoute: revive ? 1 : 0, stopAfterFirstFinale: finaleTimeout) : null;
     private readonly ShopScenario? _shop = shop ? new() : null;
+    private readonly SkillTreeScenario? _skillTree = skillTree ? new() : null;
+    private int _furyRank;
+    private int _skillPoints;
+    private int _mana;
+    private int _maxMana;
+    private bool _waitingForMana;
     private long _shoulderBow;
     private bool _starterBowEquipped;
     private bool _starterAbilities;
@@ -110,6 +116,12 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             var next = _shop.Handle(op, requestId, _characterId);
             Completed = _shop.Completed;
             if (next is not null || Completed) return next;
+        }
+        if (_skillTree is not null && op is CommandResponseOp skillResponse && _skillTree.Handles(skillResponse))
+        {
+            var next = _skillTree.Respond(skillResponse, requestId, _characterId, CastAirChop);
+            Completed = _skillTree.Completed;
+            return next;
         }
         if (_finale is { } finale)
         {
@@ -237,7 +249,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 var accountData = new SchemaReader(persistence.Data.Data);
                 Require(accountData.ReadFieldId() == 1 && accountData.ReadBool(), "account inventory data initialized");
                 for (uint field = 2; field <= 4; field++)
-                    Require(accountData.ReadFieldId() == field && accountData.ReadListCount() == 0, "empty account persistence collections");
+                {
+                    Require(accountData.ReadFieldId() == field, "account persistence collection field");
+                    accountData.ReadObjectList(); // Titles can contain server-granted unlocks.
+                }
                 _inventoryAccountReady = !accountData.HasMore;
                 break;
             case AddComponentOp { Data.ComponentId: Ids.GuildInterfaceComponent } guild
@@ -251,7 +266,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 var worldData = new SchemaReader(persistence.Data.Data);
                 for (uint field = 1; field <= 14; field++)
                     Require(worldData.ReadFieldId() == field && worldData.ReadListCount() == 0, "empty character persistence collections");
-                Require(worldData.ReadFieldId() == 15 && worldData.ReadOptionalString() == "" &&
+                Require(worldData.ReadFieldId() == 15 && worldData.ReadOptionalString() is not null &&
                     worldData.ReadFieldId() == 16 && worldData.ReadListCount() == 0 &&
                     worldData.ReadFieldId() == 17 && worldData.ReadListCount() == 0 &&
                     worldData.ReadFieldId() == 18, "inventory has a selected title field and progression defaults");
@@ -333,20 +348,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 var portalSignal = new SchemaReader(signals.ReadBytesSpan());
                 Require(portalSignal.ReadFieldId() == 1, "encounter signal name");
                 var sceneEvent = portalSignal.ReadOptionalString();
-                Require(sceneEvent != "TurnOnPortals&Spawns", "combat islands use transient per-enemy spawn effects");
-                if (sceneEvent == "SpawnEffectsSpawn")
+                if (sceneEvent is "TurnOnPortals&Spawns" or "SpawnEffectsSpawn")
                     encounterSignal.PortalSignal = true;
-                break;
-            case ComponentUpdateOp { ComponentId: VfxComponent } effect
-                when _encounter?.Targets.ContainsKey(effect.EntityId) == true:
-                var visual = new SchemaReader(effect.Data);
-                Require(visual.ReadFieldId() == 1001, "enemy spawn VFX event");
-                var spawnEffect = new SchemaReader(visual.ReadBytesSpan());
-                Require(spawnEffect.ReadFieldId() == 1 && spawnEffect.ReadBytesSpan().Length == 48 &&
-                    spawnEffect.ReadFieldId() == 2 && spawnEffect.ReadUInt32() == 13 &&
-                    spawnEffect.ReadFieldId() == 3 && spawnEffect.ReadOptionalString() == "BasicPlayerActions",
-                    "enemy replicates the captured spawn effect");
-                _encounter.SpawnEffect = true;
                 break;
             case ComponentUpdateOp { ComponentId: Ids.Position } position
                 when _encounter?.Targets.GetValueOrDefault(position.EntityId) is { } movingEnemy:
@@ -636,7 +639,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case CommandResponseOp { ComponentId: GodstoneComponent, CommandIndex: 9 } cooldown when cooldown.EntityId == _characterId:
                 Require(cooldown.Status == StatusCode.Success && cooldown.Data.Length == 0, "cooldown start acknowledged");
                 break;
-            case ComponentUpdateOp { ComponentId: GodstoneComponent } cooldown when cooldown.EntityId == _characterId:
+            case ComponentUpdateOp { ComponentId: GodstoneComponent } cooldown
+                when cooldown.EntityId == _characterId && cooldown.Data is [3, 0, ..]:
                 var cooldownReader = new SchemaReader(cooldown.Data);
                 Require(cooldownReader.ReadFieldId() == 3 && cooldownReader.ReadObjectList().Count == 2 &&
                     !cooldownReader.HasMore, "starter cooldown state replicated");
@@ -751,8 +755,25 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 Require(!health.HasMore && _health == (_lifeState == 1 ? 0 : _startingHealth), "health follows lifecycle state");
                 break;
             case ComponentUpdateOp { ComponentId: Ids.ActorStatsComponent } stats when stats.EntityId == _characterId:
+                if (stats.Data.Length == 6)
+                {
+                    var mana = new SchemaReader(stats.Data);
+                    Require(mana.ReadFieldId() == 10 && challenges, "classless current mana field");
+                    _mana = mana.ReadInt32();
+                    _skillTree?.ObserveMana(_mana);
+                    if (_skillTree?.Completed == true) Completed = true;
+                    break;
+                }
                 CheckActorStats(stats.Data, fullSnapshot: false);
                 break;
+            case ComponentUpdateOp { ComponentId: GodstoneComponent } tree
+                when tree.EntityId == _characterId && tree.Data is [5, 0, ..]:
+                var progress = ReadSkillTree(tree.Data);
+                Require(progress.Points >= _skillPoints && progress.Points < _level, "level rewards increase the skill-point total");
+                if (progress.Points > _skillPoints)
+                    Console.WriteLine($"   [OK] Level {_level} grants {progress.Points - _skillPoints} skill point(s)");
+                _skillPoints = progress.Points;
+                return _skillTree?.Progress(progress, requestId, _characterId, CastAirChop);
             case ComponentUpdateOp { ComponentId: InventoryComponent } items
                 when items.EntityId == _characterId && _lootPickup == LootPickup.Claiming:
                 var bag = new SchemaReader(items.Data);
@@ -860,6 +881,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _teleportsCompleted++;
                 if (_teleportsCompleted == 1)
                 {
+                    if (_skillTree is not null) return _skillTree.Start(requestId, _characterId, CastAirChop);
                     if (_experience > 0 || _startingLootCount > 0)
                         Console.WriteLine($"   [OK] Loaded level {_level}, {_experience} XP and {_startingLootCount} saved inventory items");
                     return _shop is not null ? _shop.Start(requestId, _characterId) : GlideEffect(requestId, 1);
@@ -919,6 +941,17 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         Require(reader.ReadFieldId() == 3 && reader.ReadObjectList().Count == 2, "starter cooldowns");
         Require(reader.ReadFieldId() == 4 && reader.ReadListCount() == 2, "starter ability list");
         _starterAbilities = reader.ReadString() == "godstone_airChops" && reader.ReadString() == "godstone_arrow_reimagined_base";
+        var progress = ReadSkillTree(reader.RemainingSpan);
+        Require(progress.Points <= _level - 1 || _level == 0, "skill points are based on the saved level");
+        _skillPoints = progress.Points;
+        _skillTree?.Load(progress);
+    }
+
+    private SkillTreeScenario.Snapshot ReadSkillTree(ReadOnlySpan<byte> data)
+    {
+        var progress = SkillTreeScenario.Read(data);
+        _furyRank = progress.Fury;
+        return progress;
     }
 
     private static long ReadShoulderParent(byte[] data)
@@ -987,6 +1020,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     public ZfOp? PollEncounter(long requestId)
     {
         var now = Environment.TickCount64;
+        if (_skillTree is not null) return _skillTree.Poll(now, requestId, CastAirChop);
         if (_challenges?.PollFinalePortal(requestId, now) is { } leave) return leave;
         if (_releaseHeldChargeAt != 0 && now >= _releaseHeldChargeAt)
         {
@@ -1071,8 +1105,14 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             var (x, y, z) = encounter.Targets[_enemy].Position;
             return ChallengeScenario.Move(_avatarId, (x, y + 13, z));
         }
+        if (_chargedShotChecked && !_heldChargeChecked)
+        {
+            _combatShotPending = true;
+            return SpawnArrow(requestId);
+        }
+        _waitingForMana = _mana < 10 || _waitingForMana && _mana < _maxMana;
+        if (_waitingForMana) return null;
         _combatShotPending = true;
-        if (_chargedShotChecked && !_heldChargeChecked) return SpawnArrow(requestId);
         return CastAirChop(requestId);
     }
 
@@ -1222,7 +1262,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     {
         var target = _encounter!.Targets[_enemy];
         var (x, y, z) = target.Position;
-        _expectedEnemyHealth = Math.Max(0, target.Health - damage);
+        _expectedEnemyHealth = Math.Max(0, target.Health - damage * (100 + SkillTreeScenario.FuryPercent(_furyRank)) / 100);
         var hit = new SchemaWriter();
         hit.AddBool(1, true);
         hit.AddEntityId(2, _enemy);
@@ -1382,6 +1422,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         var reader = new SchemaReader(data);
         Require(reader.ReadFieldId() == 10, "current rage");
         var rage = reader.ReadInt32();
+        _mana = rage;
+        _skillTree?.ObserveMana(rage);
         Require(reader.ReadFieldId() == 12, "current essence");
         reader.ReadInt32();
         Require(reader.ReadFieldId() == 13, "base stats");
@@ -1406,7 +1448,8 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         Require(moveSpeed == 10, "neutral movement multiplier");
         Require(stamina > 0, "positive maximum stamina");
         Require(_totalHealth > 0 && reader.HasMore == fullSnapshot, "effective stats are published at spawn and refreshed at world entry");
-        Require(challenges ? rage > 0 && rage == maxRage : rage == 0, "starting rage matches the class");
+        Require(challenges ? rage >= 0 && rage <= maxRage : rage == 0, "current mana is within the class resource range");
+        _maxMana = (int)(maxRage ?? 0);
     }
 
     private void CheckGraph(byte[] data)
@@ -1418,7 +1461,12 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         var avatar = ReadEntityId(ref reader, 2);
         _characterId = character;
         _avatarId = avatar;
-        Require(ReadEntityId(ref reader, 3) == playerId && !reader.HasMore, "player link");
+        Require(ReadEntityId(ref reader, 3) == playerId, "player link");
+        Require(reader.ReadFieldId() == 4 && reader.ReadUInt32() == 3, "Windows Steam maps to the PCVR runtime platform");
+        Require(reader.ReadFieldId() == 5 && reader.ReadListCount() == 0 && reader.ReadFieldId() == 6,
+            "player link experiments and activity");
+        reader.ReadBytesSpan();
+        Require(!reader.HasMore, "complete player link snapshot");
         Require(_entities.GetValueOrDefault(character) == "PlayerCharacter", "character link");
         Require(_characterWithInterest == character, "character has the Interest component before avatar setup");
         Require(_entities.GetValueOrDefault(avatar) == "PlayerAvatar", "avatar link");

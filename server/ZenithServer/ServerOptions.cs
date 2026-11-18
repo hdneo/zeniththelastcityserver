@@ -8,9 +8,13 @@ public sealed class ServerOptions
     /// <summary>Working directory for accounts, world snapshot, logs, certificates.</summary>
     public string DataDirectory { get; set; } = "data";
 
+    /// <summary>Directory containing the published Windows client mod releases.</summary>
+    public string? ClientUpdatesDirectory { get; set; }
+
     public HttpOptions Http { get; set; } = new();
     public ZenFabricOptions ZenFabric { get; set; } = new();
     public AuthOptions Auth { get; set; } = new();
+    public VoiceOptions Voice { get; set; } = new();
     public List<RealmOptions> Realms { get; set; } = [new()];
 
     /// <summary>PlayFab title ID of the client (production = 4BB7B).</summary>
@@ -37,8 +41,20 @@ public sealed class HttpOptions
     public int HttpPort { get; set; } = 80;
     /// <summary>0 = HTTPS off. Must be 443 for the hosts-file approach.</summary>
     public int HttpsPort { get; set; } = 443;
+    /// <summary>Serve loopback HTTP behind a same-host TLS reverse proxy and authenticate game requests by session.</summary>
+    public bool ReverseProxyTls { get; set; }
+    /// <summary>Optional PFX for clients that use an operator-owned API hostname.</summary>
+    public string? PublicCertificatePath { get; set; }
+    public string? PublicCertificatePassword { get; set; }
     /// <summary>Write request/response bodies to data/logs/http.jsonl.</summary>
     public bool LogBodies { get; set; } = true;
+}
+
+public sealed class VoiceOptions
+{
+    public string? Url { get; set; }
+    public string? ApiKey { get; set; }
+    public string? ApiSecret { get; set; }
 }
 
 public sealed class ZenFabricOptions
@@ -64,6 +80,8 @@ public sealed class ZenFabricOptions
     public double IslandMinibossChance { get; set; } = 0.2;
     /// <summary>Pins a supported Shifting Isles layout for repeatable runs.</summary>
     public int? ShiftingIslesLayout { get; set; }
+    /// <summary>Infinite Realms levels earned after level 1 per skill point.</summary>
+    public int SkillPointLevelInterval { get; set; } = 1;
 }
 
 public sealed class AuthOptions

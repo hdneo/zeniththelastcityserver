@@ -40,6 +40,7 @@ internal static class CharacterEntities
         Ids.ActorInfoComponent, Ids.CharacterCredentialsComponent, Ids.CharacterAppearanceComponent,
         Ids.PlayerCharacterComponent, Ids.PlayerAvatarComponent, Ids.TrackedBodyPartComponent, Ids.TrackedHandComponent,
         Ids.PlayerLifecycleComponent, PublicActorStats, Vfx, InitialTransformOwnership, Combat, Equipment,
+        Party, Ids.GuildInterfaceComponent, // RemotePlayerCredentialsHelper reads both, including empty membership.
         AnimationDetector, ClientMovement, ServerMovement, ClientRotation, Qbi, ActorStatusEffects,
         StarterWeapons.Bow, StarterWeapons.Arrow, StarterWeapons.Item, StarterWeapons.PreWarm, StarterWeapons.Projectile,
         StarterWeapons.Grabbable, StarterWeapons.Ownable, StarterWeapons.Hookshot,
@@ -70,8 +71,9 @@ internal static class CharacterEntities
         infiniteRealms ? WorldEntry.Hub.Spawn : (-1095.4f, 481.8f, 776.5f);
 
     public static SpawnEntity[] Build(long firstId, long playerId, long workerId, string accountId,
-        StoredCharacter character, uint platform, (float X, float Y, float Z) position, Dictionary<string, string> stats,
-        CosmeticWallet wallet, CharacterGear gear, PlayerRelations relations, byte[] invitations)
+        StoredCharacter character, VRPlatform platform, string publicDisplayName,
+        IReadOnlyDictionary<string, PlayerTitle> titles, (float X, float Y, float Z) position, Dictionary<string, string> stats,
+        CosmeticWallet wallet, CharacterGear gear, PlayerRelations relations, byte[] invitations, byte[]? skillTree)
     {
         var avatarId = firstId + 1;
         var headId = firstId + 2;
@@ -133,7 +135,7 @@ internal static class CharacterEntities
                 // The local runtime already controls visibility, so the interest map starts empty.
                 Make(Ids.Interest, w => w.AddEmptyList(1)),
                 ActorInfo(character.Name),
-                Credentials(accountId, workerId, character, platform, wallet.Items, relations),
+                Credentials(accountId, workerId, character, platform, publicDisplayName, titles, wallet.Items, relations),
                 Make(Ids.CharacterAppearanceComponent, w =>
                 {
                     w.AddMap(1, character.Appearance, (entry, key) => entry.AddUInt32(1, key),
@@ -159,18 +161,14 @@ internal static class CharacterEntities
                 Make(Vfx, w => w.AddEmptyOption(1)),
                 Make(PlayerAggroMap, w => w.AddEmptyList(1)),
                 Make(Inventory, w => WriteInventory(w, equipped, accountId, wallet.Items, cosmetics, gear)),
-                Make(Ids.PlayerAccountPersistenceComponent, w =>
-                {
-                    w.AddBool(1, true);
-                    for (uint field = 2; field <= 4; field++) w.AddEmptyList(field);
-                }),
-                Make(Ids.PlayerWorldPersistenceComponent, WriteInitialWorldPersistence),
+                new(Ids.PlayerAccountPersistenceComponent, PlayerIdentity.AccountPersistence(titles)),
+                Make(Ids.PlayerWorldPersistenceComponent, w => WriteInitialWorldPersistence(w, PlayerIdentity.SelectedTitle(character, titles))),
                 new(Equipment, EquipmentSnapshot(equipped)),
                 new(Friend, []),
                 new(InviteRequestHandler, invitations),
                 new(CosmeticShop.Wallet, CosmeticShop.WalletState(wallet.Balance)),
                 new(Ids.PlayerLifecycleComponent, PlayerLifecycle(3, null)),
-                new(Ids.PlayerCharacterComponent, PlayerLinks(firstId, avatarId, playerId)),
+                new(Ids.PlayerCharacterComponent, PlayerLinks(firstId, avatarId, playerId, runtime: PlayerIdentity.Runtime(platform))),
                 new(Ids.NetworkedObjectInteractionComponent, InteractionHands(0, 0)),
                 new(PlayerStatus, InitialPlayerStatus),
                 new(VoiceChat, InitialVoiceChat),
@@ -183,12 +181,12 @@ internal static class CharacterEntities
                 new(Qbi, []),
                 new(ClientQuestJournal, []),
                 new(LatencyShield, InitialLatencyShield),
-                ..(character.Type == 4 ? new[] { new ComponentData(StarterWeapons.Godstone, StarterWeapons.Godstones()) } : []),
+                ..(skillTree is not null ? new[] { new ComponentData(StarterWeapons.Godstone, StarterWeapons.Godstones(skillTree)) } : []),
             ]),
             new(avatarId,
             [
                 ..Base("PlayerAvatar", Ids.PlayerAvatarClientSet, Ids.PlayerAvatarServerSet, tracksClient: true),
-                ActorInfo("PlayerAvatar"),
+                ActorInfo(character.Name),
                 new(Ids.PlayerAvatarComponent, AvatarLinks(playerId)),
                 new(AnimationDetector, IdleAnimation),
                 new(Qbi, []),
@@ -360,11 +358,11 @@ internal static class CharacterEntities
         writer.AddEmptyList(11);
     }
 
-    private static void WriteInitialWorldPersistence(SchemaWriter writer)
+    private static void WriteInitialWorldPersistence(SchemaWriter writer, string titleId)
     {
         // InventoryPanelController reads the title and season rank as it opens.
         for (uint field = 1; field <= 14; field++) writer.AddEmptyList(field);
-        writer.AddString(15, "");
+        writer.AddString(15, titleId);
         writer.AddEmptyList(16);
         writer.AddEmptyList(17);
         writer.AddObject(18, pvp =>
@@ -406,7 +404,8 @@ internal static class CharacterEntities
         return w.ToArray();
     }
 
-    public static byte[] PlayerLinks(long characterId, long avatarId, long playerId, bool linksOnly = false)
+    public static byte[] PlayerLinks(long characterId, long avatarId, long playerId, bool linksOnly = false,
+        RuntimePlatform runtime = RuntimePlatform.Pcvr)
     {
         var writer = new SchemaWriter();
         writer.AddString(1, IdString(characterId));
@@ -414,7 +413,7 @@ internal static class CharacterEntities
         writer.AddString(3, IdString(playerId));
         if (!linksOnly)
         {
-            writer.AddUInt32(4, 0); // Runtime platform
+            writer.AddUInt32(4, (uint)runtime);
             writer.AddEmptyList(5); // Experiments
             writer.AddObject(6, activity =>
             {
@@ -435,7 +434,8 @@ internal static class CharacterEntities
         w.AddString(4, null);
     });
 
-    private static ComponentData Credentials(string accountId, long workerId, StoredCharacter character, uint platform,
+    private static ComponentData Credentials(string accountId, long workerId, StoredCharacter character, VRPlatform platform,
+        string publicDisplayName, IReadOnlyDictionary<string, PlayerTitle> titles,
         IReadOnlyList<string> cosmetics, PlayerRelations relations) =>
         Make(Ids.CharacterCredentialsComponent, w =>
         {
@@ -444,11 +444,12 @@ internal static class CharacterEntities
             w.AddString(3, accountId);
             w.AddUInt32(4, character.Type);
             w.AddEntityId(5, workerId);
-            w.AddUInt32(6, platform);
+            w.AddUInt32(6, (uint)platform);
             // Leave service-specific identity fields empty on the private server.
             w.AddString(7, null);
             w.AddUInt64(8, 0);
-            for (uint field = 9; field <= 11; field++) w.AddString(field, null);
+            w.AddString(9, PlayerIdentity.DisplayName(publicDisplayName, character.Name));
+            for (uint field = 10; field <= 11; field++) w.AddString(field, null);
             w.AddStringList(12, relations.muted);
             w.AddStringList(13, relations.blocked);
             w.AddBool(14, false);
@@ -459,7 +460,8 @@ internal static class CharacterEntities
             w.AddInt32(19, 0);
             w.AddEmptyOption(20);
             w.AddEmptyList(21);
-            for (uint field = 22; field <= 24; field++) w.AddString(field, null);
+            w.AddString(22, null);
+            PlayerIdentity.WriteTitle(w, character, titles);
             w.AddEmptyList(25); // Campaigns
             w.AddEmptyList(26); // Homes
             w.AddString(27, null);
@@ -482,16 +484,16 @@ internal static class CharacterEntities
         writer.AddMap(field, values, (entry, key) => entry.AddInt32(1, key), (entry, value) => entry.AddFloat(2, value));
     }
 
-    private static void WriteCurrentResources(SchemaWriter writer, uint characterType, Dictionary<string, string> stats)
+    private static void WriteCurrentResources(SchemaWriter writer, int mana)
     {
-        writer.AddInt32(10, characterType == 4 ? (int)ReadStat(stats, "rage") : 0);
+        writer.AddInt32(10, mana); // CurrentRage also carries classless mana.
         writer.AddInt32(12, 0); // Current essence
     }
 
-    internal static byte[] ActorStatsSnapshot(uint characterType, Dictionary<string, string> stats)
+    internal static byte[] ActorStatsSnapshot(uint characterType, Dictionary<string, string> stats, int? mana = null)
     {
         var writer = new SchemaWriter();
-        WriteCurrentResources(writer, characterType, stats);
+        WriteCurrentResources(writer, mana ?? StartingMana(characterType, stats));
         WriteStatMap(writer, 13, stats);
         WriteStatMap(writer, 15, stats);
         writer.AddEmptyList(16);
@@ -503,10 +505,10 @@ internal static class CharacterEntities
         return writer.ToArray();
     }
 
-    internal static byte[] InitializeActorStats(uint characterType, Dictionary<string, string> stats)
+    internal static byte[] InitializeActorStats(uint characterType, Dictionary<string, string> stats, int mana)
     {
         var writer = new SchemaWriter();
-        WriteCurrentResources(writer, characterType, stats);
+        WriteCurrentResources(writer, mana);
         WriteStatMap(writer, 13, stats);
         WriteStatMap(writer, 15, stats);
         return writer.ToArray();
@@ -554,6 +556,9 @@ internal static class CharacterEntities
     }
 
     internal static int StartingHealth(Dictionary<string, string> stats) => (int)ReadStat(stats, "health");
+
+    internal static int StartingMana(uint characterType, Dictionary<string, string> stats) =>
+        characterType == 4 ? (int)ReadStat(stats, "rage") : 0;
 
     internal static byte[] ZSyncSnapshot((float X, float Y, float Z) position, long transformOwner, long? attachment = null,
         uint rotation = 0xDFF7FDFF, double timestamp = 0,

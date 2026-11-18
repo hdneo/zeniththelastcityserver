@@ -92,7 +92,7 @@ internal sealed class RegistrationWindow : Form
         }
         catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.SecureConnectionError)
         {
-            _status.Text = "HTTPS certificate error. Install the server certificate first.";
+            _status.Text = "Windows could not verify the HTTPS certificate.";
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {

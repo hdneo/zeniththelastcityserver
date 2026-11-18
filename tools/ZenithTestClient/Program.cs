@@ -16,7 +16,7 @@ using Zenith.Protocol.ZenFabric;
 //    5. EntityQuery(PlayerCreator) -> CommandRequest PlayerCreator.CreatePlayer
 //
 //  Usage:
-//    dotnet run --project tools/ZenithTestClient -- [--nexus URL] [--skywave URL] [--user ID] [--seconds N] [--character NAME [--spawn|--challenges|--finales|--finale-timeout|--revive|--shop]] [--insecure]
+//    dotnet run --project tools/ZenithTestClient -- [--nexus URL] [--skywave URL] [--user ID] [--seconds N] [--character NAME [--spawn|--challenges|--finales|--finale-timeout|--revive|--shop|--skill-tree]] [--insecure]
 //  Default: http://127.0.0.1 for both.
 // =====================================================================================
 
@@ -29,6 +29,7 @@ var finales = false;
 var finaleTimeout = false;
 var revive = false;
 var shop = false;
+var skillTree = false;
 string? characterName = null;
 for (var i = 0; i < args.Length; i++)
 {
@@ -45,6 +46,7 @@ for (var i = 0; i < args.Length; i++)
         case "--finale-timeout": spawn = challenges = finales = finaleTimeout = true; break;
         case "--revive": spawn = challenges = revive = true; break;
         case "--shop": spawn = challenges = shop = true; break;
+        case "--skill-tree": spawn = challenges = skillTree = true; break;
         case "--insecure": insecure = true; break;
     }
 }
@@ -56,6 +58,11 @@ if (spawn && characterName is null)
 if (finales && (revive || shop))
 {
     Console.Error.WriteLine("--finales runs its own scenario and cannot be combined with --revive or --shop");
+    return 2;
+}
+if (skillTree && (finales || revive || shop))
+{
+    Console.Error.WriteLine("--skill-tree runs its own scenario");
     return 2;
 }
 if (skywave == "") skywave = nexus + "/api/game";
@@ -180,7 +187,7 @@ listener.NetworkReceiveEvent += (peer, reader, ch, dm) =>
                 if (spawn)
                 {
                     spawnScenario = new SpawnScenario(playFabId, sessionTicket, characterCommands.CharacterId!, characterName!,
-                        playerEntity, workerEntity, challenges, shop, revive, finales, finaleTimeout);
+                        playerEntity, workerEntity, challenges, shop, revive, finales, finaleTimeout, skillTree);
                     Send(peer, spawnScenario.Start(reqId++));
                 }
                 else done = true;
@@ -191,7 +198,7 @@ listener.NetworkReceiveEvent += (peer, reader, ch, dm) =>
 
 net.Start();
 net.Connect(host, port, joinToken);
-var until = DateTime.UtcNow.AddSeconds(seconds ?? (finaleTimeout ? 360 : finales ? 900 : revive ? 90 : challenges ? 1200 : 10));
+var until = DateTime.UtcNow.AddSeconds(seconds ?? (skillTree ? 30 : finaleTimeout ? 360 : finales ? 900 : revive ? 90 : challenges ? 1200 : 10));
 while (!done && DateTime.UtcNow < until)
 {
     net.PollEvents();

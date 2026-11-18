@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(ZENITH_BEPINEX_CORE)</BepInExCore>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Livekit.Rtc.Dotnet" Version="0.1.7" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <Reference Include="BepInEx.Core" HintPath="$(BepInExCore)/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(BepInExCore)/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCore)/0Harmony.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckBepInEx" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExCore)/BepInEx.Unity.IL2CPP.dll')"
+           Text="Set ZENITH_BEPINEX_CORE to the extracted Windows x64 IL2CPP loader's BepInEx/core folder." />
+  </Target>
+  <Target Name="PackagePlugin" AfterTargets="Build">
+    <MakeDir Directories="$(OutputPath)plugin" />
+    <Copy SourceFiles="$(TargetPath);@(ReferenceCopyLocalPaths)" DestinationFolder="$(OutputPath)plugin" />
+    <Copy SourceFiles="$(NuGetPackageRoot)livekit.rtc.dotnet/0.1.7/runtimes/win-x64/native/livekit_ffi.dll"
+          DestinationFolder="$(OutputPath)plugin" />
+    <ZipDirectory SourceDirectory="$(OutputPath)plugin"
+                  DestinationFile="$(OutputPath)ZenithClientMod-win-x64.zip" Overwrite="true" />
+  </Target>
+</Project>
