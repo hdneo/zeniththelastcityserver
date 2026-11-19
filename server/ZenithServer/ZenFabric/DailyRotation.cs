@@ -30,11 +30,17 @@ internal sealed class DailyRotation(TimeProvider clock, int? pinnedLayout = null
             if (_current is not null && (_pinned is not null || _current.Date == date)) return _current;
 
             var layout = _pinned ?? Select(date);
-            _current = new(WorldEntry.DailyId, "Shifting Isles", layout.Prefab, (618, 32.6f, -307),
-                (973.2f, 786.8f, 947.8f), layout.Spawn, 4, layout, date);
+            _current = CreateArea(layout, date);
             return _current;
         }
     }
+
+    public IEnumerable<WorldEntry.Area> CollisionAreas() =>
+        (_pinned is { } pinned ? [pinned] : Layouts).Select(layout => CreateArea(layout, default));
+
+    private static WorldEntry.Area CreateArea(Layout layout, DateOnly date) =>
+        new(WorldEntry.DailyId, "Shifting Isles", layout.Prefab, (618, 32.6f, -307),
+            (973.2f, 786.8f, 947.8f), layout.Spawn, 4, layout, date);
 
     private static Layout Select(DateOnly date)
     {

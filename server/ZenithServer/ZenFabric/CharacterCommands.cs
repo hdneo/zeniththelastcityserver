@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
 using Zenith.Protocol.Components;
@@ -20,6 +21,14 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
     private readonly DailyRotation _daily = new(clock, options.ZenFabric.ShiftingIslesLayout);
     private readonly EnemyEncounters _enemies = new(options.ZenFabric.IslandMinibossChance,
         lootOptions.RegularDropEvery, log);
+    private const int HealthRegenIntervalMs = 3000;
+
+    internal void PreloadEncounters()
+    {
+        var started = Stopwatch.GetTimestamp();
+        _enemies.PrepareAreas(_daily.CollisionAreas().Prepend(WorldEntry.Adventure).Prepend(WorldEntry.BossRush));
+        log.LogInformation("Prepared combat areas in {ElapsedMs:F0} ms", Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+    }
 
     private enum LifeState : uint { Downed = 1, Recovering = 2, Alive = 3 }
 
@@ -43,9 +52,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public LifeState Life { get; set; } = LifeState.Alive;
         public int Health { get; set; } = StartingHealth;
         public int MaxHealth { get; set; } = StartingHealth;
+        public long NextHealthRegenAt { get; set; }
         public int Experience { get; set; }
         public int Level { get; set; }
         public IReadOnlyDictionary<Guid, int> SkillRanks { get; set; } = new Dictionary<Guid, int>();
+        public TempestBladeBuffs TempestBuffs { get; } = new();
         public (long Id, uint Command, Guid Node)? LastSkillTreeRequest { get; set; }
         public int ManaTenths { get; set; }
         public int MaxManaTenths { get; set; }
@@ -70,11 +81,13 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public int BowAmmo { get; set; } = StarterWeapons.MaxAmmo;
         public long NextArrowRecharge { get; set; }
         public ActiveArrow? NockedArrow { get; set; }
+        public TripleShotVolley? TripleShotVolley { get; set; }
+        public long? LastBowShotRequestId { get; set; }
         public Dictionary<Guid, ActiveArrow> Arrows { get; } = new();
         public bool SpawnStatsSent { get; set; }
         public (double X, double Y, double Z) CurrentPosition { get; set; } = Position;
         public long NextAirChop { get; set; }
-        public Dictionary<Guid, ActiveProjectile> AirChops { get; } = new();
+        public Dictionary<Guid, ActiveAirChop> AirChops { get; } = new();
         public long? AreaEntityId => Area is { } area ? AreaEntities[area] : null;
         public (float X, float Y, float Z)? Checkpoint { get; set; }
         public long[] AggroTargets { get; set; } = [];
@@ -89,15 +102,21 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         public bool Hit { get; set; }
     }
 
-    private sealed class ActiveAirChop(long entityId, long expires, bool depleted) : ActiveProjectile(entityId, expires)
+    private sealed class ActiveAirChop(long entityId, long now, bool depleted, TempestBladeUpgrade upgrade = default)
+        : ActiveProjectile(entityId, now + upgrade.LifetimeMs)
     {
         public bool Depleted { get; } = depleted;
+        public int Range { get; } = upgrade.Range;
+        public TempestElement Perk { get; } = upgrade.Perk;
     }
 
-    private sealed class ActiveArrow(Guid cast, long entityId, long expires, int bowDamage) : ActiveProjectile(entityId, expires)
+    private sealed class ActiveArrow(Guid cast, long entityId, long expires, int bowDamage, bool tripleShot,
+        TripleShotVolley? volley) : ActiveProjectile(entityId, expires)
     {
         public Guid Cast { get; } = cast;
         public int BowDamage { get; } = bowDamage;
+        public bool TripleShot { get; set; } = tripleShot;
+        public TripleShotVolley? Volley { get; } = volley;
         public bool Shot { get; set; }
         public bool Charged { get; set; }
         public byte[]? Stick { get; set; }
@@ -139,6 +158,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
 
         // A fall out of the map forces checkpoint recovery. Combat deaths wait for the player's request.
         if (waterCheckpoint is { } recovery) spawn.Checkpoint = recovery;
+        _enemies.RecordFall(character);
         DownPlayer(rt, spawn, character, forceCheckpoint: true);
         SetHealth(rt, spawn, character, 0);
         log.LogInformation("Character {CharacterId} fell {Hazard} at Y={Height:F1}", character.Id,
@@ -618,8 +638,18 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             (worker, targets) =>
             {
                 if (_activeSpawns.TryGetValue(worker.WorkerEntityId, out var spawn))
-                    PublishAggro(rt, spawn, targets);
+                    PublishAggro(rt, spawn, targets, now);
             });
+
+        foreach (var spawn in _activeSpawns.Values)
+        {
+            if (spawn.Health >= spawn.MaxHealth || spawn.AggroTargets.Length != 0 ||
+                now < spawn.NextHealthRegenAt || !CanFight(spawn) ||
+                rt.Entities.Get(spawn.CharacterEntityId) is not { } character) continue;
+            var heal = (int)Math.Ceiling(spawn.MaxHealth * 0.03);
+            SetHealth(rt, spawn, character, Math.Min(spawn.Health + heal, spawn.MaxHealth), ambientHeal: true);
+            spawn.NextHealthRegenAt = now + HealthRegenIntervalMs;
+        }
     }
 
     private static void RefreshDailyTrigger(ZenFabricRuntime rt, WorkerConnection worker, ActiveSpawn spawn,
@@ -634,17 +664,27 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         spawn.DailyArea = daily;
     }
 
-    private static void PublishAggro(ZenFabricRuntime rt, ActiveSpawn spawn, long[] targets)
+    private static void PublishAggro(ZenFabricRuntime rt, ActiveSpawn spawn, long[] targets, long now)
     {
         if (spawn.AggroTargets.AsSpan().SequenceEqual(targets) ||
             rt.Entities.Get(spawn.CharacterEntityId) is not { } character) return;
         spawn.AggroTargets = targets;
         var snapshot = CharacterEntities.AggroMap(targets);
-        rt.ReplaceComponentSnapshot(character, CharacterEntities.PlayerAggroMap, snapshot, snapshot);
+        var update = snapshot;
+        if (targets.Length == 0)
+        {
+            spawn.NextHealthRegenAt = now + HealthRegenIntervalMs;
+            var cleared = new SchemaWriter();
+            cleared.WriteRaw(snapshot);
+            cleared.AddBytes(1001, []);
+            update = cleared.ToArray();
+        }
+        rt.ReplaceComponentSnapshot(character, CharacterEntities.PlayerAggroMap, snapshot, update);
     }
 
+    // A newly arrived player can start an encounter once its scene anchors are visible.
     private EnemyEncounters.Player? GetCombatPlayer(WorkerConnection worker) =>
-        _activeSpawns.TryGetValue(worker.WorkerEntityId, out var spawn) && CanFight(spawn)
+        worker.SceneAnchorsAt == 0 && _activeSpawns.TryGetValue(worker.WorkerEntityId, out var spawn) && CanFight(spawn)
             ? new(worker.WorkerEntityId, spawn.CharacterEntityId, spawn.CurrentPosition)
             : null;
 
@@ -653,9 +693,9 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
 
     private void AwardDefeat(ZenFabricRuntime rt, WorkerConnection killer, EnemyEncounters.Defeat defeat, long now)
     {
-        foreach (var worker in rt.ReadyWorkers)
+        foreach (var worker in rt.WorkersInArea(killer.SharedSpace))
         {
-            if (worker.SharedSpace != killer.SharedSpace || !_activeSpawns.TryGetValue(worker.WorkerEntityId, out var spawn) ||
+            if (!_activeSpawns.TryGetValue(worker.WorkerEntityId, out var spawn) ||
                 !spawn.WorldEntered || !defeat.Contributors.Contains(spawn.CharacterEntityId)) continue;
 
             spawn.PendingExperience = Math.Min(_progression.MaximumExperience, spawn.PendingExperience + defeat.Experience);
@@ -744,6 +784,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         if (rt.Entities.Get(player.CharacterId) is not { } character) return;
         var dealt = Math.Min(damage, spawn.Health);
         var health = spawn.Health - dealt;
+        _enemies.RecordPlayerHit(character, attacker, dealt, health == 0);
+        spawn.NextHealthRegenAt = Environment.TickCount64 + HealthRegenIntervalMs;
         if (health == 0) DownPlayer(rt, spawn, character, forceCheckpoint: false);
         SetHealth(rt, spawn, character, health, dealt, attacker);
     }
@@ -819,7 +861,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     }
                     else if (spawn.BowFullDrawAt is { } fullDrawAt)
                     {
-                        if (now - fullDrawAt >= StarterWeapons.ArrowChargeMs)
+                        if (now - fullDrawAt >= BowChargeMs(spawn.NockedArrow))
                         {
                             spawn.ReleasedChargedArrow = spawn.NockedArrow;
                             spawn.BowChargeReleasedAt = now;
@@ -836,13 +878,22 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                         throw new SchemaFormatException("Invalid arrow ID");
                     RequireField(ref reader, 4);
                     var attach = reader.ReadBool();
-                    if (ReadString(ref reader, 5) != StarterWeapons.ArrowPrefab)
-                        throw new SchemaFormatException("Unknown starter arrow");
+                    var prefab = ReadString(ref reader, 5) ?? throw new SchemaFormatException("Missing bow arrow prefab");
+                    var tripleShot = prefab is StarterWeapons.TripleShotArrowPrefab or StarterWeapons.ChargedTripleShotArrowPrefab;
+                    if (!tripleShot && prefab != StarterWeapons.ArrowPrefab)
+                        throw new SchemaFormatException("Unknown bow arrow");
                     RequireEnd(ref reader);
+                    if (tripleShot && !CharacterSkillTree.HasTripleShot(spawn.SkillRanks))
+                    {
+                        rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "Triple Shot Arrows is locked");
+                        return true;
+                    }
                     if (spawn.Arrows.ContainsKey(cast)) break;
-                    if (!spawn.WorldEntered || spawn.Life != LifeState.Alive || spawn.TeleportDestination is not null ||
+                    var volley = prefab == StarterWeapons.ChargedTripleShotArrowPrefab && spawn.TripleShotVolley is { } pending &&
+                        pending.CanFire(now) ? pending : null;
+                    if (!CanFight(spawn) ||
                         spawn.NockedArrow is not null || spawn.EquippedBow is not { } equipped ||
-                        spawn.BowAmmo == 0 || spawn.Arrows.Count >= 24)
+                        (spawn.BowAmmo == 0 && volley is null) || spawn.Arrows.Count >= 24)
                     {
                         rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Cannot nock an arrow now");
                         return true;
@@ -854,32 +905,40 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     var arrowPosition = AirChopOrigin(((float)position.X, (float)position.Y, (float)position.Z),
                         spawn.CurrentPosition);
                     var entity = rt.CreateEntity(0, StarterWeapons.BowArrow(caller.WorkerEntityId, spawn.CharacterEntityId,
-                        attach ? bow.Id : null, equipped.InstanceId, cast, arrowPosition), caller.WorkerEntityId, shareInArea: true);
-                    var arrow = new ActiveArrow(cast, entity.Id, now + 60_000, GearStats.BowDamage(equipped));
+                        attach ? bow.Id : null, equipped.InstanceId, cast, arrowPosition, prefab, tripleShot),
+                        caller.WorkerEntityId, shareInArea: true);
+                    var arrow = new ActiveArrow(cast, entity.Id, volley?.ExpiresAt ?? now + 60_000,
+                        volley?.BowDamage ?? GearStats.BowDamage(equipped), tripleShot, volley);
                     spawn.Arrows.Add(cast, arrow);
                     spawn.NockedArrow = arrow;
                     break;
                 case 4:
                     var cost = ReadBowShot(ref reader);
-                    if (spawn.NockedArrow is not { } shot) break; // The release may already have been processed.
-                    var heldCharge = spawn.BowFullDrawAt is { } started && now - started >= StarterWeapons.ArrowChargeMs;
-                    var releasedCharge = spawn.ReleasedChargedArrow == shot && now - spawn.BowChargeReleasedAt <= 250;
-                    ClearBowCharge(spawn);
-                    if ((heldCharge || releasedCharge) && spawn.BowAmmo >= StarterWeapons.ChargedArrowAmmo)
-                        cost = StarterWeapons.ChargedArrowAmmo;
-                    if (cost > spawn.BowAmmo)
+                    if (req.RequestId <= spawn.LastBowShotRequestId || spawn.NockedArrow is not { } shot) break;
+                    if (!TryShootBowArrow(rt, spawn, bow, shot, cost, now))
                     {
                         RemoveArrow(rt, spawn, shot);
-                        rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Insufficient arrows");
+                        rt.SendCommandFailure(caller, req, StatusCode.ApplicationError, "Cannot release this arrow");
                         return true;
                     }
-                    if (rt.Entities.Get(shot.EntityId) is { } shotEntity)
-                        MarkArrowShot(rt, shotEntity, shot, charged: cost == StarterWeapons.ChargedArrowAmmo);
-                    shot.LaunchPosition = spawn.CurrentPosition;
-                    spawn.NockedArrow = null;
-                    spawn.BowAmmo -= cost;
-                    if (spawn.NextArrowRecharge == 0) spawn.NextArrowRecharge = now + StarterWeapons.AmmoRechargeMs;
-                    PublishBowAmmo(rt, spawn, bow, now);
+                    spawn.LastBowShotRequestId = req.RequestId;
+                    break;
+                case 5:
+                    var type = ReadUInt32(ref reader, 1);
+                    RequireEnd(ref reader);
+                    if (type != 0 && (type != StarterWeapons.TripleShotArrowType ||
+                        !CharacterSkillTree.HasTripleShot(spawn.SkillRanks)))
+                    {
+                        rt.SendCommandFailure(caller, req, StatusCode.PermissionDenied, "This arrow type is locked");
+                        return true;
+                    }
+                    if (spawn.NockedArrow is { Volley: null } nocked && rt.Entities.Get(nocked.EntityId) is { } nockedEntity)
+                    {
+                        nocked.TripleShot = type == StarterWeapons.TripleShotArrowType;
+                        var update = new SchemaWriter();
+                        update.AddInt32(3, (int)type);
+                        rt.ReplaceComponentSnapshot(nockedEntity, StarterWeapons.Arrow, ArrowSnapshot(nocked), update.ToArray());
+                    }
                     break;
             }
             rt.SendCommandResponse(caller, req, []);
@@ -890,6 +949,45 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         }
         return true;
     }
+
+    private static bool TryShootBowArrow(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity bow,
+        ActiveArrow shot, int requestedCost, long now)
+    {
+        if (!CanFight(spawn) || rt.Entities.Get(shot.EntityId) is not { } entity ||
+            shot.TripleShot && !CharacterSkillTree.HasTripleShot(spawn.SkillRanks)) return false;
+
+        if (shot.Volley is { } volley)
+        {
+            if (requestedCost != 0 || spawn.TripleShotVolley != volley || !volley.TryFire(now)) return false;
+            MarkArrowShot(rt, entity, shot, charged: true);
+            shot.LaunchPosition = volley.Origin;
+            spawn.NockedArrow = null;
+            return true;
+        }
+        if (requestedCost == 0) return false;
+
+        var heldCharge = spawn.BowFullDrawAt is { } started && now - started >= BowChargeMs(shot);
+        var releasedCharge = spawn.ReleasedChargedArrow == shot && now - spawn.BowChargeReleasedAt <= 250;
+        ClearBowCharge(spawn);
+
+        var charged = heldCharge || releasedCharge;
+        var cost = shot.TripleShot ? 1 :
+            charged && spawn.BowAmmo >= StarterWeapons.ChargedArrowAmmo ? StarterWeapons.ChargedArrowAmmo : requestedCost;
+        if (cost > spawn.BowAmmo) return false;
+        if (!shot.TripleShot) charged = cost == StarterWeapons.ChargedArrowAmmo;
+
+        MarkArrowShot(rt, entity, shot, charged);
+        shot.LaunchPosition = spawn.CurrentPosition;
+        spawn.NockedArrow = null;
+        spawn.TripleShotVolley = charged && shot.TripleShot ? new(spawn.CurrentPosition, shot.BowDamage, now) : null;
+        spawn.BowAmmo -= cost;
+        if (spawn.NextArrowRecharge == 0) spawn.NextArrowRecharge = now + StarterWeapons.AmmoRechargeMs;
+        PublishBowAmmo(rt, spawn, bow, now);
+        return true;
+    }
+
+    private static int BowChargeMs(ActiveArrow? arrow) =>
+        arrow is { TripleShot: true } ? StarterWeapons.TripleShotChargeMs : StarterWeapons.ArrowChargeMs;
 
     private static int ReadBowShot(ref SchemaReader reader)
     {
@@ -906,8 +1004,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         RequireField(ref reader, 6);
         reader.ReadInt32(); // Weakpoint ammo reward
         RequireEnd(ref reader);
-        if (cost is < 1 or > StarterWeapons.ChargedArrowAmmo || !float.IsFinite(minimumDistance))
-            throw new SchemaFormatException("Invalid starter bow shot");
+        if (cost is < 0 or > StarterWeapons.ChargedArrowAmmo || !float.IsFinite(minimumDistance))
+            throw new SchemaFormatException("Invalid bow shot");
         return cost;
     }
 
@@ -956,14 +1054,16 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 if (arrow.Shot)
                 {
                     arrow.Stick = stick;
-                    rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow,
-                        StarterWeapons.ArrowState(arrow.Shot, arrow.Charged, arrow.Stick), req.Data);
+                    rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow, ArrowSnapshot(arrow), req.Data);
                 }
             }
             else
             {
                 RequireEnd(ref reader);
-                if (req.CommandIndex == 2) MarkArrowShot(rt, entity, arrow);
+                if (req.CommandIndex == 2)
+                {
+                    if (arrow.Volley is null || arrow.LaunchPosition is not null) MarkArrowShot(rt, entity, arrow);
+                }
                 else if (!arrow.Shot) RemoveArrow(rt, spawn, arrow);
             }
             rt.SendCommandResponse(caller, req, []);
@@ -991,9 +1091,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             arrow.Charged = true;
             update.AddBool(5, true);
         }
-        rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow,
-            StarterWeapons.ArrowState(arrow.Shot, arrow.Charged, arrow.Stick), update.ToArray());
+        rt.ReplaceComponentSnapshot(entity, StarterWeapons.Arrow, ArrowSnapshot(arrow), update.ToArray());
     }
+
+    private static byte[] ArrowSnapshot(ActiveArrow arrow) =>
+        StarterWeapons.ArrowState(arrow.Shot, arrow.Charged, arrow.Stick, arrow.TripleShot);
 
     private static void RemoveArrow(ZenFabricRuntime rt, ActiveSpawn spawn, ActiveArrow arrow)
     {
@@ -1023,30 +1125,37 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                 return true;
             }
 
-            if (ReadString(ref reader, 1) != StarterWeapons.AirChops) return false;
+            var ability = ReadString(ref reader, 1);
+            if (ability is not (StarterWeapons.AirChops or StarterWeapons.TripleShotItemId)) return false;
             RequireField(ref reader, 2);
             var info = new SchemaReader(reader.ReadBytesSpan());
             RequireEnd(ref reader);
-            var (castId, handPosition) = ReadAirChop(ref info);
+            if (ability == StarterWeapons.TripleShotItemId)
+            {
+                // The projectile hit report drives damage. The ability callback is used by the client for impact effects.
+                var response = new SchemaWriter();
+                response.AddBool(1, CanFight(spawn) && CharacterSkillTree.HasTripleShot(spawn.SkillRanks));
+                rt.SendCommandResponse(caller, req, response.ToArray());
+                return true;
+            }
+            var upgrade = CharacterSkillTree.TempestBlades(spawn.SkillRanks);
+            var (castId, handPosition, vertical) = ReadAirChop(ref info);
             var now = Environment.TickCount64;
             var alreadySpawned = spawn.AirChops.ContainsKey(castId);
             var manaCost = CharacterSkillTree.TempestBladesManaTenths(spawn.SkillRanks);
-            var canSpawn = CanFight(spawn) && spawn.ManaTenths >= manaCost &&
+            var canSpawn = CanFight(spawn) &&
                 now >= spawn.NextAirChop && spawn.AirChops.Count < 20 &&
                 Math.Abs(spawn.CurrentPosition.X) <= 20_000 && Math.Abs(spawn.CurrentPosition.Y) <= 20_000 &&
                 Math.Abs(spawn.CurrentPosition.Z) <= 20_000;
             if (canSpawn && !alreadySpawned)
             {
-                var position = AirChopOrigin(handPosition, spawn.CurrentPosition);
-                var projectile = rt.CreateEntity(0, StarterWeapons.AirChopProjectile(caller.WorkerEntityId, character.Id,
-                    castId, position), caller.WorkerEntityId, shareInArea: true);
-                spawn.AirChops.Add(castId, new ActiveAirChop(projectile.Id, now + 3500, depleted: false)
+                var depleted = spawn.ManaTenths < manaCost;
+                SpawnAirChop(rt, spawn, character, caller.WorkerEntityId, castId, handPosition, now, depleted, upgrade, vertical);
+                if (!depleted)
                 {
-                    LaunchPosition = position,
-                });
-                spawn.NextAirChop = now + 120;
-                spawn.NextManaRegenAt = now + ManaRegenDelayMs;
-                SetMana(rt, spawn, character, spawn.ManaTenths - manaCost);
+                    spawn.NextManaRegenAt = now + ManaRegenDelayMs;
+                    SetMana(rt, spawn, character, spawn.ManaTenths - manaCost);
+                }
             }
 
             var result = new SchemaWriter();
@@ -1078,28 +1187,21 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         try
         {
             if (_activeSpawns.TryGetValue(caller.WorkerEntityId, out var spawn) && spawn.CharacterType == 4 &&
-                CanFight(spawn) && prewarm is not null && location is not null)
+                CanFight(spawn) && rt.Entities.Get(spawn.CharacterEntityId) is { } character &&
+                prewarm is not null && location is not null)
             {
                 var reader = new SchemaReader(prewarm.Data);
                 if (Guid.TryParseExact(ReadString(ref reader, 1), "D", out var cast))
                 {
-                    if (spawn.AirChops.GetValueOrDefault(cast) is ActiveAirChop { Depleted: true } existing)
+                    if (spawn.AirChops.GetValueOrDefault(cast) is { Depleted: true } existing)
                         response.EntityId = existing.EntityId;
                     else if (!spawn.AirChops.ContainsKey(cast) && spawn.NextAirChop <= now && spawn.AirChops.Count < 20 &&
                         spawn.ManaTenths < CharacterSkillTree.TempestBladesManaTenths(spawn.SkillRanks) &&
                         StandardComponents.ReadPosition(location.Data) is { } origin &&
                         double.IsFinite(origin.X) && double.IsFinite(origin.Y) && double.IsFinite(origin.Z))
                     {
-                        var position = AirChopOrigin(((float)origin.X, (float)origin.Y, (float)origin.Z), spawn.CurrentPosition);
-                        // Keep the stock callback's cast GUID. Build ownership and damage from server state.
-                        var entity = rt.CreateEntity(0, StarterWeapons.AirChopProjectile(caller.WorkerEntityId,
-                            spawn.CharacterEntityId, cast, position), caller.WorkerEntityId, shareInArea: true);
-                        spawn.AirChops.Add(cast, new ActiveAirChop(entity.Id, now + 3500, depleted: true)
-                        {
-                            LaunchPosition = position,
-                        });
-                        spawn.NextAirChop = now + 120;
-                        response.EntityId = entity.Id;
+                        response.EntityId = SpawnAirChop(rt, spawn, character, caller.WorkerEntityId, cast,
+                            ((float)origin.X, (float)origin.Y, (float)origin.Z), now, depleted: true);
                     }
                 }
             }
@@ -1114,7 +1216,23 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         return true;
     }
 
-    private static (Guid Cast, (float X, float Y, float Z) Position) ReadAirChop(ref SchemaReader info)
+    private static long SpawnAirChop(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity character, long workerId,
+        Guid cast, (float X, float Y, float Z) handPosition, long now, bool depleted, TempestBladeUpgrade upgrade = default,
+        bool vertical = false)
+    {
+        var position = AirChopOrigin(handPosition, spawn.CurrentPosition);
+        if (depleted) upgrade = default;
+        var projectile = rt.CreateEntity(0,
+            StarterWeapons.AirChopProjectile(workerId, character.Id, cast, position, upgrade.Element, vertical, depleted),
+            workerId, shareInArea: true);
+        spawn.AirChops.Add(cast, new ActiveAirChop(projectile.Id, now, depleted, upgrade) { LaunchPosition = position });
+        spawn.NextAirChop = now + 120;
+        if (depleted)
+            rt.ReplaceComponentSnapshot(character, CharacterEntities.Sfx, [], StarterWeapons.DepletedAirChopSound(position));
+        return projectile.Id;
+    }
+
+    private static (Guid Cast, (float X, float Y, float Z) Position, bool Vertical) ReadAirChop(ref SchemaReader info)
     {
         RequireField(ref info, 1);
         var targets = info.ReadListCount();
@@ -1134,10 +1252,25 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         info.ReadInt32(); // Hittable index
         ReadString(ref info, 0); // Tag, serialized with field ID 0 by the stock client.
         RequireField(ref info, 9);
-        info.ReadBytesSpan(); // Local hand data
+        var localHand = new SchemaReader(info.ReadBytesSpan());
         RequireField(ref info, 10);
         var hand = new SchemaReader(info.ReadBytesSpan());
-        return (cast, ReadAbsolutePosition(ref hand, 1));
+        return (cast, ReadAbsolutePosition(ref hand, 1), IsVerticalSweep(ref localHand));
+    }
+
+    private static bool IsVerticalSweep(ref SchemaReader hand)
+    {
+        // Local hand fields 1–3 are position, velocity and angular velocity.
+        for (uint field = 1; field <= 3; field++)
+        {
+            if (!hand.HasMore || hand.ReadFieldId() != field) return false;
+            hand.ReadBytesSpan();
+        }
+        if (!hand.HasMore) return false;
+        var next = hand;
+        if (next.ReadFieldId() != 4) return false;
+        var velocity = ReadAbsolutePosition(ref hand, 4); // Yaw-relative velocity
+        return Math.Abs(velocity.Y) > Math.Abs(velocity.X);
     }
 
     private static (float X, float Y, float Z) ReadAbsolutePosition(ref SchemaReader reader, uint field)
@@ -1193,12 +1326,25 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     // Keep the regular encounter damage and scale the charged impact by the
                     // base arrow godstone's normal (+25%) and charged (+200%) modifiers.
                     const int normalDamage = 12_000;
-                    var baseDamage = arrow.Charged ? normalDamage * (100 + 200) / (100 + 25) : normalDamage;
+                    var baseDamage = arrow.TripleShot ? (arrow.Charged ? 6_000 : 12_000) :
+                        arrow.Charged ? normalDamage * (100 + 200) / (100 + 25) : normalDamage;
                     damage = baseDamage * arrow.BowDamage / GearStats.StarterBowDamage;
                 }
-                damage = damage * (100 + CharacterSkillTree.AbilityPowerPercent(spawn.SkillRanks)) / 100;
+                var power = CharacterSkillTree.AbilityPowerPercent(spawn.SkillRanks) + spawn.TempestBuffs.AbilityPowerPercent(now);
+                damage = damage * (100 + power) / 100;
+                if (shot is ActiveArrow { TripleShot: true } tripleShot)
+                {
+                    shot.Hit = _enemies.HitTripleShot(rt, caller, target, spawn.CharacterEntityId, damage,
+                        impact, origin, 45, now, tripleShot.Charged, defeat => AwardDefeat(rt, caller, defeat, now));
+                    rt.SendCommandResponse(caller, req, []);
+                    return true;
+                }
+                var chop = shot as ActiveAirChop;
+                var perk = chop is { Depleted: false } && chop.Perk == CharacterSkillTree.TempestBlades(spawn.SkillRanks).Perk
+                    ? chop.Perk : TempestElement.None;
                 shot.Hit = _enemies.Hit(rt, caller, target, spawn.CharacterEntityId, damage,
-                    impact, origin, isArrow ? 45 : 30, now, out var defeat);
+                    impact, origin, chop?.Range ?? 45, now, perk == TempestElement.Ice, out var defeat);
+                if (shot.Hit) spawn.TempestBuffs.RecordHit(perk, defeat is not null, now);
                 if (defeat is not null) AwardDefeat(rt, caller, defeat, now);
             }
             rt.SendCommandResponse(caller, req, []);
@@ -1250,7 +1396,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         spawn.DeathTether = forceCheckpoint ? null : ((float)x, (float)y, (float)z);
         spawn.CheckpointRecoveryAt = forceCheckpoint ? Environment.TickCount64 + 1000 : 0;
         ClearStarterProjectiles(rt, spawn);
-        PublishAggro(rt, spawn, []);
+        PublishAggro(rt, spawn, [], Environment.TickCount64);
         SetLife(rt, spawn, character, LifeState.Downed);
     }
 
@@ -1275,7 +1421,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
     }
 
     private static void SetHealth(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity character, int health,
-        int damage = 0, long attacker = 0)
+        int damage = 0, long attacker = 0, bool ambientHeal = false)
     {
         var snapshot = character.Components[CharacterEntities.PublicActorStats].Data.ToArray();
         var reader = new SchemaReader(snapshot);
@@ -1289,6 +1435,8 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
 
         var update = EnemyEncounters.HealthUpdate(health, damage, attacker, character.Id);
         update.WrittenSpan[..(reader.Position - healthOffset)].CopyTo(snapshot.AsSpan(healthOffset));
+        if (ambientHeal)
+            EnemyEncounters.WriteHeal(update, health - spawn.Health, character.Id, ambient: true);
         spawn.Health = health;
         rt.ReplaceComponentSnapshot(character, CharacterEntities.PublicActorStats, snapshot, update.ToArray());
     }
@@ -1533,6 +1681,14 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             return;
         }
 
+        if (req.CommandIndex == WorldEntry.GetReimaginedSessionData)
+        {
+            RequireEnd(ref reader);
+            if (_enemies.SessionResults(caller) is { } results) rt.SendCommandResponse(caller, req, results);
+            else rt.SendCommandFailure(caller, req, StatusCode.NotFound, "No Reimagined session results for this player");
+            return;
+        }
+
         if (req.CommandIndex == WorldEntry.LeaveReimaginedSession)
         {
             RequireEnd(ref reader);
@@ -1580,7 +1736,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
 
         ClearStarterProjectiles(rt, spawn);
         ClearLootDrops(rt, spawn);
-        PublishAggro(rt, spawn, []);
+        PublishAggro(rt, spawn, [], Environment.TickCount64);
         spawn.Area = destination;
         spawn.Checkpoint = null;
         UpdatePlayerWorld(rt, spawn, player);
@@ -1594,7 +1750,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
         {
             // Gate paths are continuous. Keep the avatar in motion and switch its replication area.
             rt.SetPlayerArea(caller, destination.SharedId);
-            _enemies.Enter(rt, caller, destination);
+            _enemies.Enter(rt, caller, destination, spawn.CharacterEntityId);
         }
         log.LogInformation("Worker {WorkerId} entering {Area}", caller.WorkerEntityId, destination.Name);
     }
@@ -1603,9 +1759,11 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
     {
         foreach (var active in spawn.AirChops.Values) rt.DeleteEntity(active.EntityId, null);
         spawn.AirChops.Clear();
+        spawn.TempestBuffs.Clear();
         foreach (var arrow in spawn.Arrows.Values) rt.DeleteEntity(arrow.EntityId, null);
         spawn.Arrows.Clear();
         spawn.NockedArrow = null;
+        spawn.TripleShotVolley = null;
         ClearBowCharge(spawn);
     }
 
@@ -1680,7 +1838,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
                     shareInArea: true).Id).ToArray();
         }
         rt.SetPlayerArea(caller, spawn.Area?.SharedId ?? "classic");
-        _enemies.Enter(rt, caller, spawn.Area);
+        _enemies.Enter(rt, caller, spawn.Area, spawn.CharacterEntityId);
     }
 
     private static void UpdateEquippedBow(ZenFabricRuntime rt, WorkerConnection caller, ActiveSpawn spawn, StoredLootItem? bow)
@@ -1690,6 +1848,7 @@ public sealed partial class CharacterCommands(AccountStore accounts, ServerOptio
             if (spawn.ShoulderBowId is { } previous) rt.DeleteEntity(previous, null);
             spawn.ShoulderBowId = null;
             foreach (var arrow in spawn.Arrows.Values.ToArray()) RemoveArrow(rt, spawn, arrow);
+            spawn.TripleShotVolley = null;
             spawn.BowDraw = spawn.BowKnock = 0;
             ClearBowCharge(spawn);
             spawn.EquippedBow = bow;

@@ -18,18 +18,20 @@ internal sealed class VoiceClient : IAsyncDisposable
     private readonly string? _session;
     private readonly GameVoiceControls _controls;
     private readonly Action<string> _status;
+    private readonly Action<string> _log;
     private readonly VoiceDevices _devices;
     private readonly GameVoicePanel _panel;
     private readonly VoiceScene _scene;
     private Task? _loop;
 
     public VoiceClient(Uri apiOrigin, string? session, GameVoiceControls controls, VoiceDevices devices,
-        GameVoicePanel panel, VoiceScene scene, Action<string> status)
+        GameVoicePanel panel, VoiceScene scene, Action<string> status, Action<string> log)
     {
         _apiOrigin = apiOrigin;
         _session = session;
         _controls = controls;
         _status = status;
+        _log = log;
         _devices = devices;
         _panel = panel;
         _scene = scene;
@@ -93,6 +95,9 @@ internal sealed class VoiceClient : IAsyncDisposable
                                 throw;
                             }
                             active = next;
+                            _log(previousRoom is not null && previousRoom != grant.Room
+                                ? $"LiveKit room switched from {previousRoom} to {grant.Room}."
+                                : $"LiveKit room joined: {grant.Room}.");
                             previousRoom = grant.Room;
                         }
                         active.UpdateGrant(grant);

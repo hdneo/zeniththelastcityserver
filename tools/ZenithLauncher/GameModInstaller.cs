@@ -53,11 +53,12 @@ internal static class GameModInstaller
         var installedRelease = ReadInstalledRelease(modDirectory);
         var hasMod = installedRelease is not null || HasFiles(modDirectory, ModFiles);
         var hasLoader = HasFiles(gameDirectory, LoaderFiles);
-        var needsUpdate = release is not null && installedRelease != release.Sha256;
-        var needsBundledUpgrade = directApiSession && (!hasMod || !SupportsDirectSession(modDirectory));
-        var replaceMod = needsUpdate || needsBundledUpgrade;
+        var needsUpdate = release is not null && (installedRelease != release.Sha256 ||
+            directApiSession && !SupportsDirectSession(modDirectory));
+        if (release is null && (!hasMod || directApiSession && !SupportsDirectSession(modDirectory)))
+            throw new InvalidOperationException("This server needs to publish a compatible Zenith mod release before it can be installed.");
         var cpp2IlPatch = Cpp2IlCompatibility.Prepare(cpp2IlPath);
-        if (hasLoader && hasMod && !replaceMod && cpp2IlPatch is null && !File.Exists(standaloneMod))
+        if (hasLoader && hasMod && !needsUpdate && cpp2IlPatch is null && !File.Exists(standaloneMod))
             return false;
 
         CheckGameClosed(game);
@@ -69,18 +70,13 @@ internal static class GameModInstaller
         try
         {
             var files = new List<InstallFile>();
-            if (replaceMod)
+            if (needsUpdate)
             {
-                if (needsUpdate) status.Report("Downloading the Zenith mod update…");
-                using var mod = needsUpdate ? await release!.DownloadAsync(http, server).ConfigureAwait(false) : OpenBundledMod();
-                StageUpdate(mod, stagedMod, needsUpdate ? release!.Sha256 : null);
+                status.Report("Downloading the Zenith mod from the server…");
+                using var mod = await release!.DownloadAsync(http, server).ConfigureAwait(false);
+                StageUpdate(mod, stagedMod, release.Sha256);
                 if (directApiSession && !SupportsDirectSession(stagedMod))
                     throw new InvalidDataException("The selected mod package does not support the server's direct HTTPS session.");
-            }
-            else if (!hasMod)
-            {
-                using var mod = OpenBundledMod();
-                Stage(mod, stagedMod, gameDirectory, modDirectory, ModFiles, files);
             }
             if (!hasLoader)
             {
@@ -127,7 +123,7 @@ internal static class GameModInstaller
                 standaloneBackup = backup;
             }
 
-            if (replaceMod)
+            if (needsUpdate)
                 ReplaceMod(gameDirectory, stagedMod, modDirectory, previousMod);
             return needsUpdate;
         }
@@ -150,9 +146,6 @@ internal static class GameModInstaller
             catch (UnauthorizedAccessException) { }
         }
     }
-
-    private static Stream OpenBundledMod() => typeof(GameModInstaller).Assembly.GetManifestResourceStream("ZenithLauncher.ZenithClientMod.zip")
-        ?? throw new InvalidOperationException("Use the packaged launcher or install the Zenith mod manually.");
 
     private static bool SupportsDirectSession(string directory)
     {
@@ -187,7 +180,7 @@ internal static class GameModInstaller
             files.All(IsModFileName) && HasFiles(directory, files) ? lines[0] : null;
     }
 
-    private static void StageUpdate(Stream package, string staging, string? sha256)
+    private static void StageUpdate(Stream package, string staging, string sha256)
     {
         using var archive = new ZipArchive(package, ZipArchiveMode.Read);
         const long maxExpandedSize = 128 * 1024 * 1024;
@@ -202,8 +195,7 @@ internal static class GameModInstaller
         archive.ExtractToDirectory(staging);
         if (!HasFiles(staging, files))
             throw new InvalidDataException("The server's mod update archive is incomplete.");
-        if (sha256 is not null)
-            File.WriteAllLines(Path.Combine(staging, ReleaseReceipt), files.Prepend(sha256));
+        File.WriteAllLines(Path.Combine(staging, ReleaseReceipt), files.Prepend(sha256));
     }
 
     private static bool IsModFileName(string name) => name.Length <= 240 &&
@@ -273,7 +265,7 @@ internal static class GameModInstaller
                     if (installedHash.AsSpan().SequenceEqual(sourceHash) || Cpp2IlCompatibility.IsFixedCopy(sourceHash, installedHash))
                         continue;
                 }
-                throw new IOException($"The existing file differs from the bundled version: {target}");
+                throw new IOException($"The existing file differs from the downloaded version: {target}");
             }
             files.Add(new(source, target));
         }

@@ -302,7 +302,9 @@ internal sealed class LauncherWindow : Form
 
         _status.Text = "Checking for Zenith mod updates…";
         var release = await ClientModRelease.CheckAsync(Http, server);
-        if (release is null || (directApiSession && release.AssemblyMajor < GameModInstaller.DirectSessionAssemblyMajor)) return null;
+        if (release is null) return null;
+        if (directApiSession && release.AssemblyMajor < GameModInstaller.DirectSessionAssemblyMajor)
+            throw new InvalidDataException("The server's Zenith mod release needs an update to support its direct HTTPS session.");
 
         var origin = server.GetLeftPart(UriPartial.Authority);
         if (_trustedModSources.Contains(origin)) return release;

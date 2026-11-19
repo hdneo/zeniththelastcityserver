@@ -24,8 +24,14 @@ public static class ZfCodec
     public static void Xor(Span<byte> data, ReadOnlySpan<byte> key)
     {
         if (key.IsEmpty) return;
-        for (var i = 0; i < data.Length; i++)
-            data[i] ^= key[i % key.Length];
+        while (!data.IsEmpty)
+        {
+            var length = Math.Min(data.Length, key.Length);
+            var block = data[..length];
+            for (var i = 0; i < block.Length; i++)
+                block[i] ^= key[i];
+            data = data[length..];
+        }
     }
 
     /// <summary>Builds the LiteNetLib payload for an operation.</summary>
@@ -35,10 +41,17 @@ public static class ZfCodec
     public static byte[] FramePayload(ReadOnlySpan<byte> payload, byte[]? key)
     {
         var buf = new byte[4 + payload.Length];
-        BinaryPrimitives.WriteInt32LittleEndian(buf, payload.Length);
-        payload.CopyTo(buf.AsSpan(4));
-        if (key is not null) Xor(buf.AsSpan(4), key);
+        WriteFrame(payload, key, buf);
         return buf;
+    }
+
+    /// <summary>Writes a frame into a buffer with room for the four-byte header and payload.</summary>
+    public static void WriteFrame(ReadOnlySpan<byte> payload, byte[]? key, Span<byte> frame)
+    {
+        var body = frame.Slice(4, payload.Length);
+        BinaryPrimitives.WriteInt32LittleEndian(frame, payload.Length);
+        payload.CopyTo(body);
+        if (key is not null) Xor(body, key);
     }
 
     /// <summary>Reads [int32 len][payload] from a LiteNetLib message and decrypts it if needed.</summary>

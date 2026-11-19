@@ -29,6 +29,7 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
 
     public void OnStart(ZenFabricRuntime rt)
     {
+        characters.PreloadEncounters();
         // These singleton IDs are the targets used by the stock client.
         CreateSystem(rt, 2, Ids.PlayerCreator, "PlayerCreator");
         CreateSystem(rt, 4, Ids.CharacterSpawnerComponent, "CharacterSpawner");
@@ -127,7 +128,7 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
             case (StarterWeapons.Grabbable or EnemyLoot.Ownership, 1)
                 when e.VisibleToWorker == caller.WorkerEntityId && e.Components.ContainsKey(StarterWeapons.Bow):
                 return characters.HandleEquippedBowInteraction(rt, caller, req, e);
-            case (StarterWeapons.Bow, 1 or 2 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
+            case (StarterWeapons.Bow, 1 or 2 or 4 or 5) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleBow(rt, caller, req, e);
             case (StarterWeapons.Hookshot, 1 or 2) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleGrapple(rt, caller, req, e);
@@ -141,6 +142,8 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
                 return characters.HandleSkillTree(rt, caller, req, e);
             case (StarterWeapons.Projectile, 3) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.HandleProjectileHit(rt, caller, req, e);
+            case (CharacterEntities.Combat, 5) when e.VisibleToWorker == caller.WorkerEntityId:
+                return characters.HandleProjectileAttackNotice(rt, caller, req, e);
             case (StarterWeapons.Projectile, 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.EndStarterProjectile(rt, caller, req, e);
             case (CharacterEntities.Friend or CharacterEntities.InviteRequestHandler, 1 or 2)
@@ -150,7 +153,8 @@ public sealed class DefaultGameLogic(ServerOptions opts, CharacterCommands chara
             case (Ids.CharacterCredentialsComponent, NameplateCommands.GetAvailableTitles):
             case (Ids.PlayerWorldPersistenceComponent, NameplateCommands.SetTitle):
                 return characters.HandleNameplateCommand(rt, caller, req, e);
-            case (Ids.PlayerWorldComponent, 2 or 4 or 10 or WorldEntry.LeaveReimaginedSession) when e.VisibleToWorker == caller.WorkerEntityId:
+            case (Ids.PlayerWorldComponent, 2 or 4 or 10 or WorldEntry.GetReimaginedSessionData or WorldEntry.LeaveReimaginedSession)
+                when e.VisibleToWorker == caller.WorkerEntityId:
             case (Ids.TeleportComponent, 1 or 3 or 4) when e.VisibleToWorker == caller.WorkerEntityId:
                 return characters.TryHandleWorldEntry(rt, caller, req, e);
         }

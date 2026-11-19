@@ -1,4 +1,7 @@
+using System.Buffers.Binary;
 using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography;
@@ -14,14 +17,23 @@ namespace ZenithServer.ZenFabric;
 /// Re-implementation of the "ZenFabric" runtime (Ramen VR's replacement for the SpatialOS runtime).
 /// Manages worker connections (LiteNetLib/UDP), entities, components, authority and commands.
 ///
-/// Threading: everything runs on a single runtime thread (PollEvents loop).
-/// Access from other threads only via <see cref="Post"/>.
+/// After startup, the runtime thread owns the world state and processes network events.
+/// Access the running world from other threads via <see cref="Post"/>.
 /// </summary>
 public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
 {
     /// <summary>Virtual worker entity ID of the built-in server game logic (C#).</summary>
     public const long InternalWorkerEntityId = 1;
+    internal const int TickPeriodMs = 100;
     private const int SceneEntryDelayMs = 100;
+    private const int EnemyHudReadyDelayMs = 750;
+    private const int EnemyHudLateReadyDelayMs = 2_500;
+    private static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds(TickPeriodMs);
+    private static readonly TimeSpan WorkBudget = TimeSpan.FromMilliseconds(5);
+    private static readonly TimeSpan WorldSaveInterval = TimeSpan.FromSeconds(30);
+    private static readonly Meter TickMeter = new("Zenith.ZenFabric");
+    private static readonly Histogram<double> TickIntervalMs = TickMeter.CreateHistogram<double>("zenith.tick.interval", "ms");
+    private static readonly Histogram<double> TickDurationMs = TickMeter.CreateHistogram<double>("zenith.tick.duration", "ms");
 
     private readonly ServerOptions _opts;
     private readonly AccountStore _accounts;
@@ -29,16 +41,22 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     private readonly ILogger<ZenFabricRuntime> _log;
     private readonly ConcurrentQueue<Action> _queue = new();
     private readonly Dictionary<int, WorkerConnection> _workers = new();
+    private readonly Dictionary<long, WorkerConnection> _readyWorkers = new();
+    private readonly Dictionary<(string Realm, string Area), HashSet<WorkerConnection>> _workersByArea = new();
     private readonly Dictionary<long, (WorkerConnection Caller, long OriginalRequestId, uint ComponentId, uint CommandIndex)> _pendingCommands = new();
     private readonly RSA _rsa;
-    private readonly ZfCaptureWriter? _capture;
+    private ZfCaptureWriter? _capture;
     private readonly IGameStorage _storage;
     private NetManager? _net;
+    private Task _worldSave = Task.CompletedTask;
     private long _nextServerRequestId = 1_000_000;
 
     public EntityStore Entities { get; } = new();
     public IEnumerable<WorkerConnection> Workers => _workers.Values;
-    public IEnumerable<WorkerConnection> ReadyWorkers => _workers.Values.Where(w => w.State == WorkerState.Ready);
+    public IEnumerable<WorkerConnection> ReadyWorkers => _readyWorkers.Values;
+
+    internal IReadOnlyCollection<WorkerConnection> WorkersInArea((string Realm, string Area)? space) =>
+        space is { } key && _workersByArea.TryGetValue(key, out var workers) ? workers : Array.Empty<WorkerConnection>();
 
     public ZenFabricRuntime(ServerOptions opts, AccountStore accounts, IGameStorage storage, IGameLogic logic,
         ILogger<ZenFabricRuntime> log)
@@ -50,7 +68,19 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         _log = log;
         _rsa = ZfCodec.LoadOrCreateRsa(Path.Combine(opts.DataDirectory, "zenfabric_rsa.pem"));
         if (opts.ZenFabric.CapturePackets)
-            _capture = new ZfCaptureWriter(Path.Combine(opts.DataDirectory, "logs", $"zenfabric-{DateTime.Now:yyyyMMdd-HHmmss}.zfcap"));
+        {
+            var path = Path.Combine(opts.DataDirectory, "logs", $"zenfabric-{DateTime.UtcNow:yyyyMMdd-HHmmssfff}.zfcap");
+            try
+            {
+                _capture = new ZfCaptureWriter(path);
+                _log.LogInformation("Recording {Mode} ZenFabric packets to {Path}",
+                    opts.Auth.RequireLauncherSignIn ? "selected gameplay" : "all", path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _log.LogWarning(ex, "Could not start ZenFabric packet capture at {Path}", path);
+            }
+        }
     }
 
     /// <summary>Runs an action on the runtime thread.</summary>
@@ -69,12 +99,13 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         worker.Peer.Disconnect();
     }
 
-    protected override Task ExecuteAsync(CancellationToken stoppingToken) =>
-        Task.Factory.StartNew(() => Loop(stoppingToken), stoppingToken, TaskCreationOptions.LongRunning, TaskScheduler.Default);
-
-    private void Loop(CancellationToken ct)
+    public override Task StartAsync(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         Entities.RestoreSnapshot(_storage.LoadWorld());
+        _logic.OnStart(this);
+        cancellationToken.ThrowIfCancellationRequested();
+
         _net = new NetManager(this)
         {
             DisconnectTimeout = _opts.ZenFabric.DisconnectTimeoutMs,
@@ -84,48 +115,111 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         var bindAddress = IPAddress.Parse(_opts.ZenFabric.BindAddress);
         if (!bindAddress.Equals(IPAddress.Any)) _net.IPv6Mode = IPv6Mode.Disabled;
         if (!_net.Start(bindAddress, IPAddress.IPv6Any, _opts.ZenFabric.Port))
-        {
-            _log.LogCritical("ZenFabric: UDP port {Port} could not be opened", _opts.ZenFabric.Port);
-            return;
-        }
+            throw new InvalidOperationException($"ZenFabric UDP port {_opts.ZenFabric.Port} could not be opened.");
         _log.LogInformation("ZenFabric runtime listening on UDP {Port} (LiteNetLib, protocol 13, window 512). Public address: {Host}", _opts.ZenFabric.Port, _opts.PublicHost);
-        _logic.OnStart(this);
-
-        var lastSave = DateTime.UtcNow;
-        var lastTick = DateTime.UtcNow;
-        while (!ct.IsCancellationRequested)
-        {
-            _net.PollEvents();
-            while (_queue.TryDequeue(out var a))
-            {
-                try { a(); } catch (Exception ex) { _log.LogError(ex, "Error in runtime action"); }
-            }
-            var now = DateTime.UtcNow;
-            if (now - lastTick > TimeSpan.FromMilliseconds(100))
-            {
-                lastTick = now;
-                try
-                {
-                    RevealSceneAnchors();
-                    _logic.Tick(this);
-                }
-                catch (Exception ex) { _log.LogError(ex, "Error in GameLogic.Tick"); }
-            }
-            if (now - lastSave > TimeSpan.FromSeconds(30))
-            {
-                lastSave = now;
-                SaveWorld();
-            }
-            Thread.Sleep(1);
-        }
-        SaveWorld();
-        _net.Stop();
-        _capture?.Dispose();
+        return base.StartAsync(cancellationToken);
     }
 
-    private void SaveWorld()
+    protected override Task ExecuteAsync(CancellationToken stoppingToken) =>
+        Task.Factory.StartNew(() => Loop(_net!, stoppingToken), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+
+    private void Loop(NetManager net, CancellationToken ct)
     {
-        try { _storage.SaveWorld(Entities.WriteSnapshot()); }
+        try
+        {
+            var lastSave = Stopwatch.GetTimestamp();
+            var lastTick = lastSave;
+            long? lastWarning = null;
+            var longestPoll = TimeSpan.Zero;
+            var longestActionBatch = TimeSpan.Zero;
+            var captureTime = TimeSpan.Zero;
+            while (!ct.IsCancellationRequested)
+            {
+                var now = Stopwatch.GetTimestamp();
+                var interval = Stopwatch.GetElapsedTime(lastTick, now);
+                if (interval >= TickInterval)
+                {
+                    lastTick = now;
+                    try
+                    {
+                        RevealSceneAnchors();
+                        _logic.Tick(this);
+                    }
+                    catch (Exception ex) { _log.LogError(ex, "Error in GameLogic.Tick"); }
+
+                    var duration = Stopwatch.GetElapsedTime(now);
+                    TickIntervalMs.Record(interval.TotalMilliseconds);
+                    TickDurationMs.Record(duration.TotalMilliseconds);
+                    if ((interval.TotalMilliseconds >= 150 || duration.TotalMilliseconds >= 50) &&
+                        (lastWarning is null || Stopwatch.GetElapsedTime(lastWarning.Value, now) >= TimeSpan.FromSeconds(10)))
+                    {
+                        lastWarning = now;
+                        _log.LogWarning(
+                            "Slow ZenFabric tick: interval {IntervalMs:F1} ms, work {TickMs:F1} ms, longest network poll {PollMs:F1} ms, longest posted work {ActionMs:F1} ms, snapshot capture {SnapshotMs:F1} ms, {Workers} ready workers in {Areas} areas",
+                            interval.TotalMilliseconds, duration.TotalMilliseconds, longestPoll.TotalMilliseconds,
+                            longestActionBatch.TotalMilliseconds, captureTime.TotalMilliseconds, _readyWorkers.Count, _workersByArea.Count);
+                    }
+                    longestPoll = longestActionBatch = captureTime = TimeSpan.Zero;
+                }
+
+                var pollStart = Stopwatch.GetTimestamp();
+                var networkBusy = PollNetwork(net, pollStart);
+                var actionsStart = Stopwatch.GetTimestamp();
+                var pollTime = Stopwatch.GetElapsedTime(pollStart, actionsStart);
+                if (pollTime > longestPoll) longestPoll = pollTime;
+                var actionsBusy = RunPostedActions(actionsStart);
+                var actionTime = Stopwatch.GetElapsedTime(actionsStart);
+                if (actionTime > longestActionBatch) longestActionBatch = actionTime;
+
+                if (_worldSave.IsCompleted && Stopwatch.GetElapsedTime(lastSave) >= WorldSaveInterval)
+                {
+                    lastSave = Stopwatch.GetTimestamp();
+                    SaveWorld(inBackground: true);
+                    captureTime = Stopwatch.GetElapsedTime(lastSave);
+                }
+                if (!networkBusy && !actionsBusy) Thread.Sleep(1);
+            }
+        }
+        finally
+        {
+            net.Stop();
+            _worldSave.GetAwaiter().GetResult();
+            SaveWorld(inBackground: false);
+            CloseCapture();
+        }
+    }
+
+    private static bool PollNetwork(NetManager net, long started)
+    {
+        while (net.PollEvents(1) != 0)
+            if (Stopwatch.GetElapsedTime(started) >= WorkBudget) return true;
+        return false;
+    }
+
+    private bool RunPostedActions(long started)
+    {
+        while (_queue.TryDequeue(out var action))
+        {
+            try { action(); } catch (Exception ex) { _log.LogError(ex, "Error in runtime action"); }
+            if (Stopwatch.GetElapsedTime(started) >= WorkBudget) return true;
+        }
+        return false;
+    }
+
+    private void SaveWorld(bool inBackground)
+    {
+        try
+        {
+            var snapshot = Entities.WriteSnapshot();
+            if (inBackground) _worldSave = Task.Run(() => WriteWorld(snapshot));
+            else WriteWorld(snapshot);
+        }
+        catch (Exception ex) { _log.LogWarning(ex, "World snapshot could not be captured"); }
+    }
+
+    private void WriteWorld(string snapshot)
+    {
+        try { _storage.SaveWorld(snapshot); }
         catch (Exception ex) { _log.LogWarning(ex, "World could not be saved"); }
     }
 
@@ -136,18 +230,92 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     public void Send(WorkerConnection w, ZfOp op)
     {
         if (w.State == WorkerState.Closed) return;
-        var payload = op.Serialize();
-        _capture?.Write(Direction.ServerToClient, w.Id, payload);
+        SendPayload(w, op, op.Serialize());
+    }
+
+    private void SendPayload(WorkerConnection w, ZfOp op, byte[] payload)
+    {
+        if (_capture is not null && (!_opts.Auth.RequireLauncherSignIn ||
+            w.State == WorkerState.Ready && GameplayCapture.Includes(Direction.ServerToClient, op)))
+            WriteCapture(Direction.ServerToClient, w.Id, payload);
         if (_opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Pong or OpCode.Ping))
-            _log.LogInformation("  -> {Worker}: {Op}", w.Id, OpDescriber.Summary(op));
-        w.Peer.Send(ZfCodec.FramePayload(payload, w.Key), DeliveryMethod.ReliableOrdered);
+            _log.LogInformation("  -> {Worker}: {Op}", w.Id, DescribeOutgoing(op));
+        var frameLength = sizeof(int) + payload.Length;
+        Span<byte> frame = frameLength <= 512 ? stackalloc byte[frameLength] : new byte[frameLength];
+        ZfCodec.WriteFrame(payload, w.Key, frame);
+        w.Peer.Send(frame, DeliveryMethod.ReliableOrdered);
+    }
+
+    private void WriteCapture(Direction direction, int workerId, byte[] payload)
+    {
+        try { _capture?.Write(direction, workerId, payload); }
+        catch (IOException ex)
+        {
+            _log.LogWarning(ex, "ZenFabric packet capture stopped after a write failure");
+            CloseCapture();
+        }
+    }
+
+    private void CloseCapture()
+    {
+        var capture = _capture;
+        _capture = null;
+        try { capture?.Dispose(); }
+        catch (IOException ex) { _log.LogWarning(ex, "Could not close the ZenFabric packet capture"); }
+    }
+
+    private string DescribeOutgoing(ZfOp op)
+    {
+        var summary = OpDescriber.Summary(op);
+        if (op is AddEntityOp added && Entities.Get(added.EntityId) is { IsAreaOwned: true, EntityType: { } prefab })
+            return $"{summary} prefab={prefab}";
+        if (op is not ComponentUpdateOp { Data.Length: >= 6 } update) return summary;
+
+        // Read the count or health value only when it is the first field in this delta.
+        var field = BinaryPrimitives.ReadUInt16LittleEndian(update.Data);
+        var body = update.Data.AsSpan(2);
+        return (update.ComponentId, field) switch
+        {
+            (CharacterEntities.PlayerAggroMap, 1) => $"{summary} targets={BinaryPrimitives.ReadInt32LittleEndian(body)}",
+            (CharacterEntities.PublicActorStats, 9) => $"{summary} health={BinaryPrimitives.ReadInt32LittleEndian(body)}",
+            (CharacterEntities.Combat, 1007) when body.Length >= 10 &&
+                BinaryPrimitives.ReadInt32LittleEndian(body) == body.Length - 4 &&
+                BinaryPrimitives.ReadUInt16LittleEndian(body[4..]) == 1 =>
+                $"{summary} attack={BinaryPrimitives.ReadInt32LittleEndian(body[6..])}",
+            _ => summary,
+        };
     }
 
     public void Broadcast(ZfOp op, WorkerConnection? except = null, Func<WorkerConnection, bool>? filter = null)
     {
+        byte[]? payload = null;
         foreach (var w in ReadyWorkers)
             if (w != except && (filter is null || filter(w)))
-                Send(w, op);
+                SendPayload(w, op, payload ??= op.Serialize());
+    }
+
+    // Global entities go to all workers. Area entities and player entities go to their current audiences.
+    private IEnumerable<WorkerConnection> EntityAudience(StoredEntity entity)
+    {
+        var ownerId = entity.VisibleToWorker ?? (entity.Components.ContainsKey(Ids.Worker) ? entity.Id : (long?)null);
+        if (ownerId is null && entity.SharedSpace is null)
+        {
+            foreach (var worker in ReadyWorkers) yield return worker;
+            yield break;
+        }
+
+        if (ownerId is { } id && _readyWorkers.TryGetValue(id, out var owner))
+            yield return owner;
+        foreach (var peer in WorkersInArea(entity.SharedSpace))
+            if (peer.WorkerEntityId != ownerId) yield return peer;
+    }
+
+    private void BroadcastComponent(StoredEntity entity, uint componentId, ZfOp op, WorkerConnection? except = null)
+    {
+        byte[]? payload = null;
+        foreach (var worker in EntityAudience(entity))
+            if (worker != except && worker.VisibleEntities.Contains(entity.Id) && CanSeeComponent(entity, worker, componentId))
+                SendPayload(worker, op, payload ??= op.Serialize());
     }
 
     // =====================================================================
@@ -163,7 +331,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         var peer = request.Accept();
         var w = new WorkerConnection { Peer = peer, JoinToken = key };
         _workers[peer.Id] = w;
-        _log.LogInformation("ZenFabric: connection from {Remote} (joinToken={Token})", w.Remote, Short(key));
+        _log.LogInformation("ZenFabric: connection from {Remote}", w.Remote);
     }
 
     public void OnPeerConnected(NetPeer peer)
@@ -181,6 +349,8 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         _log.LogInformation("ZenFabric: {Worker} disconnected ({Reason})", w.Display, info.Reason);
         if (wasReady)
         {
+            _readyWorkers.Remove(w.WorkerEntityId);
+            RemoveAreaWorker(w, w.SharedSpace);
             try { _logic.OnWorkerDisconnected(this, w); } catch (Exception ex) { _log.LogError(ex, "OnWorkerDisconnected"); }
             if (Entities.Get(w.WorkerEntityId) is not null) DeleteEntity(w.WorkerEntityId, null);
             foreach (var key in _pendingCommands.Where(p => p.Value.Caller == w).Select(p => p.Key).ToList())
@@ -201,24 +371,28 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         byte[] payload;
         try
         {
-            payload = ZfCodec.Unframe(reader.GetRemainingBytes(), w.Key);
+            payload = ZfCodec.Unframe(reader.GetRemainingBytesSegment().AsSpan(), w.Key);
         }
         catch (Exception ex)
         {
             _log.LogWarning("ZenFabric: invalid frame from {Worker}: {Msg}", w.Display, ex.Message);
             return;
         }
-        _capture?.Write(Direction.ClientToServer, w.Id, payload);
+        if (!_opts.Auth.RequireLauncherSignIn) WriteCapture(Direction.ClientToServer, w.Id, payload);
 
         ZfOp op;
         try { op = ZfOps.Parse(payload); }
-        catch (Exception ex)
+        catch (Exception)
         {
-            _log.LogWarning("ZenFabric: op from {Worker} not parsable ({Msg}): {Hex}", w.Display, ex.Message, OpDescriber.Hex(payload, 64));
+            _log.LogWarning("ZenFabric: could not parse op from {Worker} ({Length} bytes)", w.Display, payload.Length);
             return;
         }
 
-        if (_opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Ping or OpCode.Pong))
+        if (_capture is not null && _opts.Auth.RequireLauncherSignIn && w.State == WorkerState.Ready &&
+            GameplayCapture.Includes(Direction.ClientToServer, op))
+            WriteCapture(Direction.ClientToServer, w.Id, payload);
+
+        if (_opts.ZenFabric.VerboseOps && op.Code is not (OpCode.Ping or OpCode.Pong or OpCode.AuthWorker))
             _log.LogInformation("  <- {Worker}: {Op}", w.Id, OpDescriber.Summary(op));
 
         try { Dispatch(w, op); }
@@ -301,6 +475,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         w.WorkerEntityId = Entities.Allocate();
         w.WorkerId = w.Session?.PlayFabId ?? $"{w.WorkerType}{w.WorkerEntityId}";
         w.State = WorkerState.Ready;
+        _readyWorkers.Add(w.WorkerEntityId, w);
         _log.LogInformation("ZenFabric: worker authenticated: {Worker} (key {Len} bytes)", w.Display, w.Key.Length);
 
         Send(w, new InitWorkerOp { WorkerEntityId = w.WorkerEntityId });
@@ -333,22 +508,40 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     public void SetPlayerArea(WorkerConnection worker, string? area)
     {
         (string, string)? space = area is null ? null : (worker.Realm, area);
-        if (worker.SharedSpace == space) return;
+        var oldSpace = worker.SharedSpace;
+        if (oldSpace == space) return;
+        RemoveAreaWorker(worker, oldSpace);
         worker.SharedSpace = space;
+        if (worker.State == WorkerState.Ready && space is { } key)
+        {
+            if (!_workersByArea.TryGetValue(key, out var workers))
+                _workersByArea.Add(key, workers = []);
+            workers.Add(worker);
+        }
         // The world update lets the client register its map's prewarm IDs before the anchors arrive.
         worker.SceneAnchorsAt = space is null ? 0 : Environment.TickCount64 + SceneEntryDelayMs;
+        worker.EnemyVitals.Clear();
         foreach (var entity in Entities.Entities.Values.Where(e => e.ShareInArea))
         {
             if (entity.VisibleToWorker == worker.WorkerEntityId)
             {
                 entity.SharedSpace = space;
-                foreach (var peer in ReadyWorkers) RefreshVisibility(peer, entity);
+                foreach (var peer in WorkersInArea(oldSpace)) RefreshVisibility(peer, entity);
+                foreach (var peer in WorkersInArea(space)) RefreshVisibility(peer, entity);
+                if (space is null && worker.State == WorkerState.Ready) RefreshVisibility(worker, entity);
             }
             else
             {
                 RefreshVisibility(worker, entity);
             }
         }
+    }
+
+    private void RemoveAreaWorker(WorkerConnection worker, (string Realm, string Area)? space)
+    {
+        if (space is not { } key || !_workersByArea.TryGetValue(key, out var workers)) return;
+        workers.Remove(worker);
+        if (workers.Count == 0) _workersByArea.Remove(key);
     }
 
     private void RefreshVisibility(WorkerConnection worker, StoredEntity entity)
@@ -382,6 +575,14 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
                 Send(w, new ComponentUpdateOp { EntityId = e.Id, ComponentId = cid, Data = u });
         }
         UpdateAuthority(w, e);
+        // The stock enemy HUD can bind after the component snapshot has already arrived.
+        if (e.IsAreaOwned && e.Components.ContainsKey(CharacterEntities.PublicActorStats) &&
+            e.Components.ContainsKey(CharacterEntities.Combat))
+        {
+            var now = Environment.TickCount64;
+            w.EnemyVitals.Enqueue(e.Id, now + EnemyHudReadyDelayMs);
+            w.EnemyVitals.Enqueue(e.Id, now + EnemyHudLateReadyDelayMs);
+        }
     }
 
     private void RevealSceneAnchors()
@@ -392,7 +593,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             if (worker.SceneAnchorsAt == 0 || now < worker.SceneAnchorsAt) continue;
             worker.SceneAnchorsAt = 0;
             foreach (var entity in Entities.Entities.Values)
-                if (entity.IsAreaOwned && entity.EntityType == EncounterSignals.Prefab && IsVisibleTo(entity, worker))
+                if (entity.IsAreaOwned && entity.SharedSpace == worker.SharedSpace && entity.EntityType == EncounterSignals.Prefab)
                     MakeVisible(worker, entity);
         }
     }
@@ -464,8 +665,8 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         var id = entityId != 0 ? entityId : Entities.Allocate();
         var e = Entities.Create(id, components, visibleToWorker, shareInArea);
         if (shareInArea)
-            e.SharedSpace = space ?? ReadyWorkers.FirstOrDefault(w => w.WorkerEntityId == visibleToWorker)?.SharedSpace;
-        foreach (var w in ReadyWorkers.ToList())
+            e.SharedSpace = space ?? (visibleToWorker is { } ownerId ? _readyWorkers.GetValueOrDefault(ownerId)?.SharedSpace : null);
+        foreach (var w in EntityAudience(e))
             if (IsVisibleTo(e, w)) MakeVisible(w, e);
         return e;
     }
@@ -473,11 +674,10 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
     public void ReplaceComponentSnapshot(StoredEntity entity, uint componentId, byte[] snapshot, byte[] update)
     {
         entity.Components[componentId] = new StoredComponent { Data = snapshot };
-        Broadcast(new ComponentUpdateOp { EntityId = entity.Id, ComponentId = componentId, Data = update },
-            filter: worker => worker.VisibleEntities.Contains(entity.Id) && CanSeeComponent(entity, worker, componentId));
+        BroadcastComponent(entity, componentId, new ComponentUpdateOp { EntityId = entity.Id, ComponentId = componentId, Data = update });
         if (componentId == Ids.AuthorityDelegation)
-            foreach (var worker in ReadyWorkers.Where(worker => worker.VisibleEntities.Contains(entity.Id)))
-                UpdateAuthority(worker, entity);
+            foreach (var worker in EntityAudience(entity))
+                if (worker.VisibleEntities.Contains(entity.Id)) UpdateAuthority(worker, entity);
     }
 
     private void HandleCreateEntity(WorkerConnection w, CreateEntityRequestOp c)
@@ -513,7 +713,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
                 Send(missing.Worker, new DeleteEntityResponseOp { RequestId = missing.RequestId, EntityId = entityId, Status = StatusCode.NotFound, Message = "Entity not found" });
             return;
         }
-        foreach (var w in ReadyWorkers) HideEntity(w, entityId);
+        foreach (var w in entity!.ShareInArea ? EntityAudience(entity) : ReadyWorkers) HideEntity(w, entityId);
         if (requester is { } r)
             Send(r.Worker, new DeleteEntityResponseOp { RequestId = r.RequestId, EntityId = entityId, Status = StatusCode.Success });
     }
@@ -542,7 +742,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         if (e is null || !HasOwnerAccess(e, w)) { _log.LogWarning("AddComponent for unknown entity {Id}", a.EntityId); return; }
         if (e.VisibleToWorker is not null && AuthoritativeWorkerFor(e, a.Data.ComponentId) != w.WorkerEntityId) return;
         e.Components[a.Data.ComponentId] = new StoredComponent { Data = a.Data.Data };
-        Broadcast(a, except: w, filter: x => x.VisibleEntities.Contains(e.Id) && CanSeeComponent(e, x, a.Data.ComponentId));
+        BroadcastComponent(e, a.Data.ComponentId, a, except: w);
         if (a.Data.ComponentId == Ids.AuthorityDelegation)
             foreach (var x in ReadyWorkers) UpdateAuthority(x, e);
     }
@@ -561,7 +761,7 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
         Entities.ApplyUpdate(e, u.ComponentId, u.Data, _opts.ZenFabric.MaxUpdateLogPerComponent);
         if (auth == w.WorkerEntityId && u.ComponentId is Ids.Position or Ids.ZSyncComponent)
             _logic.OnComponentUpdate(this, w, u);
-        Broadcast(u, except: w, filter: x => x.VisibleEntities.Contains(e.Id) && CanSeeComponent(e, x, u.ComponentId));
+        BroadcastComponent(e, u.ComponentId, u, except: w);
         if (u.ComponentId == Ids.AuthorityDelegation)
             foreach (var x in ReadyWorkers) UpdateAuthority(x, e);
     }
@@ -637,5 +837,4 @@ public sealed class ZenFabricRuntime : BackgroundService, INetEventListener
             ComponentId = req.ComponentId, CommandIndex = req.CommandIndex,
         });
 
-    private static string Short(string s) => s.Length <= 10 ? s : s[..10] + "…";
 }

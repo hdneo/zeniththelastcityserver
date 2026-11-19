@@ -16,6 +16,157 @@ namespace ZenithServer.Tests;
 public sealed class NameplateReplicationTests
 {
     [Fact]
+    public async Task LauncherCaptureRecordsGameplayWithoutLoginPackets()
+    {
+        await using var realm = new Realm(captureWithLauncherSignIn: true);
+        await realm.Start();
+        var player = realm.Connect(realm.Accounts.Create("CapturePlayer", null));
+        await realm.OnRuntime(rt =>
+        {
+            var worker = rt.ReadyWorkers.Single(w => w.WorkerEntityId == player.WorkerId);
+            rt.Send(worker, new AddComponentOp
+            {
+                EntityId = player.PlayerId,
+                Data = new ComponentData(Ids.PlayerAuthComponent, [42]),
+            });
+            rt.Send(worker, new ComponentUpdateOp
+            {
+                EntityId = player.PlayerId,
+                ComponentId = CharacterEntities.PublicActorStats,
+                Data = EnemyEncounters.HealthUpdate(0).ToArray(),
+            });
+            return true;
+        });
+
+        var operations = realm.CapturedOperations();
+        Assert.Contains(operations, op => op is InitWorkerOp);
+        Assert.Contains(operations, op => op is ComponentUpdateOp
+            { ComponentId: CharacterEntities.PublicActorStats } update && update.EntityId == player.PlayerId);
+        Assert.DoesNotContain(operations, op => op is AuthWorkerOp or ProtocolSettingsOp ||
+            op is AddComponentOp add && add.Data.ComponentId == Ids.PlayerAuthComponent ||
+            op is CommandRequestOp { ComponentId: Ids.PlayerCreator } ||
+            op is CommandResponseOp { ComponentId: Ids.PlayerCreator });
+    }
+
+    [Fact]
+    public async Task IslandPortalsReplayOnlyWhileOpenAndShardsUseClientCoordinates()
+    {
+        const string area = "combat-island";
+        const uint sceneEvent = 4026;
+        const uint sceneString = 4042;
+        await using var realm = new Realm();
+        await realm.Start();
+        var player = realm.Connect(realm.Accounts.Create("IslandPlayer", null));
+        await realm.Area(player, area);
+        var anchorId = await realm.OnRuntime(rt =>
+        {
+            var worker = rt.ReadyWorkers.Single(w => w.WorkerEntityId == player.WorkerId);
+            return EncounterSignals.Create(rt, worker.SharedSpace!.Value, new("combat-island", default)).Id;
+        });
+        realm.Wait(() => player.Components.ContainsKey((anchorId, Ids.Metadata)));
+
+        await realm.OnRuntime(rt =>
+        {
+            EncounterSignals.SetCombatPortals(rt, rt.Entities.Get(anchorId)!, open: true);
+            return true;
+        });
+        var joinedDuringCombat = realm.Connect(realm.Accounts.Create("CombatJoiner", null));
+        await realm.Area(joinedDuringCombat, area);
+        realm.Wait(() => SawEvent(player, EncounterSignals.OpenCombatPortals) &&
+            SawEvent(joinedDuringCombat, EncounterSignals.OpenCombatPortals));
+
+        await realm.OnRuntime(rt =>
+        {
+            var anchor = rt.Entities.Get(anchorId)!;
+            EncounterSignals.SetCombatPortals(rt, anchor, open: false);
+            EncounterSignals.SetShardProgress(rt, anchor, 1, (7719.987f, -100.73f, 1855.473f));
+            EncounterSignals.SendEvent(rt, anchor, "LootChest_Minor");
+            return true;
+        });
+
+        var joinedAfterClear = realm.Connect(realm.Accounts.Create("ClearedJoiner", null));
+        await realm.Area(joinedAfterClear, area);
+        realm.Wait(() => SawEvent(player, EncounterSignals.CloseCombatPortals) &&
+            SawEvent(joinedDuringCombat, EncounterSignals.CloseCombatPortals) &&
+            SawEvent(joinedAfterClear, "LootChest_Minor"));
+        Assert.False(SawEvent(joinedAfterClear, EncounterSignals.OpenCombatPortals));
+        Assert.False(SawEvent(joinedAfterClear, EncounterSignals.CloseCombatPortals));
+
+        var shard = Assert.Single(player.Updates, update => update.EntityId == anchorId && update.ComponentId == sceneString);
+        Assert.Equal("7719.987,-100.73,1855.473", ReadString(shard.Data));
+
+        bool SawEvent(Realm.Client client, string name) => client.Updates.Any(update =>
+        {
+            if (update.EntityId != anchorId || update.ComponentId != sceneEvent) return false;
+            var reader = new SchemaReader(update.Data);
+            Assert.Equal(1001u, reader.ReadFieldId());
+            return ReadString(reader.ReadBytesSpan()) == name;
+        });
+
+        static string? ReadString(ReadOnlySpan<byte> data)
+        {
+            var reader = new SchemaReader(data);
+            Assert.Equal(1u, reader.ReadFieldId());
+            return reader.ReadOptionalString();
+        }
+    }
+
+    [Fact]
+    public async Task AreaEntityUpdatesFollowGateTransfersAndStayInsideTheirRealm()
+    {
+        await using var realm = new Realm();
+        await realm.Start();
+        var player = realm.Connect(realm.Accounts.Create("Player", null));
+        var sameGate = realm.Connect(realm.Accounts.Create("SameGate", null));
+        var otherGate = realm.Connect(realm.Accounts.Create("OtherGate", null));
+        var otherRealm = realm.Connect(realm.Accounts.Create("OtherRealm", null), "other-realm");
+
+        await realm.Area(player, "grove");
+        await realm.Area(sameGate, "grove");
+        await realm.Area(otherGate, "trials");
+        await realm.Area(otherRealm, "grove");
+        var entityId = await realm.OnRuntime(rt =>
+        {
+            var worker = rt.ReadyWorkers.Single(w => w.WorkerEntityId == player.WorkerId);
+            return rt.CreateAreaEntity(worker.SharedSpace!.Value,
+                [new(Ids.Position, StandardComponents.Position(0, 0, 0))]).Id;
+        });
+
+        async Task Move(int x)
+        {
+            await realm.OnRuntime(rt =>
+            {
+                var position = StandardComponents.Position(x, 0, 0);
+                rt.ReplaceComponentSnapshot(rt.Entities.Get(entityId)!, Ids.Position, position, position);
+                return true;
+            });
+            foreach (var client in new[] { player, sameGate, otherGate, otherRealm }) client.Flush();
+        }
+
+        bool SawPosition(Realm.Client client, int x) =>
+            client.Updates.Any(update => update.EntityId == entityId && update.ComponentId == Ids.Position &&
+                update.Data.AsSpan().SequenceEqual(StandardComponents.Position(x, 0, 0)));
+
+        await Move(1);
+        Assert.True(SawPosition(sameGate, 1));
+        Assert.False(SawPosition(otherGate, 1));
+        Assert.False(SawPosition(otherRealm, 1));
+
+        await realm.Area(sameGate, "trials");
+        await realm.Area(otherGate, "grove");
+        await Move(2);
+        Assert.Contains(entityId, sameGate.Removed);
+        Assert.False(SawPosition(sameGate, 2));
+        Assert.Equal(StandardComponents.Position(1, 0, 0), otherGate.Components[(entityId, Ids.Position)]);
+        Assert.True(SawPosition(otherGate, 2));
+        Assert.False(SawPosition(otherRealm, 2));
+
+        await realm.OnRuntime(rt => { rt.DeleteEntity(entityId, null); return true; });
+        otherGate.Flush();
+        Assert.Contains(entityId, otherGate.Removed);
+    }
+
+    [Fact]
     public async Task NativeCommandsReplicateTitlesToPeersLateJoinersAndReconnectingOwners()
     {
         await using var realm = new Realm();
@@ -137,16 +288,18 @@ public sealed class NameplateReplicationTests
         public AccountStore Accounts { get; }
         public CharacterCommands Characters { get; }
 
-        public Realm()
+        public Realm(bool captureWithLauncherSignIn = false)
         {
             Directory.CreateDirectory(_directory);
             using var socket = new UdpClient(0);
             _port = ((IPEndPoint)socket.Client.LocalEndPoint!).Port;
             var options = new ServerOptions { DataDirectory = _directory };
             options.Auth.AllowUnknownIdentityTokens = false;
+            options.Auth.RequireLauncherSignIn = captureWithLauncherSignIn;
             options.ZenFabric.BindAddress = "127.0.0.1";
             options.ZenFabric.Port = _port;
-            options.ZenFabric.CapturePackets = options.ZenFabric.VerboseOps = false;
+            options.ZenFabric.CapturePackets = captureWithLauncherSignIn;
+            options.ZenFabric.ShiftingIslesLayout = 4;
             var storage = new JsonGameStorage(_directory);
             Accounts = new(options, storage, NullLogger<AccountStore>.Instance);
             Characters = new(Accounts, options, new EnemyLootOptions(), TimeProvider.System, NullLogger<CharacterCommands>.Instance);
@@ -155,10 +308,15 @@ public sealed class NameplateReplicationTests
         }
 
         public Task Start() => _runtime.StartAsync(default);
-        public Client Connect(Account account)
+
+        public ZfOp[] CapturedOperations() =>
+            ZfCaptureReader.Read(Directory.GetFiles(Path.Combine(_directory, "logs"), "*.zfcap").Single())
+                .Select(record => ZfOps.Parse(record.Payload)).ToArray();
+
+        public Client Connect(Account account, string deployment = "nameplate-realm")
         {
             var session = Accounts.CreateSession(account);
-            Accounts.IssueJoinTokens(session, "nameplate-realm");
+            Accounts.IssueJoinTokens(session, deployment);
             var client = new Client(this, session, _port);
             _clients.Add(client);
             Wait(() => client.WorkerId != 0);
@@ -209,6 +367,7 @@ public sealed class NameplateReplicationTests
             private readonly NetManager _net;
             private byte[]? _key;
             private long _nextRequest = 1;
+            private long _pong;
             private readonly Dictionary<long, CommandResponseOp> _responses = [];
             public Dictionary<(long, uint), byte[]> Components { get; } = [];
             public List<ComponentUpdateOp> Updates { get; } = [];
@@ -235,6 +394,7 @@ public sealed class NameplateReplicationTests
                             _key = key;
                             break;
                         case InitWorkerOp init: WorkerId = init.WorkerEntityId; break;
+                        case PongOp pong: _pong = pong.RequestId; break;
                         case AddComponentOp add: Components[(add.EntityId, add.Data.ComponentId)] = add.Data.Data; break;
                         case ComponentUpdateOp update:
                             Updates.Add(update);
@@ -253,6 +413,12 @@ public sealed class NameplateReplicationTests
 
             public void Pump() => _net.PollEvents();
             private void Send(ZfOp op) => _net.FirstPeer.Send(ZfCodec.Frame(op, _key), DeliveryMethod.ReliableOrdered);
+            public void Flush()
+            {
+                var id = _nextRequest++;
+                Send(new PingOp { RequestId = id });
+                _realm.Wait(() => _pong == id);
+            }
             public CommandResponseOp Command(long entity, uint component, uint command, byte[] data)
             {
                 var id = _nextRequest++;

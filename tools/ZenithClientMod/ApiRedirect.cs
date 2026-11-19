@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ZenithClientMod;
 
-[BepInPlugin("land.jazzy.zenith.api", "Zenith Community API", "0.5.2")]
+[BepInPlugin("land.jazzy.zenith.api", "Zenith Community API", "0.5.7")]
 public sealed class ApiRedirect : BasePlugin
 {
     private const string PluginId = "land.jazzy.zenith.api";
@@ -30,7 +30,11 @@ public sealed class ApiRedirect : BasePlugin
     public override void Load()
     {
         var address = Environment.GetEnvironmentVariable("ZENITH_API_ORIGIN");
-        if (string.IsNullOrWhiteSpace(address)) return;
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            Log.LogInfo("Community API inactive because the launcher did not supply a server origin.");
+            return;
+        }
         if (!Uri.TryCreate(address, UriKind.Absolute, out var origin) ||
             origin.Scheme != Uri.UriSchemeHttps || origin.Host.Length == 0 ||
             origin.AbsolutePath != "/" || origin.Query.Length != 0 ||
@@ -72,22 +76,43 @@ public sealed class ApiRedirect : BasePlugin
                 postfix: new HarmonyMethod(typeof(ApiRedirect), nameof(AfterPlayFabUrl)));
 
         Log.LogInfo($"Community API origin: {origin.GetLeftPart(UriPartial.Authority)}");
-        if (Environment.GetEnvironmentVariable("ZENITH_VOICE_ENABLED") == "1")
+        try
         {
-            var controls = GameVoiceControls.Install(harmony);
-            var devices = new VoiceDevices(Config);
-            var panel = GameVoicePanel.Install(harmony, devices, message => Log.LogWarning(message));
-            var scene = VoiceScene.Install(harmony);
-            var client = new VoiceClient(origin, _session, controls, devices, panel, scene, message =>
-            {
-                panel.SetStatus(message);
-                Log.LogInfo(message);
-            });
-            client.Start();
-            AppDomain.CurrentDomain.ProcessExit += (_, _) => client.Stop();
-            Log.LogInfo("Community voice enabled. Use Zenith's mute and deafen controls.");
+            CombatPortals.Install(harmony);
         }
-        else Log.LogInfo("Community voice is disabled in the launcher configuration.");
+        catch (Exception ex)
+        {
+            Log.LogWarning($"Could not install the Shifting Isles portal hook: {ex.Message}");
+        }
+        if (Environment.GetEnvironmentVariable("ZENITH_VOICE_ENABLED") != "1")
+        {
+            Log.LogInfo("Community voice is disabled in the launcher configuration.");
+            return;
+        }
+        var voiceHooks = new Harmony(PluginId + ".voice");
+        Log.LogInfo("Activating community voice.");
+        try { StartVoice(voiceHooks, origin); }
+        catch (Exception ex)
+        {
+            Log.LogError($"Community voice startup failed ({ex.GetType().Name}): {ex.Message}");
+            voiceHooks.UnpatchSelf();
+        }
+    }
+
+    private void StartVoice(Harmony harmony, Uri origin)
+    {
+        var controls = GameVoiceControls.Install(harmony);
+        var devices = new VoiceDevices(Config);
+        var panel = GameVoicePanel.Install(harmony, devices, message => Log.LogWarning(message));
+        var scene = VoiceScene.Install(harmony);
+        var client = new VoiceClient(origin, _session, controls, devices, panel, scene, message =>
+        {
+            panel.SetStatus(message);
+            Log.LogInfo(message);
+        }, message => Log.LogInfo(message));
+        client.Start();
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => client.Stop();
+        Log.LogInfo("Community voice enabled. Use Zenith's mute and deafen controls.");
     }
 
     private static MethodBase RequiredMethod(Type type, string name) =>

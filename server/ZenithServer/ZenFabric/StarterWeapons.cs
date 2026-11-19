@@ -22,16 +22,26 @@ internal static class StarterWeapons
     internal const string BowItemId = "weapon_bow_reimagined_starter";
     internal const string DesertBowItemId = "weapon_bow_reimagined_desert";
     internal const string ArrowPrefab = "Projectile-BoStaffArrow-Reimagined-Base";
+    internal const string TripleShotItemId = "godstone_arrow_reimagined_secondary_multi";
+    internal const string TripleShotArrowPrefab = "Projectile-BoStaffArrow-Seeker-Reimagined";
+    internal const string ChargedTripleShotArrowPrefab = "Projectile-BoStaffArrow-SeekerCharged-Reimagined";
+    internal const int TripleShotArrowType = 7;
     internal const int ChargedArrowAmmo = 2;
     internal const float ChargedDrawPercent = 80;
     internal const int ArrowChargeMs = 2_000;
+    internal const int TripleShotChargeMs = 2_500;
     internal const string AirChops = "godstone_airChops";
     internal const string AirChopPrefab = "Projectile_AirChops";
+    private const string HorizontalAirChopPrefab = "Projectile_AirChops-Horizontal";
+    private const string VerticalAirChopPrefab = "Projectile_AirChops-Vertical";
     internal static readonly (int Slot, int Attachment, string ItemId, string Prefab)[] Grapples =
     [
         (19, 4, "hookshot_sport_variant_lefthand", "hookshot_sport_variant-lefthand"),
         (27, 5, "hookshot_sport_variant_righthand", "hookshot_sport_variant-righthand"),
     ];
+    private static readonly HashSet<string> AirChopVariants = Enum.GetValues<TempestElement>()
+        .SelectMany(element => new[] { AirChopVariant(element, vertical: false), AirChopVariant(element, vertical: true) })
+        .ToHashSet(StringComparer.Ordinal);
 
     // The stock bow and grapples use the same ItemDefinition defaults.
     private static readonly byte[] PhysicalItemDefinition = Convert.FromHexString(
@@ -46,7 +56,7 @@ internal static class StarterWeapons
     private static readonly byte[] ProjectileDefaultsAfterOwner = Convert.FromHexString(
         "080000000000000000000900000a00000b00000c00010000803f0d00000e00000f0000");
 
-    public static byte[] Godstones(byte[] skillTree)
+    public static byte[] Godstones(byte[] skillTree, bool tripleShotUnlocked)
     {
         var w = new SchemaWriter();
         w.AddEmptyList(1); // Etherdisks
@@ -58,10 +68,15 @@ internal static class StarterWeapons
             disk.AddEmptyList(4);
         });
         WriteCooldowns(w);
-        w.AddStringList(4, [AirChops, "godstone_arrow_reimagined_base"]);
+        WriteEquippedGodstones(w, tripleShotUnlocked);
         w.WriteRaw(skillTree);
         return w.ToArray();
     }
+
+    public static void WriteEquippedGodstones(SchemaWriter writer, bool tripleShotUnlocked) =>
+        writer.AddStringList(4, tripleShotUnlocked
+            ? [AirChops, "godstone_arrow_reimagined_base", TripleShotItemId]
+            : [AirChops, "godstone_arrow_reimagined_base"]);
 
     public static byte[] CooldownUpdate()
     {
@@ -186,7 +201,8 @@ internal static class StarterWeapons
     }
 
     public static ComponentData[] AirChopProjectile(long workerId, long actorId, Guid cast,
-        (float X, float Y, float Z) position)
+        (float X, float Y, float Z) position, TempestElement element = TempestElement.None, bool vertical = false,
+        bool depleted = false)
     {
         var projectile = new SchemaWriter();
         projectile.AddObject(1, parameters =>
@@ -197,17 +213,50 @@ internal static class StarterWeapons
         });
         projectile.AddFloat(2, 1);
         projectile.AddInt32(3, 0);
+        var prefab = depleted ? AirChopPrefab : AirChopVariant(element, vertical);
         return
         [
             Prewarm(cast),
-            ..Physical(AirChopPrefab, workerId, actorId, position, position),
+            ..Physical(prefab, workerId, actorId, position, position),
             new(Projectile, projectile.ToArray()),
             TimeScale(),
         ];
     }
 
+    private static string AirChopVariant(TempestElement element, bool vertical) =>
+        (element, vertical) switch
+        {
+            (TempestElement.Fire, false) => "Projectile_AirChops-Horizontal-Fire",
+            (TempestElement.Fire, true) => "Projectile_AirChops-Vertical_Fire",
+            (TempestElement.Lightning, false) => "Projectile_AirChops-Horizontal-Lightning",
+            (TempestElement.Lightning, true) => "Projectile_AirChops-Vertical_Lightning",
+            (TempestElement.Ice, false) => "Projectile_AirChops-Horizontal-Ice",
+            (TempestElement.Ice, true) => "Projectile_AirChops-Vertical_Ice",
+            (_, true) => VerticalAirChopPrefab,
+            _ => HorizontalAirChopPrefab,
+        };
+
+    public static bool IsAttackNotificationProjectile(string? prefab) =>
+        prefab is ArrowPrefab or TripleShotArrowPrefab or ChargedTripleShotArrowPrefab or AirChopPrefab ||
+        prefab is not null && AirChopVariants.Contains(prefab);
+
+    public static byte[] DepletedAirChopSound((float X, float Y, float Z) position)
+    {
+        var writer = new SchemaWriter();
+        writer.AddObject(1002, sound =>
+        {
+            sound.AddObject(1, location =>
+            {
+                location.AddObject(1, origin => CharacterEntities.IntAbsolute(origin, position.X, position.Y, position.Z));
+                for (uint field = 2; field <= 9; field++) location.AddEmptyOption(field);
+            });
+            sound.AddString(2, "event:/Spellcasting/SPELLS_Airchop_Cast_BaseLayer_Whiff");
+        });
+        return writer.ToArray();
+    }
+
     public static ComponentData[] BowArrow(long workerId, long actorId, long? bowId, string bowInstanceId, Guid cast,
-        (float X, float Y, float Z) position)
+        (float X, float Y, float Z) position, string prefab = ArrowPrefab, bool tripleShot = false)
     {
         var projectile = new SchemaWriter();
         projectile.AddObject(1, parameters =>
@@ -224,14 +273,14 @@ internal static class StarterWeapons
         return
         [
             Prewarm(cast),
-            ..Physical(ArrowPrefab, workerId, actorId, position, position, bowId, grabbable: false),
-            new(Arrow, ArrowState(shot: false)),
+            ..Physical(prefab, workerId, actorId, position, position, bowId, grabbable: false),
+            new(Arrow, ArrowState(shot: false, tripleShot: tripleShot)),
             new(Projectile, projectile.ToArray()),
             TimeScale(),
         ];
     }
 
-    public static byte[] ArrowState(bool shot, bool charged = false, byte[]? stick = null)
+    public static byte[] ArrowState(bool shot, bool charged = false, byte[]? stick = null, bool tripleShot = false)
     {
         var w = new SchemaWriter();
         if (stick is null)
@@ -248,7 +297,7 @@ internal static class StarterWeapons
             });
         else w.AddBytes(1, stick);
         w.AddBool(2, shot);
-        w.AddInt32(3, 0);
+        w.AddInt32(3, tripleShot ? TripleShotArrowType : 0);
         w.AddInt32(4, 0);
         w.AddBool(5, charged);
         return w.ToArray();

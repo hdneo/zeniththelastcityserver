@@ -26,6 +26,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         public string Prefab { get; } = prefab;
         public (double X, double Y, double Z) Position { get; set; } = position;
         public int Health { get; set; }
+        public int MaxHealth { get; set; }
         public int Vulnerability { get; set; }
         public int MaxVulnerability { get; set; }
         public float StaggerSeconds { get; set; }
@@ -47,6 +48,8 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     public bool IsFinale => finaleSpawns is not null;
     public bool ObservedStaggerRecovery { get; private set; }
     public bool PortalSignal { get; set; }
+    private long _combatPortalAnchor;
+    private bool _combatPortalsClosed;
     public long ChestEntity { get; private set; }
     private bool _chestLootable;
 
@@ -71,6 +74,24 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         Added = Defeated = 0;
         ClearedAt = ChestEntity = 0;
         PortalSignal = _chestLootable = false;
+        _combatPortalAnchor = 0;
+        _combatPortalsClosed = false;
+    }
+
+    public void RecordCombatPortals(long anchor, bool open)
+    {
+        if (open)
+        {
+            Require(_combatPortalAnchor == 0 && Defeated == Current.OpeningCount && Added == Defeated,
+                "combat portals open before the server sends reinforcements");
+            _combatPortalAnchor = anchor;
+        }
+        else
+        {
+            Require(_combatPortalAnchor == anchor && !_combatPortalsClosed && Defeated == Current.DefeatCount,
+                "the same combat portals close after the final reinforcement dies");
+            _combatPortalsClosed = true;
+        }
     }
 
     public void RecordChest(long id, (double X, double Y, double Z) position)
@@ -92,7 +113,7 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
     {
         var target = Targets[id];
         Require(health > 0, "enemy starts alive");
-        target.Health = health;
+        target.Health = target.MaxHealth = health;
         target.Vulnerability = target.MaxVulnerability = vulnerability;
         target.StaggerSeconds = staggerSeconds;
         var capturedStats = target.Prefab switch
@@ -170,20 +191,31 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         var health = reader.ReadInt32();
         Require(reader.ReadFieldId() == 18, "enemy health changes carry the stagger meter");
         var vulnerability = reader.ReadInt32();
+        var nextField = reader.ReadFieldId();
+        if (nextField == 21)
+        {
+            Require(health == target.Health && vulnerability == target.Vulnerability &&
+                reader.ReadFloat() == target.StaggerSeconds && reader.ReadFieldId() == 22 && reader.ReadFloat() == 2 &&
+                reader.ReadFieldId() == 28 && reader.ReadFloat() == target.StaggerSeconds * 2 &&
+                reader.ReadFieldId() == 29 && reader.ReadInt32() == target.MaxHealth &&
+                reader.ReadFieldId() == 30 && reader.ReadInt32() == target.MaxVulnerability && !reader.HasMore,
+                "enemy HUD refresh carries current and maximum vitals without damage");
+            return;
+        }
         var expectedVulnerability = target.Staggered ? 0
             : Math.Clamp(target.Vulnerability + health - target.Health, 0, target.MaxVulnerability);
         Require(vulnerability == expectedVulnerability, "enemy stagger meter follows damage and regeneration");
         target.Vulnerability = vulnerability;
         if (health > target.Health)
         {
-            Require(target.Health > 0 && reader.ReadFieldId() == 1003, "living enemy regeneration includes the heal event");
+            Require(target.Health > 0 && nextField == 1003, "living enemy regeneration includes the heal event");
             var heal = new SchemaReader(reader.ReadBytesSpan());
             Require(heal.ReadFieldId() == 1 && heal.ReadInt32() == health - target.Health,
                 "enemy heal matches the health increase");
             target.Health = health;
             return;
         }
-        Require(health >= 0 && health < target.Health && reader.ReadFieldId() == 1001, "hit lowers enemy health");
+        Require(health >= 0 && health < target.Health && nextField == 1001, "hit lowers enemy health");
         reader.ReadBytesSpan();
         Require(reader.ReadFieldId() == 1008, "hit replicates a damage popup");
         reader.ReadBytesSpan();
@@ -200,7 +232,8 @@ internal sealed class EncounterScenario(int route, EncounterScenario.Stop[]? dai
         Require(Defeated == Current.DefeatCount && Added == Defeated, "clear signal after every required enemy dies");
         ClearedAt = Environment.TickCount64;
         if (IsFinale) return;
-        Require(PortalSignal, "encounter sends the stock portal spawn cue");
+        if (route == 2) Require(PortalSignal, "Telos sends the enemy spawn effect");
+        else Require(_combatPortalsClosed, "the combat island closes its portals before the clear signal");
         var routeName = route == 0 ? "Shifting Isles" : "Wasteland Grove";
         Console.WriteLine(route == 2
             ? "   [OK] Telos cleared after waves of two Fire Titans, two Nature Elementals, and Boulger"

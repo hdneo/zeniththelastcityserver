@@ -22,10 +22,19 @@ public sealed class ZfCaptureWriter : IDisposable
     public ZfCaptureWriter(string path)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-        var fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read);
-        _w = new BinaryWriter(fs, new UTF8Encoding(false), leaveOpen: false);
-        _w.Write(Magic);
-        _w.Flush();
+        var options = new FileStreamOptions { Mode = FileMode.Create, Access = FileAccess.Write, Share = FileShare.Read };
+        if (!OperatingSystem.IsWindows()) options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+        _w = new BinaryWriter(new FileStream(path, options), new UTF8Encoding(false), leaveOpen: false);
+        try
+        {
+            _w.Write(Magic);
+            _w.Flush();
+        }
+        catch
+        {
+            _w.Dispose();
+            throw;
+        }
     }
 
     public void Write(Direction dir, int sessionId, ReadOnlySpan<byte> payload, DateTimeOffset? time = null)

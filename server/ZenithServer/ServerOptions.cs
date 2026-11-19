@@ -8,6 +8,9 @@ public sealed class ServerOptions
     /// <summary>Working directory for accounts, world snapshot, logs, certificates.</summary>
     public string DataDirectory { get; set; } = "data";
 
+    /// <summary>Also write server logs to dated files under the data directory.</summary>
+    public bool LogToFile { get; set; }
+
     /// <summary>Directory containing the published Windows client mod releases.</summary>
     public string? ClientUpdatesDirectory { get; set; }
 
@@ -62,10 +65,10 @@ public sealed class ZenFabricOptions
     public string BindAddress { get; set; } = "0.0.0.0";
     public int Port { get; set; } = 7777;
     public int DisconnectTimeoutMs { get; set; } = 30000;
-    /// <summary>Write all ZenFabric payloads (decrypted) to data/logs/*.zfcap.</summary>
-    public bool CapturePackets { get; set; } = true;
+    /// <summary>Write decrypted ZenFabric packets to data/logs/*.zfcap. Launcher mode records selected gameplay operations.</summary>
+    public bool CapturePackets { get; set; }
     /// <summary>Print every operation to the console (except ping/pong).</summary>
-    public bool VerboseOps { get; set; } = true;
+    public bool VerboseOps { get; set; }
     /// <summary>Maximum number of remembered updates per component (for workers that join later).</summary>
     public int MaxUpdateLogPerComponent { get; set; } = 256;
     /// <summary>Worker flags sent via FlagUpdate after InitWorker.</summary>

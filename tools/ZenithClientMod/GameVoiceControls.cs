@@ -50,9 +50,13 @@ internal sealed class GameVoiceControls
         var zenith = Assembly.Load("Zenith");
         var manager = zenith.GetType("Zenith.VivoxManager", throwOnError: true)!;
         var refresh = zenith.GetType("RefreshVoiceChat", throwOnError: true)!;
+        var refreshCoroutine = refresh.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+            .SingleOrDefault(type => type.Name.Contains("DoRefreshCoro", StringComparison.Ordinal))
+            ?? throw new MissingMemberException(refresh.FullName, "DoRefreshCoro state machine");
         var panel = zenith.GetType("Zenith.VoiceChatSettingsUI", throwOnError: true)!;
         var voiceInterface = zenith.GetType("Zenith.Social.VOIP.ClientVoiceChatInterface", throwOnError: true)!;
         _controls = new GameVoiceControls(manager, panel, voiceInterface);
+        SyncGameState();
 
         harmony.Patch(Method(manager, "Awake"), postfix: Patch(nameof(SyncGameState)));
         harmony.Patch(Method(manager, "SetIsMuted"), prefix: Patch(nameof(SetMuted)));
@@ -65,9 +69,11 @@ internal sealed class GameVoiceControls
         harmony.Patch(Method(manager, "LeaveChannel"), prefix: Patch(nameof(SkipVivox)));
         harmony.Patch(Method(manager, "LeaveCurrentGlobalChannel"), prefix: Patch(nameof(SkipVivox)));
         harmony.Patch(Method(refresh, "RefreshVoiceManager"), prefix: Patch(nameof(SkipVivox)));
+        // The native gate callback can start DoRefreshCoro without calling RefreshVoiceManager.
+        harmony.Patch(Method(refreshCoroutine, "MoveNext"), prefix: Patch(nameof(FinishVivoxRefresh)));
         harmony.Patch(Method(manager, "OnPlayerLoginSuccess"), postfix: Patch(nameof(WorldChanged)));
         harmony.Patch(Method(manager, "SetCurrentVoiceChatInstance"), postfix: Patch(nameof(WorldChanged)));
-        harmony.Patch(Method(manager, "OnCurrentInstancedAreaChanged"), postfix: Patch(nameof(WorldChanged)));
+        harmony.Patch(Method(manager, "OnCurrentInstancedAreaChanged"), prefix: Patch(nameof(UseCommunityRoom)));
         if (zenith.GetType("Zenith.Instancing.ClientPlayerWorldSystem") is { } world &&
             AccessTools.Method(world, "OnWorldLoaded") is { } onLoaded)
             harmony.Patch(onLoaded, postfix: Patch(nameof(WorldChanged)));
@@ -102,6 +108,18 @@ internal sealed class GameVoiceControls
 
     private static bool SkipVivox() => false;
 
+    private static bool FinishVivoxRefresh(ref bool __result)
+    {
+        __result = false;
+        return false;
+    }
+
+    private static bool UseCommunityRoom()
+    {
+        WorldChanged();
+        return false;
+    }
+
     private void SetFlags(bool muted, bool deafened)
     {
         var flags = (muted ? 1 : 0) | (deafened ? 2 : 0);
@@ -125,6 +143,8 @@ internal sealed class GameVoiceControls
 
     private static void WorldChanged()
     {
+        // Character login can restore these flags after VivoxManager.Awake ran.
+        SyncGameState();
         _controls._loggedOut = false;
         _controls.Wake();
     }

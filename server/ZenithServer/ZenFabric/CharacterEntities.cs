@@ -15,6 +15,7 @@ internal static class CharacterEntities
     internal const uint Combat = 1010;
     private const uint ActorStatusEffects = 1009;
     internal const uint Vfx = 1013;
+    internal const uint Sfx = 1014;
     internal const uint Inventory = 1015;
     internal const uint Equipment = 1016;
     private const uint AnimationDetector = 2015;
@@ -39,7 +40,7 @@ internal static class CharacterEntities
         Ids.Metadata, Ids.Position, Ids.ZSyncComponent, Ids.OwningWorker, Ids.Interest,
         Ids.ActorInfoComponent, Ids.CharacterCredentialsComponent, Ids.CharacterAppearanceComponent,
         Ids.PlayerCharacterComponent, Ids.PlayerAvatarComponent, Ids.TrackedBodyPartComponent, Ids.TrackedHandComponent,
-        Ids.PlayerLifecycleComponent, PublicActorStats, Vfx, InitialTransformOwnership, Combat, Equipment,
+        Ids.PlayerLifecycleComponent, PublicActorStats, Vfx, Sfx, InitialTransformOwnership, Combat, Equipment,
         Party, Ids.GuildInterfaceComponent, // RemotePlayerCredentialsHelper reads both, including empty membership.
         AnimationDetector, ClientMovement, ServerMovement, ClientRotation, Qbi, ActorStatusEffects,
         StarterWeapons.Bow, StarterWeapons.Arrow, StarterWeapons.Item, StarterWeapons.PreWarm, StarterWeapons.Projectile,
@@ -159,6 +160,7 @@ internal static class CharacterEntities
                     w.AddString(7, null); // Creator platform account
                 }),
                 Make(Vfx, w => w.AddEmptyOption(1)),
+                new(Sfx, []),
                 Make(PlayerAggroMap, w => w.AddEmptyList(1)),
                 Make(Inventory, w => WriteInventory(w, equipped, accountId, wallet.Items, cosmetics, gear)),
                 new(Ids.PlayerAccountPersistenceComponent, PlayerIdentity.AccountPersistence(titles)),
@@ -181,7 +183,9 @@ internal static class CharacterEntities
                 new(Qbi, []),
                 new(ClientQuestJournal, []),
                 new(LatencyShield, InitialLatencyShield),
-                ..(skillTree is not null ? new[] { new ComponentData(StarterWeapons.Godstone, StarterWeapons.Godstones(skillTree)) } : []),
+                ..(skillTree is not null
+                    ? new[] { new ComponentData(StarterWeapons.Godstone,
+                        StarterWeapons.Godstones(skillTree, CharacterSkillTree.HasTripleShot(character.SkillRanks))) } : []),
             ]),
             new(avatarId,
             [

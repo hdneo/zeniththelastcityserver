@@ -103,6 +103,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
     private enum ReviveStage { None, Opening, Casting, Outside, WaitingForDeath, Ghost, Requested }
     private ReviveStage _reviveStage = revive ? ReviveStage.Opening : ReviveStage.None;
     private int _enemyHealthBeforeHeal;
+    private bool _observedAmbientRecovery;
     private long _defeatedAt;
     private static readonly (double X, double Y, double Z) GhostLocation = (-246, -3.57, -26);
     public bool Completed { get; private set; }
@@ -348,7 +349,10 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 var portalSignal = new SchemaReader(signals.ReadBytesSpan());
                 Require(portalSignal.ReadFieldId() == 1, "encounter signal name");
                 var sceneEvent = portalSignal.ReadOptionalString();
-                if (sceneEvent is "TurnOnPortals&Spawns" or "SpawnEffectsSpawn")
+                Require(sceneEvent != "TurnOnPortals&Spawns", "server-owned enemies avoid opening persistent scene portals");
+                if (sceneEvent is "ZenithCombatPortalsOpen" or "ZenithCombatPortalsClose")
+                    encounterSignal.RecordCombatPortals(signal.EntityId, sceneEvent == "ZenithCombatPortalsOpen");
+                if (sceneEvent == "SpawnEffectsSpawn")
                     encounterSignal.PortalSignal = true;
                 break;
             case ComponentUpdateOp { ComponentId: Ids.Position } position
@@ -410,6 +414,7 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
             case ComponentUpdateOp { ComponentId: 3000 } aggro when aggro.EntityId == _characterId:
                 var aggroData = new SchemaReader(aggro.Data);
                 Require(aggroData.ReadFieldId() == 1, "player aggro map field");
+                var wasInCombat = _aggroEnemies.Count != 0;
                 _aggroEnemies = [];
                 foreach (var entryData in aggroData.ReadObjectList())
                 {
@@ -420,6 +425,9 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     entry.ReadInt32();
                     Require(!entry.HasMore, "complete aggro entry");
                 }
+                if (wasInCombat && _aggroEnemies.Count == 0)
+                    Require(aggroData.ReadFieldId() == 1001 && aggroData.ReadBytesSpan().IsEmpty,
+                        "empty aggro map signals the end of combat");
                 Require(!aggroData.HasMore, "complete player aggro update");
                 if (_reviveStage == ReviveStage.Requested && _lifeState == 3 && _health == _maxHealth &&
                     _aggroEnemies.Contains(_enemy))
@@ -724,16 +732,27 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                     break;
                 }
                 Require(statField == 9, "current health update");
+                var previousHealth = _health;
                 _health = health.ReadInt32();
-                if (health.HasMore && _health == _maxHealth)
+                var healthEvent = health.HasMore ? health.ReadFieldId() : 0u;
+                if (healthEvent == 1003)
                 {
-                    Require(health.ReadFieldId() == 29, "max health published with current health");
+                    var heal = new SchemaReader(health.ReadBytesSpan());
+                    Require(_aggroEnemies.Count == 0 && _lifeState == 3 && _health > previousHealth &&
+                        _health <= _maxHealth && heal.ReadFieldId() == 1 && heal.ReadInt32() == _health - previousHealth,
+                        "out-of-combat recovery restores the missing health");
+                    _observedAmbientRecovery = true;
+                    break;
+                }
+                if (healthEvent == 29)
+                {
+                    Require(_health == _maxHealth, "max health published with current health");
                     Require(health.ReadInt32() == _maxHealth, "HUD max health agrees with the snapshot");
                 }
                 if (_encounter is not null && (_health > 0 && _health < _maxHealth ||
                     _health == 0 && _reviveStage == ReviveStage.Ghost))
                 {
-                    Require(health.ReadFieldId() == 1001, "enemy attack sends a damage event");
+                    Require(healthEvent == 1001, "enemy attack sends a damage event");
                     if (_waitingForEnemyAttack && (_waitingForMeleeAttack || _receivedEnemyOrb && _receivedEnemyOrbLink))
                     {
                         var hitData = new SchemaReader(health.ReadBytesSpan());
@@ -767,8 +786,11 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 CheckActorStats(stats.Data, fullSnapshot: false);
                 break;
             case ComponentUpdateOp { ComponentId: GodstoneComponent } tree
-                when tree.EntityId == _characterId && tree.Data is [5, 0, ..]:
-                var progress = ReadSkillTree(tree.Data);
+                when tree.EntityId == _characterId && tree.Data is [4 or 5, 0, ..]:
+                var treeReader = new SchemaReader(tree.Data);
+                var equipped = tree.Data[0] == 4 ? ReadEquippedGodstones(ref treeReader) : (bool?)null;
+                var progress = ReadSkillTree(treeReader.RemainingSpan);
+                Require(equipped is null || equipped == (progress.TripleShot > 0), "Triple Shot unlock updates the equipped godstones");
                 Require(progress.Points >= _skillPoints && progress.Points < _level, "level rewards increase the skill-point total");
                 if (progress.Points > _skillPoints)
                     Console.WriteLine($"   [OK] Level {_level} grants {progress.Points - _skillPoints} skill point(s)");
@@ -939,12 +961,23 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
         Require(reader.ReadFieldId() == 2, "active etherdisk field");
         reader.ReadBytesSpan();
         Require(reader.ReadFieldId() == 3 && reader.ReadObjectList().Count == 2, "starter cooldowns");
-        Require(reader.ReadFieldId() == 4 && reader.ReadListCount() == 2, "starter ability list");
-        _starterAbilities = reader.ReadString() == "godstone_airChops" && reader.ReadString() == "godstone_arrow_reimagined_base";
+        var tripleShotEquipped = ReadEquippedGodstones(ref reader);
+        _starterAbilities = true;
         var progress = ReadSkillTree(reader.RemainingSpan);
+        Require(tripleShotEquipped == (progress.TripleShot > 0), "Triple Shot equipment matches saved ranks");
         Require(progress.Points <= _level - 1 || _level == 0, "skill points are based on the saved level");
         _skillPoints = progress.Points;
         _skillTree?.Load(progress);
+    }
+
+    private static bool ReadEquippedGodstones(ref SchemaReader reader)
+    {
+        Require(reader.ReadFieldId() == 4, "equipped godstones field");
+        var count = reader.ReadListCount();
+        Require(count is 2 or 3 && reader.ReadString() == "godstone_airChops" &&
+            reader.ReadString() == "godstone_arrow_reimagined_base", "starter ability list");
+        if (count == 3) Require(reader.ReadString() == "godstone_arrow_reimagined_secondary_multi", "Triple Shot ability");
+        return count == 3;
     }
 
     private SkillTreeScenario.Snapshot ReadSkillTree(ReadOnlySpan<byte> data)
@@ -1241,11 +1274,11 @@ internal sealed class SpawnScenario(string accountId, string ticket, string char
                 _reviveStage = ReviveStage.Casting;
                 _nextCombatShot = now + 200;
                 return ChallengeScenario.Move(_avatarId, (-251.3, -3.57, -19));
-            case ReviveStage.Casting when now >= _nextCombatShot:
+            case ReviveStage.Casting when now >= _nextCombatShot && _health < _maxHealth:
                 _combatShotPending = true;
                 return CastAirChop(requestId);
-            case ReviveStage.Outside when encounter.Targets[_enemy].Health > _enemyHealthBeforeHeal && _aggroEnemies.Count == 0:
-                Console.WriteLine("   [OK] Wounded enemy regenerates when the living player leaves the arena");
+            case ReviveStage.Outside when _observedAmbientRecovery && encounter.Targets[_enemy].Health > _enemyHealthBeforeHeal:
+                Console.WriteLine("   [OK] Player and enemy recover health after the player leaves combat");
                 _reviveStage = ReviveStage.WaitingForDeath;
                 return ChallengeScenario.Move(_avatarId, (-251.3, -3.57, -19));
             case ReviveStage.Ghost when now >= _defeatedAt + 3000 && encounter.Targets[_enemy].Health > _enemyHealthBeforeHeal:

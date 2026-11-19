@@ -9,8 +9,10 @@ internal static class EncounterSignals
 {
     internal const string Prefab = "NOScript";
     internal const uint Activated = 4023;
-    private const uint CustomEvent = 4026;
+    internal const uint CustomEvent = 4026;
     private const uint Blackboard = 7014;
+    internal const string OpenCombatPortals = "ZenithCombatPortalsOpen";
+    internal const string CloseCombatPortals = "ZenithCombatPortalsClose";
 
     internal sealed record Anchor(string Id, (float X, float Y, float Z) Position);
 
@@ -81,6 +83,14 @@ internal static class EncounterSignals
         if (replay) entity.Components[CustomEvent].UpdateLog.Add(data);
     }
 
+    public static void SetCombatPortals(ZenFabricRuntime rt, StoredEntity entity, bool open)
+    {
+        // This is the first event on a combat-island anchor. Keep it in the late-join history
+        // only while the portals are open. The subsequent clear event has its own history.
+        entity.Components[CustomEvent].UpdateLog.Clear();
+        SendEvent(rt, entity, open ? OpenCombatPortals : CloseCombatPortals, replay: open);
+    }
+
     public static void PlayEffect(ZenFabricRuntime rt, StoredEntity entity, string bank, uint index,
         (float X, float Y, float Z) position, float? yaw = null)
     {
@@ -92,8 +102,8 @@ internal static class EncounterSignals
                 location.AddObject(1, absolute => CharacterEntities.IntAbsolute(absolute, position.X, position.Y, position.Z));
                 if (yaw is { } angle)
                 {
-                    location.AddObject(2, normal => CharacterEntities.IntAbsolute(normal, 0, 1, 0), isOption: true);
-                    location.AddFloat(3, (angle % 360 + 360) % 360, isOption: true);
+                    EnemyAttack.WriteAreaFacing(location, angle);
+                    location.AddFloat(3, 0, isOption: true);
                 }
                 else
                 {
@@ -130,7 +140,7 @@ internal static class EncounterSignals
         (float X, float Y, float Z) position)
     {
         var coordinates = new SchemaWriter();
-        coordinates.AddString(1, string.Create(CultureInfo.InvariantCulture, $"({position.X:F3}, {position.Y:F3}, {position.Z:F3})"));
+        coordinates.AddString(1, string.Create(CultureInfo.InvariantCulture, $"{position.X},{position.Y},{position.Z}"));
         var location = coordinates.ToArray();
         rt.ReplaceComponentSnapshot(entity, 4042, location, location);
         SetProgress(rt, entity, count);

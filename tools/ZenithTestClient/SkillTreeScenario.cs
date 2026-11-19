@@ -8,11 +8,13 @@ internal sealed class SkillTreeScenario
     private const uint Unlock = 14, LevelUp = 15, Reset = 16, LevelDown = 17;
     private const string Fury = "a7a1bae8-24f8-4ea5-a0b9-176018a12d87";
     private const string Tempestuous = "f153dade-54ff-4586-8dac-490cc05c327b";
-    private const string Unsupported = "0584fba6-fe80-43b3-83c5-bd678a020441";
+    private const string TripleShot = "0584fba6-fe80-43b3-83c5-bd678a020441";
+    private const string Unsupported = "3f1c5d28-5e00-431b-b9d1-b675948c8fc3";
     private static readonly int[] FuryBonuses = [0, 5, 8, 12, 19, 25];
 
-    internal readonly record struct Snapshot(int Points, int Fury, int Tempestuous);
-    private sealed record Step(uint Command, string Node, (int Fury, int Tempestuous)? ChangedRanks = null, bool Replay = false);
+    internal readonly record struct Snapshot(int Points, int Fury, int Tempestuous, int TripleShot = 0);
+    private sealed record Step(uint Command, string Node, (int Fury, int Tempestuous, int TripleShot)? ChangedRanks = null,
+        bool Replay = false);
 
     private Step[] _steps = [];
     private int _step;
@@ -47,22 +49,27 @@ internal sealed class SkillTreeScenario
             return StartManaCheck(requestId, cast);
         }
 
-        Require(_snapshot is { Points: 0 or 3, Fury: 0, Tempestuous: 0 },
+        Require(_snapshot is { Points: 0 or 3, Fury: 0, Tempestuous: 0, TripleShot: 0 },
             "skill-tree scenario expects a fresh level 1 or level 4 character");
         _steps = _snapshot.Points == 0 ? [new(Unlock, Fury)] :
         [
             new(Unlock, Unsupported),
+            new(Unlock, TripleShot),
             new(LevelUp, Fury),
-            new(Unlock, Fury, (1, 0)),
-            new(LevelUp, Fury, (2, 0)),
+            new(Unlock, Fury, (1, 0, 0)),
+            new(Unlock, TripleShot, (1, 0, 1)),
+            new(LevelUp, TripleShot),
+            new(Reset, Fury, (0, 0, 0)),
+            new(Unlock, Fury, (1, 0, 0)),
+            new(LevelUp, Fury, (2, 0, 0)),
             new(LevelUp, Fury, Replay: true),
-            new(Unlock, Tempestuous, (2, 1)),
+            new(Unlock, Tempestuous, (2, 1, 0)),
             new(LevelUp, Tempestuous),
-            new(LevelDown, Fury, (1, 1)),
-            new(LevelUp, Tempestuous, (1, 2)),
-            new(Reset, Tempestuous, (1, 0)),
-            new(Unlock, Tempestuous, (1, 1)),
-            new(LevelUp, Tempestuous, (1, 2)),
+            new(LevelDown, Fury, (1, 1, 0)),
+            new(LevelUp, Tempestuous, (1, 2, 0)),
+            new(Reset, Tempestuous, (1, 0, 0)),
+            new(Unlock, Tempestuous, (1, 1, 0)),
+            new(LevelUp, Tempestuous, (1, 2, 0)),
         ];
         return Request(requestId, entity, _steps[0]);
     }
@@ -99,7 +106,8 @@ internal sealed class SkillTreeScenario
     public ZfOp? Progress(Snapshot snapshot, long requestId, long entity, Func<long, CommandRequestOp> cast)
     {
         var ranks = _steps[_step].ChangedRanks;
-        Require(_awaitingProgress && ranks == (snapshot.Fury, snapshot.Tempestuous) && snapshot.Points == _snapshot.Points,
+        Require(_awaitingProgress && ranks == (snapshot.Fury, snapshot.Tempestuous, snapshot.TripleShot) &&
+            snapshot.Points == _snapshot.Points,
             "skill-tree update reports the purchased ranks and unchanged total points");
         _snapshot = snapshot;
         _awaitingProgress = false;
@@ -187,10 +195,11 @@ internal sealed class SkillTreeScenario
         }
         Require(progress.ReadFieldId() == 2, "total skill points field");
         var points = progress.ReadInt32();
-        Require(points is >= 0 and <= 50 && ranks.TryGetValue(Fury, out _) && ranks.TryGetValue(Tempestuous, out _)
-            && ranks[Fury] + ranks[Tempestuous] <= points && !progress.HasMore && !role.HasMore && !wire.HasMore,
-            "tree carries total points and both stock node ranks");
-        return new(points, ranks[Fury], ranks[Tempestuous]);
+        Require(points is >= 0 and <= 50 && ranks.TryGetValue(Fury, out _) && ranks.TryGetValue(Tempestuous, out _) &&
+            ranks.TryGetValue(TripleShot, out _) && ranks.Values.Sum() <= points &&
+            (ranks[TripleShot] == 0 || ranks[Fury] > 0) && !progress.HasMore && !role.HasMore && !wire.HasMore,
+            "tree carries total points and the purchased ranks");
+        return new(points, ranks[Fury], ranks[Tempestuous], ranks[TripleShot]);
     }
 
     private static void ReadNodes(ReadOnlySpan<byte> data, Dictionary<string, int> ranks)
@@ -200,7 +209,7 @@ internal sealed class SkillTreeScenario
         var id = node.ReadOptionalString();
         Require(node.ReadFieldId() == 2, "skill node rank field");
         var rank = node.ReadInt32();
-        if (id is Fury or Tempestuous) ranks.Add(id, rank);
+        if (id is Fury or Tempestuous or TripleShot) ranks.Add(id, rank);
         node.ReadRaw(18); // Modifier index, depth, root flag and split flag.
         Require(node.ReadFieldId() == 8, "skill node branches field");
         foreach (var branch in node.ReadObjectList()) ReadNodes(branch, ranks);
@@ -208,6 +217,9 @@ internal sealed class SkillTreeScenario
         var state = node.ReadInt32();
         if (id is Fury or Tempestuous)
             Require(rank is >= 0 and <= 5 && state == (rank == 0 ? 2 : 3), "supported node state matches its rank");
+        if (id == TripleShot)
+            Require(rank is 0 or 1 && state == (rank == 1 ? 3 : ranks[Fury] > 0 ? 2 : 0),
+                "Triple Shot node depends on Fury");
         if (id == Unsupported) Require(rank == 0 && state == 0, "unsupported node stays locked");
     }
 

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Zenith.Protocol.Components;
+using Zenith.Protocol.Schema;
 using Zenith.Protocol.ZenFabric;
 
 namespace ZenithServer.ZenFabric;
@@ -83,9 +84,44 @@ public sealed class EntityStore
             c.UpdateLog.Clear();
             return true;
         }
+
+        // Late arrivals need the latest complete pose between other ZSync changes.
+        // Live recipients still receive each update in order.
+        if (componentId == Ids.ZSyncComponent && e.ShareInArea && e.VisibleToWorker is not null &&
+            c.UpdateLog.Count > 0 && c.UpdateLog[^1].Length == update.Length && TryReadPoseTime(update, out var timestamp) &&
+            TryReadPoseTime(c.UpdateLog[^1], out var previous) && (timestamp > previous || update.Length is 24 or 30))
+        {
+            c.UpdateLog[^1] = update;
+            return false;
+        }
         c.UpdateLog.Add(update);
         if (c.UpdateLog.Count > maxLog) c.UpdateLog.RemoveAt(0);
         return false;
+    }
+
+    private static bool TryReadPoseTime(ReadOnlySpan<byte> data, out double timestamp)
+    {
+        timestamp = 0;
+        // Position (24 bytes), followed by optional packed rotation (6 bytes) and timestamp (10 bytes).
+        if (data.Length is not (24 or 30 or 34 or 40)) return false;
+        var reader = new SchemaReader(data);
+        if (reader.ReadFieldId() != 1 || reader.ReadInt32() != 18) return false;
+        var position = new SchemaReader(reader.ReadRaw(18));
+        for (uint field = 1; field <= 3; field++)
+        {
+            if (position.ReadFieldId() != field || !float.IsFinite(position.ReadFloat())) return false;
+        }
+        if (data.Length is 30 or 40)
+        {
+            if (reader.ReadFieldId() != 2) return false;
+            reader.ReadUInt32();
+        }
+        if (reader.HasMore)
+        {
+            if (reader.ReadFieldId() != 5) return false;
+            timestamp = reader.ReadDouble();
+        }
+        return double.IsFinite(timestamp);
     }
 
     private sealed record SnapshotEntity(long Id, Dictionary<uint, string> Components, Dictionary<uint, List<string>>? Updates);

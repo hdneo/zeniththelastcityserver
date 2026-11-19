@@ -19,7 +19,9 @@ Settings in `server/ZenithServer/appsettings.json` (section `Zenith`) or via env
 | `PublicHost` | address for UDP, written into the realm list |
 | `Http.HttpPort` / `HttpsPort` | 80 / 443 (0 = off) |
 | `ZenFabric.BindAddress` / `Port` | UDP IPv4 bind address and port (0.0.0.0 / 7777) |
-| `ZenFabric.CapturePackets` | all packets decrypted to `data/logs/*.zfcap` (readable with `ZenithSniffer decode`) |
+| `LogToFile` | also write server messages to `data/logs/server-YYYYMMDD.log` using UTC dates |
+| `ZenFabric.CapturePackets` | opt-in diagnostic capture of decrypted packets to `data/logs/*.zfcap` |
+| `ZenFabric.VerboseOps` | opt-in logging for individual gameplay operations |
 | `ZenFabric.WorkerFlags` | worker flags sent after login |
 | `ZenFabric.CharacterSpawn` | optional three coordinates that override the Neo City or Classic starter position |
 | `ZenFabric.GameLogicWorkerToken` | token an external logic worker can use to log in |
@@ -30,6 +32,28 @@ Settings in `server/ZenithServer/appsettings.json` (section `Zenith`) or via env
 The JSON backend keeps accounts in `data/accounts.json`, persistent entities in `data/world.json`, and announcements in `data/news.json`. The data directory also holds `zenfabric_rsa.pem`, optional `titledata.json`, and `logs/http.jsonl`.
 
 See the [Windows player guide](04_Server_Addresses.md) to connect to a public server and the [local development guide](Local_Development_Client.md) to test with the original client.
+
+### Write diagnostics to files
+
+Add these entries under the `zenith` service's `environment` in `docker-compose.yaml`:
+
+```yaml
+Zenith__LogToFile: "true"
+Zenith__ZenFabric__VerboseOps: "true"
+Zenith__ZenFabric__CapturePackets: "true"
+```
+
+Apply the Compose settings with `docker compose up -d --no-deps zenith`. The existing data mount puts the text logs and binary captures in `./data/logs/` on the host. Console logging continues, and the file logger uses the configured log levels.
+
+With launcher sign-in enabled, captures include selected combat, movement, and encounter packets. The capture excludes the handshake, login commands, and private account components. A local development server without launcher sign-in retains the full capture mode. Captures contain decrypted traffic and can include player data. Keep them private and turn packet capture and verbose logging off when the diagnostic run is complete. Use `ZenithSniffer decode` to inspect a capture. [Sniffer guide](05_Sniffer.md)
+
+## Simulation timing
+
+ZenFabric aims to run one simulation tick every 100 ms. It loads the collision meshes for the combat areas and configured Shifting Isles rotation before opening UDP. Startup takes longer and keeps those meshes in memory so gate entry can reuse them. Periodic world snapshots capture the in-memory state on the simulation thread and write it on a background thread. Graceful shutdown waits for the current write and saves the final state.
+
+The `Zenith.ZenFabric` meter exposes `zenith.tick.interval` and `zenith.tick.duration` in milliseconds. The interval measures the time between tick starts. The duration measures the simulation work, including scene-anchor replication. A rate-limited warning logs intervals of at least 150 ms or work of at least 50 ms, along with network, posted work and snapshot timing since the preceding tick.
+
+Keep packet capture and per-operation logging off during capacity tests. Measure tick interval and duration alongside client latency and disconnects on staging with the production transport and storage. Include players arriving together, sustained combat and rewards, transfers between gates, and a crowded gate as well as a spread across realms. Players in one realm and gate share an encounter run and receive each other's public updates, so the number of players in the busiest gate matters.
 
 ## Public server for the Windows launcher
 
@@ -69,7 +93,7 @@ To verify voice, join the same area using two launcher accounts. Test microphone
 
 Deploy a ZenithServer build with the update endpoints and give players the launcher bundle with **Install or update mod** once. The supplied Compose file sets `Zenith__ClientUpdatesDirectory` to `/app/client-updates`, so put the release in `./client-updates` beside `docker-compose.yaml`. In a non-Compose deployment, set `ClientUpdatesDirectory` under `Zenith` in `appsettings.json`. The server reports `modUpdatesEnabled: true` when public API mode and an update directory are configured. The directory must contain `latest.json` and the archive it names for a release to be available.
 
-Build a fresh mod archive with the .NET 8 SDK. Point `ZENITH_BEPINEX_CORE` at the extracted BepInEx build 793 `BepInEx/core` directory. The launcher publish script also produces the mod archive when building a player bundle.
+Build a fresh mod archive with the .NET 8 SDK. Point `ZENITH_BEPINEX_CORE` at the extracted BepInEx build 793 `BepInEx/core` directory. Publish this archive to the server for first installs and updates. The launcher build is independent of the mod build.
 
 ```powershell
 $env:ZENITH_BEPINEX_CORE = 'C:\path\to\BepInEx\core'
@@ -204,7 +228,7 @@ The November 10 capture supplies the area template IDs, prefab paths and city si
 
 Shifting Isles selects one layout per UTC day from a shuffled rotation. Everyone entering on the same day gets the same layout, and restarting the server preserves the selection. At midnight UTC the city gate switches to the new layout. Players already inside can finish their run and get the new layout after returning to the city. The [rotation data](../server/ZenithServer/ClientData/daily_layouts.json) covers layouts 2, 4, 5, 9, 14, 16, 18, 21, and 22 from the build 56557 client. Set `Zenith:ZenFabric:ShiftingIslesLayout` to one of those numbers to pin it across the UTC rollover. The remaining bundled layouts use additional encounter sequences that still need server support.
 
-Wasteland Grove has three combat islands. The rotating Shifting Isles layouts have one to three combat islands. Each starts with its authored opening pack, then spawns up to ten reinforcements at its marked spawners. A dead reinforcement can be replaced after two seconds while the wave still has spawns available. Some islands roll for an optional miniboss when cleared. Set `Zenith:ZenFabric:IslandMinibossChance` to change the base chance, which defaults to 0.2.
+Wasteland Grove has three combat islands. The rotating Shifting Isles layouts have one to three combat islands. Each starts with its authored opening pack, then spawns up to ten reinforcements at its marked spawners. Reinforcements use a one-shot spawn effect. A dead reinforcement can be replaced after two seconds while the wave still has spawns available. Some islands roll for an optional miniboss when cleared. Set `Zenith:ZenFabric:IslandMinibossChance` to change the base chance, which defaults to 0.2.
 
 After the combat islands, Threshold runs a skirmish or two soul collectors in sequence. Each public event has a 120-second countdown after its authored preamble. A Threshold or Pinnacle skirmish timeout clears the stage's enemies and souls and allows a retry. The successful Threshold clear spawns a chest. A clear after a Threshold timeout gives the minor chest under the local reward rules.
 
@@ -217,6 +241,8 @@ The Trials of Telos arena uses the bundled Boss Rush sequence of two Fire Titans
 The November 10 build 56557 capture gives level-200 max health of 80,000 for the Gnasher Berserker, 70,000 for the Gnasher Gunner, 1,800,000 for Ancient Aqueos and the Boulger miniboss, and 5,000,000 for the Fire Titan. The server uses those values and the bundled vulnerability ratios and stagger durations for the corresponding prefabs. Other enemy health values use local estimates. Enemy attack damage, player damage formulas and group scaling are still local approximations.
 
 After combat defeat, players can move while downed and use the self-handshake to revive at their current position. Enemies ignore downed players and regain health when no living players remain in the arena. Falls through the map use the most recent checkpoint.
+
+The build configuration enables the wrist HUD. When enemies enter a player's view, the server follows the initial snapshot with health and stagger updates for that player so the bars can initialize before combat.
 
 ### Enemy loot
 
@@ -232,9 +258,23 @@ Gear drops carry armor, damage, and primary-stat rolls from the build 56557 item
 
 Characters earn one point per level after level 1 by default. The server calculates the total from saved XP, so existing characters receive the points for their current level. Set `Zenith:ZenFabric:SkillPointLevelInterval` to change the number of levels per point. Each rank costs one point. Rank reductions and resets refund the points on this server.
 
-Open the skill tree from the forearm disc. **Fury** in the Base Arrow branch applies the stock five-rank ability-power bonus to the server's projectile damage calculation. **Tempestuous** in the Tempest Blades branch reduces its 10-mana cost by 30%, 35%, 40%, 45%, or 50%. The server saves both nodes' ranks with the character. The other nodes require their respective gameplay effects before they can be purchased.
+Open the skill tree from the forearm disc. **Fury** in the Base Arrow branch applies the stock five-rank ability-power bonus to the server's projectile damage calculation. **Tempestuous** reduces the 10-mana cost of Tempest Blades by 30%, 35%, 40%, 45%, or 50% and opens three elemental choices. Characters can invest in one elemental branch at a time. Mana-powered casts use the selected element in combat.
 
-Run `--character SkillProbe --skill-tree` with ZenithTestClient to check that a new character cannot spend points. On an isolated server, use a level 4 save at 24,000 XP with no ranks to exercise purchases, refunds, request replay, and mana cost. Run it again with that character to verify saved ranks. The `--challenges` scenario also checks projectile impacts against the current Fury rank.
+When mana is too low for a powered cast, Tempest Blades fires a weaker blade with the whiff sound. It deals half the normal cast's base damage and leaves mana regeneration running.
+
+| Element | Follow-up perk |
+| --- | --- |
+| **Inferno Blades** | **Brutality** gives 10% ability power for 8 seconds after a Tempest Blade defeat, with a 15-second cooldown. |
+| **Sparking Tempest Blades** | **Rampage** grants 5% ability power for 10 seconds per successful Tempest Blade hit, up to 20 independently timed stacks. |
+| **Icy Blades** | **Ailment** gives a Tempest Blade hit a 60% chance to reduce the enemy's attack rate by 15% for 5 seconds. |
+
+Each elemental branch also offers five ranks of **Longevity** alongside its perk. Each rank adds 0.5 seconds of projectile life and 5 metres of server hit range. Resetting Tempestuous also refunds its elemental branch and follow-up ranks. Resetting only the element keeps Tempestuous and lets the player switch branches.
+
+**Triple Shot Arrows** costs one point after Fury rank 1 and adds the bow's secondary arrow mode. A normal release fires one arrow. A fully drawn release held for 2.5 seconds fires three arrows for one ammo. Each impact can damage nearby enemies. Charged hits also expose armor for eight seconds, increasing damage taken by 10% per stack up to five stacks under the server's local combat rules. Resetting Fury refunds and disables Triple Shot.
+
+All purchased ranks save with the character. The implemented tree has room for 18 points.
+
+Run `--character SkillProbe --skill-tree` with ZenithTestClient to check that a new character cannot spend points. On an isolated server, use a level 4 save at 24,000 XP with no ranks to exercise purchases, the Triple Shot unlock and refund, request replay, and mana cost. Run it again with that character to verify saved ranks. The `--challenges` scenario also checks projectile impacts against the current Fury rank.
 
 ## Neo City cosmetic kiosk
 

@@ -6,6 +6,7 @@ namespace ZenithServer.ZenFabric;
 
 internal static class WorldEntry
 {
+    public const uint GetReimaginedSessionData = 11;
     public const uint LeaveReimaginedSession = 12;
     public const float OutOfBoundsY = -150; // Stock InstakillOutOfBounds threshold.
     public const string DailyId = "d43f0672-3e63-4fdf-984e-f369a5249ea6";

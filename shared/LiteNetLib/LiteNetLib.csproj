@@ -2,10 +2,11 @@
 
   <!--
     LiteNetLib 1.0.1.1 (MIT, https://github.com/RevenantX/LiteNetLib, tag v1.0.1.1) as source code.
-    ONLY change: NetConstants.DefaultWindowSize = 512 (original: 64).
+    Sets NetConstants.DefaultWindowSize to 512 (original: 64).
     The Zenith client uses a LiteNetLib modified this way (ReliableChannel.ctor: windowSize 0x200,
     ACK packets 69 bytes instead of 13). With the NuGet package the connection stalls as soon as more
     than 64 packets are in flight (e.g. the ~510 KB initial message from the server).
+    The server also uses bounded polling of the queued network events.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>

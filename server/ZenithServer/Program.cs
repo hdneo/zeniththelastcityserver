@@ -43,7 +43,6 @@ if (opts.Auth.RequireLauncherSignIn)
     launcherAccess = new LauncherAccess(reverseProxyTls ? null : new IPEndPoint(httpAddress, opts.Http.HttpsPort));
     opts.Auth.AllowUnknownIdentityTokens = false;
     opts.Http.LogBodies = false;
-    opts.ZenFabric.CapturePackets = false;
     builder.Services.AddMemoryCache();
     builder.Services.AddRateLimiter(options =>
     {
@@ -66,6 +65,8 @@ var lootOptions = builder.Configuration.GetSection("Zenith:EnemyLoot")
     .Get<EnemyLootOptions>(binding => binding.ErrorOnUnknownConfiguration = true) ?? new();
 opts.DataDirectory = Path.GetFullPath(opts.DataDirectory);
 Directory.CreateDirectory(opts.DataDirectory);
+if (opts.LogToFile)
+    builder.Services.AddSingleton<ILoggerProvider>(_ => new ServerFileLogger(Path.Combine(opts.DataDirectory, "logs")));
 
 var publicCertificateChain = new X509Certificate2Collection();
 var usePublicCertificate = !reverseProxyTls && !string.IsNullOrWhiteSpace(opts.Http.PublicCertificatePath);

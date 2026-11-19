@@ -49,10 +49,19 @@ public sealed partial class CharacterCommands
                 return true;
             }
 
+            if (CharacterSkillTree.TempestBlades(spawn.SkillRanks).Perk != CharacterSkillTree.TempestBlades(updated.SkillRanks).Perk)
+                spawn.TempestBuffs.Clear();
+            var hasTripleShot = CharacterSkillTree.HasTripleShot(updated.SkillRanks);
+            var equippedChanged = CharacterSkillTree.HasTripleShot(spawn.SkillRanks) != hasTripleShot;
+            if (equippedChanged && !hasTripleShot)
+            {
+                spawn.TripleShotVolley = null;
+                if (spawn.NockedArrow is { TripleShot: true } nocked) RemoveArrow(rt, spawn, nocked);
+            }
             spawn.SkillRanks = updated.SkillRanks;
             spawn.LastSkillTreeRequest = request;
             rt.SendCommandResponse(caller, req, []);
-            PublishSkillTree(rt, spawn, entity);
+            PublishSkillTree(rt, spawn, entity, equippedChanged);
         }
         catch (SchemaFormatException ex)
         {
@@ -66,10 +75,14 @@ public sealed partial class CharacterCommands
         return true;
     }
 
-    private void PublishSkillTree(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity character)
+    private void PublishSkillTree(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity character, bool equippedChanged = false)
     {
-        var update = CharacterSkillTree.WriteProgress(spawn.Role, _skillTree.PointsAt(spawn.Level), spawn.SkillRanks);
-        rt.ReplaceComponentSnapshot(character, StarterWeapons.Godstone, StarterWeapons.Godstones(update), update);
+        var progress = CharacterSkillTree.WriteProgress(spawn.Role, _skillTree.PointsAt(spawn.Level), spawn.SkillRanks);
+        var hasTripleShot = CharacterSkillTree.HasTripleShot(spawn.SkillRanks);
+        var update = new SchemaWriter();
+        if (equippedChanged) StarterWeapons.WriteEquippedGodstones(update, hasTripleShot);
+        update.WriteRaw(progress);
+        rt.ReplaceComponentSnapshot(character, StarterWeapons.Godstone, StarterWeapons.Godstones(progress, hasTripleShot), update.ToArray());
     }
 
     private static void RegenerateMana(ZenFabricRuntime rt, ActiveSpawn spawn, StoredEntity character, long now)

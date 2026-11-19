@@ -156,6 +156,7 @@ namespace LiteNetLib
         private bool _manualMode;
         private readonly AutoResetEvent _updateTriggerEvent = new AutoResetEvent(true);
 
+        private readonly object _netEventsQueueLock = new object();
         private Queue<NetEvent> _netEventsProduceQueue = new Queue<NetEvent>();
         private Queue<NetEvent> _netEventsConsumeQueue = new Queue<NetEvent>();
 
@@ -555,7 +556,7 @@ namespace LiteNetLib
             }
             else
             {
-                lock(_netEventsProduceQueue)
+                lock(_netEventsQueueLock)
                     _netEventsProduceQueue.Enqueue(evt);
             }
         }
@@ -1137,7 +1138,7 @@ namespace LiteNetLib
             }
             else
             {
-                lock(_netEventsProduceQueue)
+                lock(_netEventsQueueLock)
                     _netEventsProduceQueue.Enqueue(evt);
             }
         }
@@ -1452,8 +1453,16 @@ namespace LiteNetLib
         /// Receive all pending events. Call this in game update code
         /// In Manual mode it will call also socket Receive (which can be slow)
         /// </summary>
-        public void PollEvents()
+        public void PollEvents() => PollEvents(int.MaxValue);
+
+        /// <summary>
+        /// Process up to maxEvents queued callbacks, preserving their order across calls.
+        /// In manual mode the socket is drained as usual and there are no queued callbacks.
+        /// </summary>
+        public int PollEvents(int maxEvents)
         {
+            if (maxEvents <= 0)
+                throw new ArgumentOutOfRangeException(nameof(maxEvents));
             if (_manualMode)
             {
                 if (_udpSocketv4 != null)
@@ -1461,17 +1470,24 @@ namespace LiteNetLib
                 if (_udpSocketv6 != null && _udpSocketv6 != _udpSocketv4)
                     ManualReceive(_udpSocketv6, _bufferEndPointv6);
                 ProcessDelayedPackets();
-                return;
+                return 0;
             }
             if (UnsyncedEvents)
-                return;
-            lock (_netEventsProduceQueue)
+                return 0;
+
+            if (_netEventsConsumeQueue.Count == 0)
             {
-                (_netEventsConsumeQueue, _netEventsProduceQueue) = (_netEventsProduceQueue, _netEventsConsumeQueue);
+                lock (_netEventsQueueLock)
+                    (_netEventsConsumeQueue, _netEventsProduceQueue) = (_netEventsProduceQueue, _netEventsConsumeQueue);
             }
 
-            while(_netEventsConsumeQueue.Count > 0)
+            var count = 0;
+            while (count < maxEvents && _netEventsConsumeQueue.Count > 0)
+            {
                 ProcessEvent(_netEventsConsumeQueue.Dequeue());
+                count++;
+            }
+            return count;
         }
 
         /// <summary>

@@ -134,8 +134,8 @@ internal sealed record EnemyAttack(int Index, string Name, float Weight, float R
             indicator.AddObject(4, location =>
             {
                 location.AddObject(1, coords => CharacterEntities.IntAbsolute(coords, center.X, center.Y, center.Z));
-                location.AddObject(2, normal => CharacterEntities.IntAbsolute(normal, 0, 1, 0), isOption: true);
-                location.AddFloat(3, yaw * 180 / MathF.PI + area.Rotation, isOption: true);
+                WriteAreaFacing(location, yaw + area.Rotation * (MathF.PI / 180));
+                location.AddEmptyOption(3);
                 for (uint field = 4; field <= 9; field++) location.AddEmptyOption(field);
             });
             indicator.AddBool(5, false);
@@ -149,6 +149,13 @@ internal sealed record EnemyAttack(int Index, string Name, float Weight, float R
             indicator.AddInt64(13, 0);
         });
         return update.ToArray();
+    }
+
+    internal static void WriteAreaFacing(SchemaWriter location, float yaw)
+    {
+        // The client uses EventLocation.Normal as forward for attack warnings and VFX.
+        location.AddObject(2, direction =>
+            CharacterEntities.IntAbsolute(direction, MathF.Sin(yaw), 0, MathF.Cos(yaw)), isOption: true);
     }
 
     public static byte[] Knockback(float distance, float speed, float x, float z)
